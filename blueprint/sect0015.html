@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rollout errors and assumptions</title>
+<link rel="next" href="sect0016.html" title="Deterministic error propagation" />
+<link rel="prev" href="sect0014.html" title="Long-time prediction with learned solution operators" />
+<link rel="up" href="sect0014.html" title="Long-time prediction with learned solution operators" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Generalization Error Bounds for Neural Operator</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Generalization error bounds for Picard-type operator learning</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Abstract Picard systems</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Risks, samples and Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Picard truncation and reconstruction errors</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Generalization error bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Entropy integrals and the practical scaling</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Long-time prediction by local rollout</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Semilinear equations and the Picard assumption</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">The semilinear heat equation on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">The Picard-type Fourier neural operator on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">The Fourier truncation rate and the choice of parameters</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active">
+  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class=" active current">
+  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
+ </li>
+<li class="">
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000016">13 Rollout errors and assumptions</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-rollout-error">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">251</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#def:lt-rollout-error">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.rolloutError" class="lean_decl">LongTime.rolloutError</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For a candidate time map \(\Phi \), the true time map \(\Phi _\ast \), an input \(u_0\) and an integer \(J\ge 0\), </p>
+<div class="displaymath" id="a0000000364">
+  \[  e_J(\Phi ;u_0)=\| \Phi ^J(u_0)-\Phi _\ast ^J(u_0)\| _X .  \]
+</div>
+<p> In Lean the state space is a metric space and the norm of the difference is the distance. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-sup-rollout-error">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">252</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#def:lt-sup-rollout-error">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.supRolloutError" class="lean_decl">LongTime.supRolloutError</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For \(\mathcal C\subseteq U_0\) and an integer \(J\ge 0\), </p>
+<div class="displaymath" id="a0000000365">
+  \[  E_J[\Phi ,\mathcal C]=\sup _{u_0\in \mathcal C}e_J(\Phi ;u_0)\in [0,\infty ] .  \]
+</div>
+<p> The supremum is taken in \([0,\infty ]\), so that it may be infinite; products use \(0\cdot \infty =0\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-true-radius">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">253</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#def:lt-true-radius">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.trueRadius" class="lean_decl">LongTime.trueRadius</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For \(\mathcal C\subseteq U_0\) and a point \(u_\ast \), </p>
+<div class="displaymath" id="a0000000366">
+  \[  R_{\mathcal C}(JT)=\sup _{u_0\in \mathcal C}\| u(JT;u_0)-u_\ast \| _X =\sup _{u_0\in \mathcal C}\| \Phi _\ast ^J(u_0)-u_\ast \| _X\in [0,\infty ] .  \]
+</div>
+<p> Only the times \(t=JT\) occur in the abstract theory. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-risk">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">254</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#def:lt-risk">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.risk" class="lean_decl">LongTime.risk</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   For a law \(\Pi \) on \(U_0\) and an integer \(J\ge 0\), </p>
+<div class="displaymath" id="a0000000367">
+  \[  L_J[\Phi ,\Pi ]=\mathbb E_{u_0\sim \Pi }\, e_J(\Phi ;u_0)^2 ,\qquad L[\Phi ,\Pi ]=L_1[\Phi ,\Pi ].  \]
+</div>
+<p> In Lean this is a Bochner integral; every statement that uses it carries hypotheses (bounded state space, measurable maps, finite measure) that make the integrand integrable. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-emp-risk">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">255</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#def:lt-emp-risk">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.empRisk" class="lean_decl">LongTime.empRisk</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   For training inputs \(u_{0,1},\dots ,u_{0,n}\), </p>
+<div class="displaymath" id="a0000000368">
+  \[  \widehat L_n[\Phi ]=\frac1n\sum _{i=1}^n e_1(\Phi ;u_{0,i})^2 .  \]
+</div>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-ball-count">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">256</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#def:lt-ball-count">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.ballCount" class="lean_decl">LongTime.ballCount</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For training inputs \(u_{0,1},\dots ,u_{0,n}\), a point \(u_\ast \) and \(r{\gt}0\), \(N_r=\# \{ i:u_{0,i}\in B_r(u_\ast )\} \) counts the training inputs in the open ball \(B_r(u_\ast )\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="ass:local">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">257</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#ass:local">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.LocalAssumption" class="lean_decl">LongTime.LocalAssumption</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Fix \(u_\ast \in U_0\) with \(\Phi _\ast (u_\ast )=u_\ast \). For some \(R{\gt}0\), integer \(J_0\ge 0\) and \(\delta _\ast ,\widehat\delta \in [0,1)\), </p>
+<div class="displaymath" id="a0000000369">
+  \begin{gather*}  \Phi _\ast ^{J_0}(\mathcal C)\cup \widehat\Phi ^{J_0}(\mathcal C) \subseteq \overline B_R(u_\ast ),\\ \operatorname {Lip}_{\overline B_R(u_\ast )}(\Phi _\ast )\le \delta _\ast ,\quad \operatorname {Lip}_{\overline B_R(u_\ast )}(\widehat\Phi )\le \widehat\delta ,\\ e_1(\widehat\Phi ;u_\ast )=\| \widehat\Phi (u_\ast )-u_\ast \| _X \le (1-\widehat\delta )R. \end{gather*}
+</div>
+<p> Here \(\overline B_R(u_\ast )\) is the closed ball in \(U_0\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="ass:stat">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">258</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#ass:stat">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.StatAssumption" class="lean_decl">LongTime.StatAssumption</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Let \(X\) be separable, \(U_0\) bounded and \(\Phi _\ast \) Lipschitz on \(U_0\). The fitted map \(\widehat\Phi _n:U_0\to U_0\) is jointly measurable in the training randomness and the input. </p>
+<p>In Lean: one fixed Borel measurable map \(\widehat\Phi \), an explicit bound \(D\) of \(\operatorname {diam}(U_0)\), and a Lipschitz target map. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="ass:attraction">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">259</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#ass:attraction">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.AttractionAssumption" class="lean_decl">LongTime.AttractionAssumption</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For a fixed point \(u_\ast \) of \(\Phi _\ast \), </p>
+<div class="displaymath" id="a0000000370">
+  \[  \lim _{j\to \infty }\mathbb E_{u_0\sim \Pi _{\mathrm{test}}}\| u_j-u_\ast \| _X^2=0 .  \]
+</div>
+<p> Fix \(R{\gt}0\) and \(\widehat\delta \in [0,1)\) with \(\operatorname {Lip}_{\overline B_R(u_\ast )}(\widehat\Phi _n)\le \widehat\delta \). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-local-bound">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">260</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#def:lt-local-bound">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.localBound" class="lean_decl">LongTime.localBound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For \(R{\gt}0\), \(\delta _\ast ,\widehat\delta \in [0,1)\), \(b\ge 0\) and an integer \(k\ge 0\), the right-hand side of the bound of <span class="ttfamily">thm:local</span> at \(J=J_0+k\) is </p>
+<div class="displaymath" id="a0000000371">
+  \[  \beta _k=R\delta _\ast ^{k} +\left(R-\frac{b}{1-\widehat\delta }\right)\widehat\delta ^{k} +\frac{b}{1-\widehat\delta },\qquad b=e_1(\widehat\Phi ;u_\ast ).  \]
+</div>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-C-loc">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">261</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#def:lt-C-loc">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.Cloc" class="lean_decl">LongTime.Cloc</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  With \(\bar\eta =\widehat\delta +L_\ast \), where \(L_\ast \) bounds \(\operatorname {Lip}_{\overline B_R(u_\ast )}(\Phi _\ast )\), and \(D\) a bound of \(\operatorname {diam}(U_0)\), </p>
+<div class="displaymath" id="a0000000372">
+  \[  C_{\rm loc}=\max \left\{ \frac{\bar\eta +2c_\Pi ^{-\frac{1}{2}}}{1-\widehat\delta }, \frac{D}{R_0}\right\} ^{2} \max \left\{ 1,\left(\frac{8}{c_\Pi }\right)^{\frac{2}{\alpha }}\right\} .  \]
+</div>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-order-scalar-map">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">262</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#def:lt-order-scalar-map">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.OrderScalarMap" class="lean_decl">LongTime.OrderScalarMap</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Let \(\mathcal C=\{ u:a\mathbf1\le u\le b\mathbf1\} \) in the space of real grid functions with the pointwise order. A map \(\Phi \) <em>preserves order on \(\mathcal C\) with scalar map \(y\)</em> if \(u\le w\) implies \(\Phi (u)\le \Phi (w)\) for \(u,w\in \mathcal C\), \(\Phi (c\mathbf1)=y(c)\mathbf1\) for \(c\in [a,b]\), and \(y:[a,b]\to [a,b]\) is continuous. These are the hypotheses of <span class="ttfamily">thm:order-limit</span> on the pair \((\widehat\Phi ,\widehat Y_T)\), and the properties of the true flow \((\Phi _\ast ,Y_T)\) used in its proof. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-endpoint-radius">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">263</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#def:lt-endpoint-radius">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.endpointRadius" class="lean_decl">LongTime.endpointRadius</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For a scalar map \(y:[a,b]\to [a,b]\), a point \(z\) and an integer \(J\ge 0\), </p>
+<div class="displaymath" id="a0000000373">
+  \[  \rho _J(y;z)=\max _{c\in \{ a,b\} }|y^{J}(c)-z| .  \]
+</div>
+<p> With \(y=\widehat Y_T\) and \(z=z_\ast \) this is the predicted radius \(\widehat R_{\mathcal C}(J)\); with \(y=Y_T\) it is the true radius \(R_{\mathcal C}(JT)\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-tail-bound">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">264</span>
+    <span class="definition_thmtitle">The bound \(B_J\) from two constant inputs</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0015.html#def:lt-tail-bound">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.tailBound" class="lean_decl">LongTime.tailBound</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    For scalar maps \(Y_T,\widehat Y_T:[a,b]\to [a,b]\), a point \(z\) and an integer \(J\ge 0\), with \(R_{\mathcal C}(JT)=\max _{c\in \{ a,b\} }|Y_T^{\, J}(c)-z|\) and \(\widehat R_{\mathcal C}(J)=\max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-z|\), </p>
+<div class="displaymath" id="a0000000374">
+  \[  B_J:=R_{\mathcal C}(JT)+\widehat R_{\mathcal C}(J).  \]
+</div>
+<p> In the Allen–Cahn case \(z=1\) in signed coordinates and \(\mathcal C=\mathcal C_\sigma \). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0014.html" title="Long-time prediction with learned solution operators"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0014.html" title="Long-time prediction with learned solution operators"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0016.html" title="Deterministic error propagation"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

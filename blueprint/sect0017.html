@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Statistical generalization bounds</title>
+<link rel="next" href="sect0018.html" title="Order and the limiting error" />
+<link rel="prev" href="sect0016.html" title="Deterministic error propagation" />
+<link rel="up" href="sect0014.html" title="Long-time prediction with learned solution operators" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Generalization Error Bounds for Neural Operator</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Generalization error bounds for Picard-type operator learning</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Abstract Picard systems</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Risks, samples and Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Picard truncation and reconstruction errors</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Generalization error bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Entropy integrals and the practical scaling</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Long-time prediction by local rollout</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Semilinear equations and the Picard assumption</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">The semilinear heat equation on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">The Picard-type Fourier neural operator on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">The Fourier truncation rate and the choice of parameters</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active">
+  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
+ </li>
+<li class="">
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000018">15 Statistical generalization bounds</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:ball">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">285</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#lem:ball">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000411"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.lem_ball" class="lean_decl">LongTime.lem_ball</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\Pi \) be a probability law on \(U_0\) and let \(h:U_0\to [0,\infty )\) be Borel measurable. If \(h(u)\le h(w)+\eta \| u-w\| _X\) for all \(w\in B_r(u)\), where \(\eta \ge 0\) and \(\Pi (B_r(u)){\gt}0\), then </p>
+<div class="displaymath" id="a0000000412">
+  \[  h(u)\le \eta r+\frac{\| h\| _{L^2(\Pi )}}{\sqrt{\Pi (B_r(u))}}.  \]
+</div>
+<p> In Lean \(\Pi \) is a finite measure, \(h^2\) is assumed integrable, and \(h\) is any real function (nonnegativity is not used). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000411">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 0. If \(h(u)\le \eta r\) there is nothing to prove; let \(c=h(u)-\eta r{\gt}0\). </p>
+<p>Step 1. On the ball, \(h(u)\le h(w)+\eta r\), that is \(0{\lt}c\le h(w)\), hence \(c^2\le h(w)^2\). Integrate over the ball: \(c^2\, \Pi (B_r(u))\le \int _{B_r(u)}h^2\, d\Pi \). (This is the conditional mean square of the draft’s proof; squaring the pointwise bound first makes Cauchy–Schwarz unnecessary, and only the integrability of \(h^2\) is used.) Then enlarge the domain of integration to the whole space. </p>
+<p>Step 2. Take square roots: \(c\le \| h\| _{L^2(\Pi )}/\sqrt{\Pi (B_r(u))}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-eta-bar">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">286</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#claim:lt-eta-bar">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000413"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.one_step_error_le_of_lipschitzOnWith" class="lean_decl">LongTime.one_step_error_le_of_lipschitzOnWith</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  If \(\operatorname {Lip}_{\overline B_R(u_\ast )}(\widehat\Phi )\le \widehat\delta \) and \(\operatorname {Lip}_{\overline B_R(u_\ast )}(\Phi _\ast )\le L_\ast \), then for \(w\in \overline B_R(u_\ast )\) and \(\bar\eta =\widehat\delta +L_\ast \), </p>
+<div class="displaymath" id="a0000000414">
+  \[  e_1(\widehat\Phi ;u_\ast )\le e_1(\widehat\Phi ;w)+\bar\eta \, \| w-u_\ast \| _X .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000413">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Triangle inequality: \(\| \widehat\Phi (u_\ast )-\Phi _\ast (u_\ast )\|  \le \| \widehat\Phi (u_\ast )-\widehat\Phi (w)\| +\| \widehat\Phi (w)-\Phi _\ast (w)\|  +\| \Phi _\ast (w)-\Phi _\ast (u_\ast )\| \); the first term is at most \(\widehat\delta \| w-u_\ast \| \) and the last one at most \(L_\ast \| w-u_\ast \| \) because \(u_\ast \) and \(w\) lie in the ball. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:empirical-ball">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">287</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#eq:empirical-ball">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000415"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-emp-risk">Definition 255</a></li>
+          
+          <li><a href="sect0015.html#def:lt-ball-count">Definition 256</a></li>
+          
+          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_empirical_ball" class="lean_decl">LongTime.eq_empirical_ball</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Set \(b_n=e_1(\widehat\Phi _n;u_\ast )\) and \(\bar\eta =\widehat\delta +\operatorname {Lip}_{\overline B_R(u_\ast )}(\Phi _\ast )\). For \(0{\lt}r\le R\), let \(I_r=\{ i:u_{0,i}\in B_r(u_\ast )\} \) and \(N_r=|I_r|\). Each \(i\in I_r\) satisfies \(b_n\le \bar\eta r+e_1(\widehat\Phi _n;u_{0,i})\). If \(N_r{\gt}0\), averaging gives </p>
+<div class="displaymath" id="a0000000416">
+  \[  b_n\le \bar\eta r+ \left(\frac{1}{N_r}\sum _{i\in I_r}e_1(\widehat\Phi _n;u_{0,i})^2\right)^{\frac{1}{2}} \le \bar\eta r+\sqrt{\frac{n\widehat L_n[\widehat\Phi _n]}{N_r}}.  \]
+</div>
+<p> This inequality holds for each sample and every fit satisfying the local Lipschitz bound. In Lean the hypothesis is \(b_n\le e_1(\widehat\Phi _n;w)+\eta \| w-u_\ast \| _X\) for \(w\in B_r(u_\ast )\), for any \(\eta \ge 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000415">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. For \(i\) with \(u_{0,i}\in B_r(u_\ast )\): \(b_n\le \eta r+e_1(\widehat\Phi _n;u_{0,i})\). If \(c=b_n-\eta r\le 0\) there is nothing to prove; otherwise \(c^2\le e_1(\widehat\Phi _n;u_{0,i})^2\). </p>
+<p>Step 2. Sum over the \(N_r\) such inputs: \(N_r\, c^2\le \sum _{i\in I_r}e_1(\widehat\Phi _n;u_{0,i})^2\). (Squaring before averaging replaces the Cauchy–Schwarz step of the draft.) </p>
+<p>Step 3. The sum over \(I_r\) is at most the sum over all inputs, which is \(n\widehat L_n[\widehat\Phi _n]\). Hence \(c\le \sqrt{n\widehat L_n[\widehat\Phi _n]/N_r}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-late-fixed-limit">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">288</span>
+    <span class="theorem_thmtitle">Limiting test risk at a fixed point of the model</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#claim:lt-late-fixed-limit">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000417"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-risk">Definition 254</a></li>
+          
+          <li><a href="sect0015.html#ass:stat">Definition 258</a></li>
+          
+          <li><a href="sect0015.html#ass:attraction">Definition 259</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-ball-rate">Theorem 358</a></li>
+          
+          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.tendsto_risk_of_isFixedPt" class="lean_decl">LongTime.tendsto_risk_of_isFixedPt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let <span class="ttfamily">ass:stat</span> and <span class="ttfamily">ass:attraction</span> hold and set \(b_n=e_1(\widehat\Phi _n;u_\ast )\). Suppose \(b_n\le (1-\widehat\delta )R\) and, for \(\Pi _{\mathrm{test}}\)-almost every \(u_0\), some \(j\) satisfies \(\widehat\Phi _n^j(u_0)\in \overline B_R(u_\ast )\). If \(\widehat u\in \overline B_R(u_\ast )\) is a fixed point of \(\widehat\Phi _n\), then </p>
+<div class="displaymath" id="a0000000418">
+  \[  \lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]=\| \widehat u-u_\ast \| _X^2, \qquad \lim _{J\to \infty }\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} =\| \widehat u-u_\ast \| _X .  \]
+</div>
+<p> The state space need not be complete. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000417">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. For almost every test input, the prediction enters the ball in finite time, stays there and converges to \(\widehat u\) (<span class="ttfamily">lem:tm-ball-rate</span>). All distances are bounded by \(\operatorname {diam}(U_0)\); dominated convergence gives \(\mathbb E\| \widehat u_J-\widehat u\| \to 0\). </p>
+<p>Step 2. The mean-square attraction of the true states and Jensen’s inequality \(\mathbb E\| u_J-u_\ast \| \le (\mathbb E\| u_J-u_\ast \| ^2)^{1/2}\) (the test law is a probability measure) give \(\mathbb E\| u_J-u_\ast \| \to 0\). </p>
+<p>Step 3. By the triangle inequality, \(\big|e_J(\widehat\Phi _n;u_0)-\| \widehat u-u_\ast \| \big| \le \| \widehat u_J-\widehat u\| +\| u_J-u_\ast \| \), and both \(e_J\) and \(\| \widehat u-u_\ast \| \) are at most \(\operatorname {diam}(U_0)\). Hence \(\big|L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]-\| \widehat u-u_\ast \| ^2\big| \le 2\operatorname {diam}(U_0)\bigl(\mathbb E\| \widehat u_J-\widehat u\|  +\mathbb E\| u_J-u_\ast \| \bigr)\to 0\). </p>
+<p>Step 4. Take square roots: \(\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]}\to \| \widehat u-u_\ast \| \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:late">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">289</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#eq:late">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000419"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-risk">Definition 254</a></li>
+          
+          <li><a href="sect0015.html#ass:stat">Definition 258</a></li>
+          
+          <li><a href="sect0015.html#ass:attraction">Definition 259</a></li>
+          
+          <li><a href="sect0017.html#claim:lt-late-fixed-limit">Theorem 288</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-ball-fixed-point">Theorem 359</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-ball-fixed-lower">Theorem 357</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-ball-fixed-upper">Theorem 356</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_late" class="lean_decl">LongTime.eq_late</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let <span class="ttfamily">ass:stat</span> and <span class="ttfamily">ass:attraction</span> hold and set \(b_n=e_1(\widehat\Phi _n;u_\ast )\). Suppose \(b_n\le (1-\widehat\delta )R\) and, for \(\Pi _{\mathrm{test}}\)-almost every \(u_0\), some \(j\) satisfies \(\widehat\Phi _n^j(u_0)\in \overline B_R(u_\ast )\). Then \(\widehat\Phi _n\) has a unique fixed point \(\widehat u_{\ast ,n}\) in this ball and </p>
+<div class="displaymath" id="a0000000420">
+  \[  \lim _{J\to \infty }\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} =\| \widehat u_{\ast ,n}-u_\ast \| _X ,\qquad \frac{b_n}{1+\widehat\delta }\le \| \widehat u_{\ast ,n}-u_\ast \| _X \le \frac{b_n}{1-\widehat\delta }.  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000419">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. The inequality \(b_n\le (1-\widehat\delta )R\) makes \(\overline B_R(u_\ast )\) invariant under \(\widehat\Phi _n\). Since the ball is complete and \(\widehat\delta {\lt}1\), the contraction mapping theorem gives a unique fixed point \(\widehat u_{\ast ,n}\) in this ball (<span class="ttfamily">lem:tm-ball-fixed-point</span>). The fixed-point identity gives \(\big|b_n-\| \widehat u_{\ast ,n}-u_\ast \| \big|\le \widehat\delta \| \widehat u_{\ast ,n}-u_\ast \| \), hence the two bounds (<span class="ttfamily">lem:tm-ball-fixed-lower</span>, <span class="ttfamily">lem:tm-ball-fixed-upper</span>); no contraction of the true map is used. </p>
+<p>Step 2. For this fixed point, <span class="ttfamily">claim:lt-late-fixed-limit</span> gives \(\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]}\to \| \widehat u_{\ast ,n}-u_\ast \| \): almost every prediction enters the ball and converges to \(\widehat u_{\ast ,n}\), the true states converge to \(u_\ast \) in mean square, and all distances are bounded by \(\operatorname {diam}(U_0)\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:mass">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">290</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#eq:mass">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000421"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-risk">Definition 254</a></li>
+          
+          <li><a href="sect0015.html#ass:stat">Definition 258</a></li>
+          
+          <li><a href="sect0017.html#lem:ball">Theorem 285</a></li>
+          
+          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_mass" class="lean_decl">LongTime.eq_mass</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(b_n=e_1(\widehat\Phi _n;u_\ast )\). If \(u_\ast \in \operatorname {supp}\Pi _{\mathrm{train}}\), set \(\eta _\ast =\operatorname {Lip}_{\overline B_R(u_\ast )}(\widehat\Phi _n-\Phi _\ast )\). Then </p>
+<div class="displaymath" id="a0000000422">
+  \[  b_n\le \inf _{0{\lt}r\le R} \left\{ \eta _\ast r+\sqrt{\frac{L[\widehat\Phi _n,\Pi _{\rm train}]}{\Pi _{\mathrm{train}}(B_r(u_\ast ))}}\right\} .  \]
+</div>
+<p> In Lean: for every \(0{\lt}r\le R\) with \(\Pi _{\mathrm{train}}(B_r(u_\ast )){\gt}0\) and every \(\eta \ge 0\) with \(b_n\le e_1(\widehat\Phi _n;w)+\eta \| w-u_\ast \| _X\) on the ball. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000421">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Apply <span class="ttfamily">lem:ball</span> to \(h=e_1(\widehat\Phi _n;\cdot )\), which is measurable and bounded by \(\operatorname {diam}(U_0)\), at the point \(u_\ast \): \(h(u_\ast )=b_n\) because \(\Phi _\ast (u_\ast )=u_\ast \), and \(\| h\| _{L^2(\Pi _{\rm train})}^2=L[\widehat\Phi _n,\Pi _{\rm train}]\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:late">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">291</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#thm:late">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000423"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-risk">Definition 254</a></li>
+          
+          <li><a href="sect0015.html#ass:stat">Definition 258</a></li>
+          
+          <li><a href="sect0015.html#ass:attraction">Definition 259</a></li>
+          
+          <li><a href="sect0017.html#eq:mass">Theorem 290</a></li>
+          
+          <li><a href="sect0017.html#eq:late">Theorem 289</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.thm_late" class="lean_decl">LongTime.thm_late</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let <span class="ttfamily">ass:attraction</span> hold and set \(b_n=e_1(\widehat\Phi _n;u_\ast )\). Suppose \(b_n\le (1-\widehat\delta )R\) and, for \(\Pi _{\mathrm{test}}\)-almost every \(u_0\), some \(j\) satisfies \(\widehat\Phi _n^j(u_0)\in \overline B_R(u_\ast )\). Then \(\widehat\Phi _n\) has a unique fixed point \(\widehat u_{\ast ,n}\) in this ball and </p>
+<div class="displaymath" id="a0000000424">
+  \[  \lim _{J\to \infty }\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} =\| \widehat u_{\ast ,n}-u_\ast \| _X .  \]
+</div>
+<p> Both bounds \(\frac{b_n}{1+\widehat\delta }\le \| \widehat u_{\ast ,n}-u_\ast \| _X\le \frac{b_n}{1-\widehat\delta }\) apply to this limit. If \(u_\ast \in \operatorname {supp}\Pi _{\mathrm{train}}\), set \(\eta _\ast =\operatorname {Lip}_{\overline B_R(u_\ast )}(\widehat\Phi _n-\Phi _\ast )\). Then </p>
+<div class="displaymath" id="a0000000425">
+  \[  b_n\le \inf _{0{\lt}r\le R} \left\{ \eta _\ast r+\sqrt{\frac{L[\widehat\Phi _n,\Pi _{\rm train}]}{\Pi _{\mathrm{train}}(B_r(u_\ast ))}}\right\} .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000423">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The first part is <span class="ttfamily">eq:late</span>. If \(u_\ast \) is in the training support, every ball \(B_r(u_\ast )\) has positive probability, and the second part is <span class="ttfamily">eq:mass</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="rem:known-late">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">292</span>
+    <span class="theorem_thmtitle">A known equilibrium: the limiting test risk</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#rem:known-late">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000426"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-risk">Definition 254</a></li>
+          
+          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          
+          <li><a href="sect0015.html#ass:stat">Definition 258</a></li>
+          
+          <li><a href="sect0015.html#ass:attraction">Definition 259</a></li>
+          
+          <li><a href="sect0017.html#claim:lt-late-fixed-limit">Theorem 288</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.rem_known_late" class="lean_decl">LongTime.rem_known_late</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    If \(u_\ast \) is known, we can restrict a class of time maps \(\mathcal H\) to \(\{ \Phi \in \mathcal H:\Phi (u_\ast )=u_\ast \} \). Then \(e_1(\widehat\Phi ;u_\ast )=0\). Under the remaining assumptions of <span class="ttfamily">thm:late</span>, \(L_J\to 0\) for each fixed \(n\), without a local mass condition. </p>
+<p><em>Formalization.</em> For one fixed measurable map \(\widehat\Phi _n\) with \(\widehat\Phi _n(u_\ast )=u_\ast \): let <span class="ttfamily">ass:stat</span> and <span class="ttfamily">ass:attraction</span> hold and suppose that for \(\Pi _{\mathrm{test}}\)-almost every \(u_0\) some \(j\) satisfies \(\widehat\Phi _n^j(u_0)\in \overline B_R(u_\ast )\). Then \(b_n=e_1(\widehat\Phi _n;u_\ast )=0\) and </p>
+<div class="displaymath" id="a0000000427">
+  \[  \lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]=0 .  \]
+</div>
+<p> Compared with <span class="ttfamily">thm:late</span>: the hypothesis \(b_n\le (1-\widehat\delta )R\) holds automatically; the second part of that theorem (the bound of \(b_n\) through the training risk and the training mass of balls about \(u_\ast \)) is not used, so no training law appears; the state space need not be complete, because the fixed point of \(\widehat\Phi _n\) in the ball is \(u_\ast \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000426">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Both maps fix \(u_\ast \), so \(b_n=e_1(\widehat\Phi _n;u_\ast )=0\); in particular \(b_n\le (1-\widehat\delta )R\). </p>
+<p>Step 2. The point \(u_\ast \) is a fixed point of \(\widehat\Phi _n\) in the ball, so <span class="ttfamily">claim:lt-late-fixed-limit</span> with \(\widehat u=u_\ast \) gives \(L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\to \| u_\ast -u_\ast \| _X^2=0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-late-limit">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">293</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#claim:lt-late-limit">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000428"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-risk">Definition 254</a></li>
+          
+          <li><a href="sect0015.html#ass:stat">Definition 258</a></li>
+          
+          <li><a href="sect0015.html#ass:attraction">Definition 259</a></li>
+          
+          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          
+          <li><a href="sect0017.html#eq:late">Theorem 289</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.exists_tendsto_risk" class="lean_decl">LongTime.exists_tendsto_risk</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of <span class="ttfamily">eq:late</span>, with \(d=\| \widehat u_{\ast ,n}-u_\ast \| _X\), </p>
+<div class="displaymath" id="a0000000429">
+  \[  \lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]=d^2,\qquad 0\le d\le \min \left\{ \operatorname {diam}(U_0),\frac{b_n}{1-\widehat\delta }\right\} .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000428">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Take \(d=\| \widehat u_{\ast ,n}-u_\ast \| \) from <span class="ttfamily">eq:late</span>; it is at most \(\operatorname {diam}(U_0)\), and \(L_J=(\sqrt{L_J})^2\to d^2\) since \(L_J\ge 0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="cor:power">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">294</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#cor:power">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000430"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-risk">Definition 254</a></li>
+          
+          <li><a href="sect0015.html#ass:stat">Definition 258</a></li>
+          
+          <li><a href="sect0015.html#ass:attraction">Definition 259</a></li>
+          
+          <li><a href="sect0017.html#eq:mass">Theorem 290</a></li>
+          
+          <li><a href="sect0017.html#claim:lt-late-limit">Theorem 293</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.cor_power" class="lean_decl">LongTime.cor_power</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the assumptions of <span class="ttfamily">thm:late</span>, suppose that for some \(c_\Pi ,\alpha {\gt}0\) and \(0{\lt}R_0\le R\), </p>
+<div class="displaymath" id="a0000000431">
+  \[  \Pi _{\mathrm{train}}(B_r(u_\ast ))\ge c_\Pi r^\alpha \quad (0{\lt}r\le R_0).  \]
+</div>
+<p> On the event \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\), if \(\varepsilon _n^{\frac{2}{\alpha +2}}\le R_0\), then </p>
+<div class="displaymath" id="a0000000432">
+  \[  \lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}] \le \frac{(\eta _\ast +c_\Pi ^{-\frac{1}{2}})^2}{(1-\widehat\delta )^2} (\varepsilon _n^2)^{\frac{2}{\alpha +2}} .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000430">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. If \(\varepsilon _n{\gt}0\), use \(r=\varepsilon _n^{\frac{2}{\alpha +2}}\le R_0\) in <span class="ttfamily">eq:mass</span>, with \(\Pi _{\rm train}(B_r(u_\ast ))\ge c_\Pi r^\alpha \) and \(\varepsilon _n^2=r^{\alpha +2}\): \(b_n\le \eta _\ast r+c_\Pi ^{-\frac12}\varepsilon _nr^{-\frac{\alpha }{2}} =(\eta _\ast +c_\Pi ^{-\frac12})\varepsilon _n^{\frac{2}{\alpha +2}}\). </p>
+<p>Step 2. If \(\varepsilon _n=0\), then \(L[\widehat\Phi _n,\Pi _{\rm train}]=0\) and <span class="ttfamily">eq:mass</span> gives \(b_n\le \eta _\ast r\) for every \(0{\lt}r\le R_0\); let \(r\downarrow 0\): \(b_n=0\). </p>
+<p>Step 3. By <span class="ttfamily">eq:late</span> the limit of \(L_J\) exists and equals \(\| \widehat u_{\ast ,n}-u_\ast \| ^2\le (b_n/(1-\widehat\delta ))^2\); square the bound of \(b_n\) and use \((\varepsilon _n^2)^{\frac{2}{\alpha +2}}=(\varepsilon _n^{\frac{2}{\alpha +2}})^2\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-power-atom">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">295</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#claim:lt-power-atom">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000433"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-risk">Definition 254</a></li>
+          
+          <li><a href="sect0015.html#ass:stat">Definition 258</a></li>
+          
+          <li><a href="sect0015.html#ass:attraction">Definition 259</a></li>
+          
+          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          
+          <li><a href="sect0017.html#claim:lt-late-limit">Theorem 293</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.cor_power_atom" class="lean_decl">LongTime.cor_power_atom</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the assumptions of <span class="ttfamily">thm:late</span>, if \(\Pi _{\mathrm{train}}(\{ u_\ast \} )=p_\ast {\gt}0\), then \(p_\ast b_n^2\le L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\), so on the event \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\) the limiting risk \(\lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\) is at most \(\varepsilon _n^2/(p_\ast (1-\widehat\delta )^2)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000433">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Restricting the integral of \(e_1(\widehat\Phi _n;\cdot )^2\) to the atom gives \(p_\ast b_n^2\le L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\). </p>
+<p>Step 2. By <span class="ttfamily">eq:late</span> the limit of \(L_J\) is \(\| \widehat u_{\ast ,n}-u_\ast \| ^2\le b_n^2/(1-\widehat\delta )^2\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-count-tail">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">296</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#claim:lt-count-tail">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000434"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-ball-count">Definition 256</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-bernoulli-lower-tail">Theorem 369</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.measureReal_ballCount_lt_le" class="lean_decl">LongTime.measureReal_ballCount_lt_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(n\) i.i.d. inputs with law \(\Pi _{\rm train}\) and \(r\in \mathbb R\), the count \(N_r\) is a sum of \(n\) independent indicators with mean \(\mu =n\Pi _{\mathrm{train}}(B_r(u_\ast ))\), and </p>
+<div class="displaymath" id="a0000000435">
+  \[  \mathbb P\left\{ N_r{\lt}\frac{\mu }{2}\right\} \le e^{-\frac{\mu }{8}} .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000434">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The coordinates of the product measure are independent, and each has law \(\Pi _{\rm train}\); apply <span class="ttfamily">lem:tm-bernoulli-lower-tail</span> to the events \(\{ u_{0,i}\in B_r(u_\ast )\} \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:local-count">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">297</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#eq:local-count">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000436"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-ball-count">Definition 256</a></li>
+          
+          <li><a href="sect0017.html#claim:lt-count-tail">Theorem 296</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_local_count" class="lean_decl">LongTime.eq_local_count</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Draw \(n\) i.i.d. inputs from \(\Pi _{\rm train}\) and suppose \(\Pi _{\mathrm{train}}(B_r(u_\ast ))\ge c_\Pi r^\alpha \) for \(0{\lt}r\le R_0\). Let \(0{\lt}\zeta {\lt}1\). Put \(s=(8\log (2/\zeta )/(nc_\Pi ))^{\frac{1}{\alpha }}\) and \(s_k=2^{\frac{k}{\alpha }}s\) for \(k\ge 0\). For \(s_k\le R_0\), the count \(N_{s_k}\) is binomial with mean \(\mu _k=n\Pi _{\mathrm{train}}(B_{s_k}(u_\ast ))\ge nc_\Pi s_k^\alpha \). Hence </p>
+<div class="displaymath" id="a0000000437">
+  \[  \mathbb P\left\{ N_{s_k}{\lt}\frac{\mu _k}{2}\right\}  \le e^{\frac{\mu _k}{2}}\mathbb E e^{-N_{s_k}} \le e^{-(\frac{1}{2}-e^{-1})\mu _k}\le e^{-\frac{\mu _k}{8}} \le \left(\frac{\zeta }{2}\right)^{2^k}.  \]
+</div>
+<p> Since \(2^k\ge k+1\), a union bound gives a failure probability at most \(\zeta /(2-\zeta )\le \zeta \). On the success event, for \(s\le r\le R_0\), choose \(s_k\le r{\lt}s_{k+1}\). Then </p>
+<div class="displaymath" id="a0000000438">
+  \[  N_r\ge N_{s_k}\ge \frac{nc_\Pi s_k^\alpha }{2}\ge \frac{nc_\Pi r^\alpha }{4} .  \]
+</div>
+<p> The event only uses the inputs and fixed parameters. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000436">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 0. For \(n=0\) the claim is trivial (the lower bound is \(0\)); let \(n\ge 1\). </p>
+<p>Step 1. Put \(s=(8\log (2/\zeta )/(nc_\Pi ))^{1/\alpha }\) and \(s_k=2^{k/\alpha }s=(2^k s^\alpha )^{1/\alpha }\). For \(s_k\le R_0\) the count \(N_{s_k}\) is a sum of \(n\) independent indicators with mean \(\mu _k=n\Pi _{\mathrm{train}}(B_{s_k}(u_\ast ))\ge nc_\Pi s_k^\alpha =2^k\cdot 8\log (2/\zeta )\). </p>
+<p>Step 2. By the lower tail bound <span class="ttfamily">lem:tm-bernoulli-lower-tail</span> (<span class="ttfamily">claim:lt-count-tail</span>), \(\mathbb P\{ N_{s_k}{\lt}\mu _k/2\} \le e^{-\mu _k/8}\le (\zeta /2)^{2^k}\le (\zeta /2)^{k+1}\), since \(2^k\ge k+1\). </p>
+<p>Step 3. The event \(A\) is the complement of the union over \(k\) of the events \(\{ s_k\le R_0,\  N_{s_k}{\lt}\mu _k/2\} \). The union bound gives a failure probability at most \(\sum _{k\ge 0}(\zeta /2)^{k+1}=\zeta /(2-\zeta )\le \zeta \). </p>
+<p>Step 4. On \(A\), for \(s\le r\le R_0\) choose \(k\) with \(s_k\le r{\lt}s_{k+1}\), that is \(2^k\le r^\alpha /s^\alpha {\lt}2^{k+1}\) (\(k=\lfloor \log _2\lfloor r^\alpha /s^\alpha \rfloor \rfloor \)): \(N_r\ge N_{s_k}\ge \mu _k/2\ge nc_\Pi s_k^\alpha /2=nc_\Pi s_{k+1}^\alpha /4\ge nc_\Pi r^\alpha /4\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:direct">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">298</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#thm:direct">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000439"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-risk">Definition 254</a></li>
+          
+          <li><a href="sect0015.html#ass:stat">Definition 258</a></li>
+          
+          <li><a href="sect0015.html#def:lt-emp-risk">Definition 255</a></li>
+          
+          <li><a href="sect0015.html#def:lt-C-loc">Definition 261</a></li>
+          
+          <li><a href="sect0015.html#ass:attraction">Definition 259</a></li>
+          
+          <li><a href="sect0017.html#claim:lt-eta-bar">Theorem 286</a></li>
+          
+          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          
+          <li><a href="sect0017.html#claim:lt-late-limit">Theorem 293</a></li>
+          
+          <li><a href="sect0017.html#eq:empirical-ball">Theorem 287</a></li>
+          
+          <li><a href="sect0015.html#def:lt-ball-count">Definition 256</a></li>
+          
+          <li><a href="sect0017.html#eq:local-count">Theorem 297</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.thm_direct" class="lean_decl">LongTime.thm_direct</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Fix \(u_\ast ,R,\widehat\delta ,c_\Pi ,\alpha ,R_0\) before drawing \(n\) i.i.d. inputs from \(\Pi _{\rm train}\). Suppose the mass condition \(\Pi _{\mathrm{train}}(B_r(u_\ast ))\ge c_\Pi r^\alpha \) \((0{\lt}r\le R_0)\), with \(0{\lt}R_0\le R\), holds. For \(0{\lt}\zeta {\lt}1\), with probability at least \(1-\zeta \), every fit satisfying the conditions of <span class="ttfamily">thm:late</span> obeys </p>
+<div class="displaymath" id="a0000000440">
+  \[  \begin{aligned} & \lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\\ & \quad \le C_{\rm loc}\max \left\{  \widehat L_n[\widehat\Phi _n]^{\frac{2}{\alpha +2}}, \left(\frac{\log (2/\zeta )}{n}\right)^{\frac{2}{\alpha }} \right\} . \end{aligned}  \]
+</div>
+<p> Here \(C_{\rm loc}\) depends only on the fixed parameters, \(\operatorname {diam}(U_0)\) and the Lipschitz constant of \(\Phi _\ast \) on the ball: </p>
+<div class="displaymath" id="a0000000441">
+  \[  C_{\rm loc}=\max \left\{ \frac{\bar\eta +2c_\Pi ^{-\frac{1}{2}}}{1-\widehat\delta }, \frac{\operatorname {diam}(U_0)}{R_0}\right\} ^{2} \max \left\{ 1,\left(\frac{8}{c_\Pi }\right)^{\frac{2}{\alpha }}\right\} ,\qquad \bar\eta =\widehat\delta +\operatorname {Lip}_{\overline B_R(u_\ast )}(\Phi _\ast ).  \]
+</div>
+<p> The event depends only on the inputs. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000439">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 0. Take the event \(A\) of <span class="ttfamily">eq:local-count</span>; it only uses the inputs and the fixed parameters. Fix a sample in \(A\) and a fit satisfying the stated conditions. Set \(b_n=e_1(\widehat\Phi _n;u_\ast )\) and \(\bar\eta =\widehat\delta +\operatorname {Lip}_{\overline B_R(u_\ast )}(\Phi _\ast )\). By <span class="ttfamily">eq:late</span> (<span class="ttfamily">claim:lt-late-limit</span>), the limit exists and equals \(d^2=\| \widehat u_{\ast ,n}-u_\ast \| ^2\), with \(d\le b_n/(1-\widehat\delta )\) and \(d\le \operatorname {diam}(U_0)\); it suffices to bound \(b_n\). </p>
+<p>Step 1. <span class="ttfamily">eq:empirical-ball</span> (with <span class="ttfamily">claim:lt-eta-bar</span>): for \(0{\lt}r\le R\) with \(N_r{\gt}0\), \(b_n\le \bar\eta r+\sqrt{n\widehat L_n[\widehat\Phi _n]/N_r}\). </p>
+<p>Step 2. <span class="ttfamily">eq:local-count</span>: on \(A\), \(N_r\ge nc_\Pi r^\alpha /4\) for \(s\le r\le R_0\), \(s=(8\log (2/\zeta )/(nc_\Pi ))^{1/\alpha }\). </p>
+<p>Step 3. Take \(r=\max \{ s,\widehat L_n[\widehat\Phi _n]^{\frac{1}{\alpha +2}}\} \). If \(r\le R_0\), then \(b_n\le (\bar\eta +2c_\Pi ^{-\frac12})r\), since \(\widehat L_n[\widehat\Phi _n]\le r^{\alpha +2}\); hence \(d\le \frac{\bar\eta +2c_\Pi ^{-1/2}}{1-\widehat\delta }\, r\). </p>
+<p>Step 3’. If \(r{\gt}R_0\), the distance \(d=\| \widehat u_{\ast ,n}-u_\ast \| \) is at most \(\operatorname {diam}(U_0)\le \operatorname {diam}(U_0)\, r/R_0\). </p>
+<p>Step 4. Square and use \(r^2=\max \{ s^2,\widehat L_n[\widehat\Phi _n]^{\frac{2}{\alpha +2}}\} \) and \(s^2=(8/c_\Pi )^{\frac{2}{\alpha }}(\log (2/\zeta )/n)^{\frac{2}{\alpha }}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:direct-one">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">299</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0017.html#eq:direct-one">#</a>
+    
+    <a class="icon proof" href="sect0017.html#a0000000442"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0015.html#def:lt-risk">Definition 254</a></li>
+          
+          <li><a href="sect0015.html#ass:stat">Definition 258</a></li>
+          
+          <li><a href="sect0015.html#def:lt-emp-risk">Definition 255</a></li>
+          
+          <li><a href="sect0015.html#def:lt-C-loc">Definition 261</a></li>
+          
+          <li><a href="sect0015.html#ass:attraction">Definition 259</a></li>
+          
+          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          
+          <li><a href="sect0017.html#thm:direct">Theorem 298</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_direct_one" class="lean_decl">LongTime.eq_direct_one</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\alpha =1\), fix the parameters and confidence level as \(n\) varies. Then <span class="ttfamily">thm:direct</span> gives, with probability at least \(1-\zeta \) and for every fit satisfying the conditions of <span class="ttfamily">thm:late</span>, </p>
+<div class="displaymath" id="a0000000443">
+  \[  \lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}] \le C\max \{ \widehat L_n[\widehat\Phi _n]^{\frac{2}{3}},n^{-2}\} ,\qquad C=C_{\rm loc}\max \{ 1,\log (2/\zeta )^2\} .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000442">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Apply <span class="ttfamily">thm:direct</span> with \(\alpha =1\): \((\log (2/\zeta )/n)^2=\log (2/\zeta )^2n^{-2}\), so the maximum is at most \(\max \{ 1,\log (2/\zeta )^2\} \max \{ \widehat L_n[\widehat\Phi _n]^{2/3},n^{-2}\} \). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0016.html" title="Deterministic error propagation"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0014.html" title="Long-time prediction with learned solution operators"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0018.html" title="Order and the limiting error"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

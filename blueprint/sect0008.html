@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Long-time prediction by local rollout</title>
+<link rel="next" href="sect0009.html" title="Semilinear equations and the Picard assumption" />
+<link rel="prev" href="sect0007.html" title="Entropy integrals and the practical scaling" />
+<link rel="up" href="sect0002.html" title="Generalization error bounds for Picard-type operator learning" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Generalization Error Bounds for Neural Operator</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class=" active">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Generalization error bounds for Picard-type operator learning</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Abstract Picard systems</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Risks, samples and Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Picard truncation and reconstruction errors</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Generalization error bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Entropy integrals and the practical scaling</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Long-time prediction by local rollout</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Semilinear equations and the Picard assumption</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">The semilinear heat equation on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">The Picard-type Fourier neural operator on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">The Fourier truncation rate and the choice of parameters</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
+ </li>
+<li class="">
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000009">7 Long-time prediction by local rollout</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-terminal-trace">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">105</span>
+    <span class="definition_thmtitle">Terminal trace and clipping</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#def:no-terminal-trace">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.TerminalTrace" class="lean_decl">NeuralOperator.TerminalTrace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Define \(\psi :U_M\to L^\infty (D)\) by \(\psi (u):=u(T,\cdot )\), and assume that \(\| \psi (u)-\psi (v)\| _{L^\infty (D)}\le L_\psi \| u-v\| _{L^\infty (Q_T)}\). Note that \(L_{\psi } \le 1\). Let \(\mathcal P_R:C(D)\to U_{0,R}\) be the pointwise clipping map; it is nonexpansive, \(\| \mathcal P_R f-\mathcal P_R g\| _{L^\infty (D)}\le \| f-g\| _{L^\infty (D)}\), and \(\mathcal P_R v=v\) for \(v\in U_{0,R}\). </p>
+<p><em>Formalization.</em> A structure over an ambient pseudo-metric space \(E\) (the paper’s \(C(D)\), which contains the values of \(\psi \) and \(U_{0,R}\)) with \(\psi :U_M\to E\), the isometric inclusion \(U_{0,R}\to E\) and \(\mathcal P_R:E\to U_{0,R}\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-rollout-transition">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">106</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#def:no-rollout-transition">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.trueTransition" class="lean_decl">NeuralOperator.PicardSystem.trueTransition</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \(\Phi _\ast :=\psi \circ \mathcal G_\ast \), the map that sends an initial datum to the terminal value of the solution on \([0,T]\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-rollout-true-state">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">107</span>
+    <span class="definition_thmtitle">Exact states</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#def:no-rollout-true-state">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.trueState" class="lean_decl">NeuralOperator.PicardSystem.trueState</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    For \(u_0\in U_0^{[\kappa ]}\), define the exact states by \(v_0=u_0\) and \(v_{j+1}=\Phi _\ast (v_j)\). The exact solution on the \(j\)-th block is \(\mathcal G_\ast [v_j]\) after the time shift \(t=jT+s\), \(s\in [0,T]\). </p>
+<p><em>Formalization.</em> For every \(u_0\in U_{0,R}\) the states are defined by \(v_{j+1}=\mathcal P_R(\Phi _\ast (v_j))\); for \(u_0\in U_0^{[\kappa ]}\) and \(j{\lt}\kappa \) this is \(\Phi _\ast (v_j)\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-rollout-admissible">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">108</span>
+    <span class="definition_thmtitle">Admissible initial data</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#def:no-rollout-admissible">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.admissibleSet" class="lean_decl">NeuralOperator.PicardSystem.admissibleSet</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    For \(\kappa \in \mathbb N\), define \(U_0^{[\kappa ]}:=\{ u_0\in U_0:\Phi _\ast ^j(u_0)\in U_{0,R}\text{ for }j=0,\ldots ,\kappa \} \). This condition ensures that the same local solution theory can be applied on each time block. </p>
+<p><em>Formalization.</em> \(u_0\in U_0\) and \(\Phi _\ast (v_j(u_0))\in U_{0,R}\) for every \(j{\lt}\kappa \), where \(U_0\) is any subset of \(U_{0,R}\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-rollout-learned-transition">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">109</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#def:no-rollout-learned-transition">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.learnedTransition" class="lean_decl">NeuralOperator.PicardSystem.learnedTransition</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Define the approximate transition by \(\widehat\Phi _\ell :=\mathcal P_R\circ \psi \circ \widehat\Gamma _\ell \), where \(\mathcal P_R:C(D)\to U_{0,R}\) is the pointwise clipping map. </p>
+<p><em>Formalization.</em> \(\widehat\Gamma _\ell \) is any map \(U_{0,R}\to U_M\) (the paper assumes that the learned local model extends to such a map). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-rollout-learned-state">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">110</span>
+    <span class="definition_thmtitle">Approximate states</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#def:no-rollout-learned-state">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-transition">Definition 109</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.learnedState" class="lean_decl">NeuralOperator.PicardSystem.learnedState</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    The approximate states are \(\widehat v_0=u_0\) and \(\widehat v_{j+1}=\widehat\Phi _\ell (\widehat v_j)\). Thus the model prediction on the \(j\)-th block is \(\widehat\Gamma _\ell [\widehat v_j]\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-rollout-cond">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">111</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#def:no-rollout-cond">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.condLaw" class="lean_decl">NeuralOperator.PicardSystem.condLaw</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   We assume \(\Pi (U_0^{[\kappa ]}){\gt}0\) and write \(\Pi _\kappa :=\Pi (\cdot \mid U_0^{[\kappa ]})\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-rollout-block-risk">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">112</span>
+    <span class="definition_thmtitle">Block-wise risk</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#def:no-rollout-block-risk">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-state">Definition 110</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-cond">Definition 111</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.blockRisk" class="lean_decl">NeuralOperator.PicardSystem.blockRisk</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    For \(j=0,\ldots ,\kappa -1\), define the block-wise risk by </p>
+<div class="displaymath" id="a0000000146">
+  \[  L_j^{\rm block}[\widehat\Gamma _\ell ]:=\mathbb E_{u_0\sim \Pi _\kappa ,\  z\sim \mu } \left[\left|\widehat\Gamma _\ell [\widehat v_j](z)-\mathcal G_\ast [v_j](z)\right|^2\right].  \]
+</div>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-rollout-states">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">113</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#def:no-rollout-states">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-state">Definition 110</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.rolloutStates" class="lean_decl">NeuralOperator.PicardSystem.rolloutStates</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \(\mathcal V_\kappa (\widehat\Gamma _\ell ):=\{ v_j(u_0),\widehat v_j(u_0): u_0\in U_0^{[\kappa ]},\  j=0,\ldots ,\kappa \} \subset U_{0,R}\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="local_error">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">114</span>
+    <span class="definition_thmtitle">Rollout-relevant local error</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#local_error">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.localError" class="lean_decl">NeuralOperator.PicardSystem.localError</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Define the rollout-relevant local error by </p>
+<div class="displaymath" id="a0000000147">
+  \[  \varepsilon _{\mathrm{loc},\ell }^{[\kappa ]}:=\sup _{v\in \mathcal V_\kappa (\widehat\Gamma _\ell )} \left\| \widehat\Gamma _\ell [v]-\mathcal G_\ast [v]\right\| _{L^\infty (Q_T)} .  \]
+</div>
+<p><em>Formalization.</em> The supremum is taken in \([0,\infty ]\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-clip">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">115</span>
+    <span class="definition_thmtitle">Pointwise clipping</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#def:no-clip">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.clipMap" class="lean_decl">NeuralOperator.clipMap</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    \(\mathcal P_R:C(D)\to U_{0,R}\) is the pointwise clipping map, \((\mathcal P_R f)(x):=\max \{ -R,\min \{ f(x),R\} \} \). </p>
+<p><em>Formalization.</em> \(\mathcal P_R\) is defined on \(C(X,\mathbb R)\) for the compact space \(X\) of the concrete carrier. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-terminal-trace-concrete">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">116</span>
+    <span class="definition_thmtitle">Terminal trace on the concrete carrier</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#def:no-terminal-trace-concrete">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-clip">Definition 115</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.terminalTrace" class="lean_decl">NeuralOperator.terminalTrace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    On \(U_M=\{ u\in C([0,T];C(X)):\| u\| \le M\} \) the terminal trace is \(\psi (u):=u(T,\cdot )\); it satisfies \(\| \psi (u)-\psi (v)\| _{L^\infty }\le \| u-v\| _{L^\infty (Q_T)}\), so \(L_\psi =1\). Together with the inclusion \(U_{0,R}\subset C(X)\) and the pointwise clipping \(\mathcal P_R\) it satisfies the abstract terminal trace conditions. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-rollout-one-block">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">117</span>
+    <span class="theorem_thmtitle">One-block estimate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#lem:no-rollout-one-block">#</a>
+    
+    <a class="icon proof" href="sect0008.html#a0000000148"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#prop:LWP">Theorem 16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.dist_apply_solution_le" class="lean_decl">NeuralOperator.dist_apply_solution_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(L_G:=\frac{C_S}{1-\delta }\). If \(\| \widehat\Gamma _\ell [v]-\mathcal G_\ast [v]\| _{L^\infty (Q_T)}\le \varepsilon \) for some \(v\in U_{0,R}\), then for every \(v'\in U_{0,R}\), </p>
+<div class="displaymath" id="a0000000149">
+  \[  \left\| \widehat\Gamma _\ell [v]-\mathcal G_\ast [v']\right\| _{L^\infty (Q_T)} \le \varepsilon +L_G\| v-v'\| _{L^\infty (D)} .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000148">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Triangle inequality through \(\mathcal G_\ast [v]\), and the continuous dependence on initial data in Proposition <a href="sect0003.html#prop:LWP">16</a>: \(\| \mathcal G_\ast [v]-\mathcal G_\ast [v']\| \le L_G\| v-v'\| \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-rollout-state-error">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">118</span>
+    <span class="theorem_thmtitle">State error of the rollout</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#lem:no-rollout-state-error">#</a>
+    
+    <a class="icon proof" href="sect0008.html#a0000000150"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-state">Definition 110</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0008.html#lem:no-rollout-one-block">Theorem 117</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-geom-recursion-finite">Theorem 351</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-transition">Definition 109</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.dist_learnedState_trueState_le" class="lean_decl">NeuralOperator.dist_learnedState_trueState_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(A_G:=L_\psi \frac{C_S}{1-\delta }\) and let \(\varepsilon \) bound the local errors \(\| \widehat\Gamma _\ell [v]-\mathcal G_\ast [v]\| _{L^\infty (Q_T)}\), \(v\in \mathcal V_\kappa (\widehat\Gamma _\ell )\). Then for \(u_0\in U_0^{[\kappa ]}\) the state error \(e_j:=\| \widehat v_j-v_j\| _{L^\infty (D)}\) satisfies \(e_0=0\), \(e_{j+1}\le L_\psi \varepsilon +A_Ge_j\), and hence \(e_j\le L_\psi \varepsilon \sum _{r=0}^{j-1}A_G^r\) for \(j=0,\ldots ,\kappa \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000150">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (recursion). Write \(L_G:=\frac{C_S}{1-\delta }\), \(A_G:=L_\psi L_G\). Since \(\mathcal P_R\) is nonexpansive and \(\psi \) is \(L_\psi \)-Lipschitz, \(e_{j+1}=\| \mathcal P_R\psi (\widehat\Gamma _\ell [\widehat v_j]) -\mathcal P_R\psi (\mathcal G_\ast [v_j])\|  \le L_\psi \| \widehat\Gamma _\ell [\widehat v_j]-\mathcal G_\ast [v_j]\| \) (the exact states are \(v_{j+1}=\mathcal P_R\Phi _\ast (v_j)\) by definition, which is \(\Phi _\ast (v_j)\) on the admissible set). Adding and subtracting \(\mathcal G_\ast [\widehat v_j]\), the first term is at most \(\varepsilon \) because \(\widehat v_j\in \mathcal V_\kappa (\widehat\Gamma _\ell )\), and the second is at most \(L_Ge_j\) by the continuous dependence on initial data in Proposition <a href="sect0003.html#prop:LWP">16</a>. Hence \(e_{j+1}\le L_\psi \varepsilon +A_Ge_j\) for \(j{\lt}\kappa \). </p>
+<p>Step 2. \(e_0=0\), and the geometric recursion gives \(e_j\le L_\psi \varepsilon \sum _{r=0}^{j-1}A_G^r\) for \(j\le \kappa \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-rollout-pointwise">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">119</span>
+    <span class="theorem_thmtitle">Prediction error on a block</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#lem:no-rollout-pointwise">#</a>
+    
+    <a class="icon proof" href="sect0008.html#a0000000151"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-state">Definition 110</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0008.html#lem:no-rollout-state-error">Theorem 118</a></li>
+          
+          <li><a href="sect0008.html#lem:no-rollout-one-block">Theorem 117</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.dist_rollout_le" class="lean_decl">NeuralOperator.dist_rollout_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Under the same hypotheses, for \(u_0\in U_0^{[\kappa ]}\) and \(j=0,\ldots ,\kappa \), </p>
+<div class="displaymath" id="a0000000152">
+  \[  \left\| \widehat\Gamma _\ell [\widehat v_j]-\mathcal G_\ast [v_j]\right\| _{L^\infty (Q_T)} \le \varepsilon \sum _{r=0}^{j}A_G^r .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000151">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By the triangle inequality, the local error bound at \(\widehat v_j\) and the continuous dependence on initial data, \(\| \widehat\Gamma _\ell [\widehat v_j]-\mathcal G_\ast [v_j]\| \le \varepsilon +L_Ge_j \le \varepsilon +L_GL_\psi \varepsilon \sum _{r=0}^{j-1}A_G^r =\varepsilon \bigl(1+A_G\sum _{r=0}^{j-1}A_G^r\bigr)=\varepsilon \sum _{r=0}^{j}A_G^r\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:blockwise-long-time">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">120</span>
+    <span class="theorem_thmtitle">Block-wise long-time error propagation</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0008.html#thm:blockwise-long-time">#</a>
+    
+    <a class="icon proof" href="sect0008.html#a0000000153"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-state">Definition 110</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-cond">Definition 111</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-block-risk">Definition 112</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0008.html#local_error">Definition 114</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-state">Definition 110</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-cond">Definition 111</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-block-risk">Definition 112</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0008.html#lem:no-rollout-pointwise">Theorem 119</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.thm_blockwise_long_time" class="lean_decl">NeuralOperator.thm_blockwise_long_time</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.thm_blockwise_long_time_localError" class="lean_decl">NeuralOperator.thm_blockwise_long_time_localError</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that Assumption&#160;<a href="sect0003.html#ass:contraction">1</a> holds. Then, for every \(j=0,\ldots ,\kappa -1\), </p>
+<div class="displaymath" id="a0000000154">
+  \[  L_j^{\rm block}[\widehat\Gamma _\ell ]\le \left(\sum _{r=0}^{j}\left(L_\psi \frac{C_S}{1-\delta }\right)^r\right)^2 \left(\varepsilon _{\mathrm{loc},\ell }^{[\kappa ]}\right)^2 .  \]
+</div>
+<p><em>Formalization.</em> \(\widehat\Gamma _\ell \) is any map \(U_{0,R}\to U_M\); \(\mathcal G_\ast =\mathcal G_{\omega _\ast }\) with \(\omega _\ast \in \Omega _{\rm eq}\); \(U_0^{[\kappa ]}\) is measurable with \(\Pi (U_0^{[\kappa ]}){\gt}0\); the integrand of \(L_j^{\rm block}\) is measurable. The bound is proved for every real \(\varepsilon \) with \(\| \widehat\Gamma _\ell [v]-\mathcal G_\ast [v]\| _{L^\infty (Q_T)}\le \varepsilon \) on \(\mathcal V_\kappa (\widehat\Gamma _\ell )\), and for \(\varepsilon =\varepsilon _{\mathrm{loc},\ell }^{[\kappa ]}\) when this supremum is finite. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000153">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. For every \(u_0\in U_0^{[\kappa ]}\) and every \(z\in Q_T\), the deterministic bound and the \(1\)-Lipschitz evaluation give \(\left|\widehat\Gamma _\ell [\widehat v_j](z)-\mathcal G_\ast [v_j](z)\right|^2 \le \left(\sum _{r=0}^{j}A_G^r\right)^2\varepsilon ^2\). </p>
+<p>Step 2. \(\Pi _\kappa \) is a probability measure concentrated on the measurable set \(U_0^{[\kappa ]}\) (because \(\Pi (U_0^{[\kappa ]}){\gt}0\)), so the bound holds \(\Pi _\kappa \otimes \mu \)-almost everywhere; the integrand is measurable and bounded, hence integrable, and the expectation with respect to \(u_0\sim \Pi _\kappa \) and \(z\sim \mu \) of the constant on the right-hand side is the constant. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0007.html" title="Entropy integrals and the practical scaling"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0002.html" title="Generalization error bounds for Picard-type operator learning"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0009.html" title="Semilinear equations and the Picard assumption"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

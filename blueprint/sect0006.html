@@ -1,0 +1,3064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Generalization error bounds</title>
+<link rel="next" href="sect0007.html" title="Entropy integrals and the practical scaling" />
+<link rel="prev" href="sect0005.html" title="Picard truncation and reconstruction errors" />
+<link rel="up" href="sect0002.html" title="Generalization error bounds for Picard-type operator learning" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Generalization Error Bounds for Neural Operator</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class=" active">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Generalization error bounds for Picard-type operator learning</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Abstract Picard systems</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Risks, samples and Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Picard truncation and reconstruction errors</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Generalization error bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Entropy integrals and the practical scaling</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Long-time prediction by local rollout</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Semilinear equations and the Picard assumption</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">The semilinear heat equation on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">The Picard-type Fourier neural operator on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">The Fourier truncation rate and the choice of parameters</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
+ </li>
+<li class="">
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000007">5 Generalization error bounds</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-covering-lipschitz-image">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">54</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-covering-lipschitz-image">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000050"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.coveringNumber_image_le_of_lipschitzWith" class="lean_decl">NeuralOperator.coveringNumber_image_le_of_lipschitzWith</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(f:X\to Y\) be \(K\)-Lipschitz between pseudo-metric spaces (distances in \([0,\infty ]\)), \(s\subset X\) and \(K\varepsilon '\le \varepsilon \). Then the internal covering numbers satisfy \(N(f(s),\varepsilon )\le N(s,\varepsilon ')\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000050">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The image of an internal \(\varepsilon '\)-net \(C\) of \(s\) is an internal \(K\varepsilon '\)-net of \(f(s)\), hence an \(\varepsilon \)-net, with at most \(|C|\) elements. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-picard-param-lipschitz">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">55</span>
+    <span class="theorem_thmtitle">Lipschitz dependence on the parameter</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-picard-param-lipschitz">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000051"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-iterate-perturb-contraction-edist">Theorem 350</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_param_lipschitz" class="lean_decl">NeuralOperator.lem_picard_param_lipschitz</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Under Assumption <a href="sect0003.html#ass:contraction">1</a>, for all \(\omega ,\omega '\in \Omega _{\rm eq}\), \(u_0\in U_{0,R}\) and \(\ell \in \mathbb N\), </p>
+<div class="displaymath" id="a0000000052">
+  \[  \| \mathcal T^{[\ell ]}_{\omega ,u_0}[0]-\mathcal T^{[\ell ]}_{\omega ',u_0}[0]\| _{L^\infty (Q_T)} \le \frac{1-\delta ^\ell }{1-\delta }\, d_\Omega (\omega ,\omega ').  \]
+</div>
+<p> In particular the bound is at most \(d_\Omega (\omega ,\omega ')/(1-\delta )\), independently of the Picard depth \(\ell \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000051">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The maps \(\mathcal T_{\omega ,u_0}\) and \(\mathcal T_{\omega ',u_0}\) are at uniform distance \(\le d_\Omega (\omega ,\omega ')\) and \(\mathcal T_{\omega ,u_0}\) is a \(\delta \)-contraction. With \(e_j:=\| \mathcal T^{[j]}_{\omega ,u_0}[0]-\mathcal T^{[j]}_{\omega ',u_0}[0]\| \) we get \(e_0=0\) and \(e_{j+1}\le \delta e_j+d_\Omega (\omega ,\omega ')\), hence \(e_\ell \le \sum _{j{\lt}\ell }\delta ^j\, d_\Omega (\omega ,\omega ')\) (the perturbation lemma for iterates of nearby contractions). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-picard-class-lipschitz">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">56</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-picard-class-lipschitz">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000053"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0006.html#lem:no-picard-param-lipschitz">Theorem 55</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.edist_b_le_paramEDist" class="lean_decl">NeuralOperator.edist_b_le_paramEDist</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For all \(\omega ,\omega '\in \Omega _{\rm eq}\), \(\ell \), \(v\in U_{0,R}\) and \(z\in Q_T\), \(|b_{\omega ,\ell }(v,z)-b_{\omega ',\ell }(v,z)| \le \frac{1-\delta ^\ell }{1-\delta }\, d_\Omega (\omega ,\omega ')\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000053">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The evaluation at a query point is \(1\)-Lipschitz on \(U_M\); apply Lemma <a href="sect0006.html#lem:no-picard-param-lipschitz">55</a>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-picard-class-emp-lipschitz">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">57</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-picard-class-emp-lipschitz">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000054"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0006.html#lem:no-picard-class-lipschitz">Theorem 56</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-dist">Definition 40</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.edist_sampleVec_b_le_paramEDist" class="lean_decl">NeuralOperator.edist_sampleVec_b_le_paramEDist</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For every sample and all \(\omega ,\omega '\in \Omega _{\rm eq}\), \(d_{\mathcal S,2}(b_{\omega ,\ell },b_{\omega ',\ell }) \le \frac{1-\delta ^\ell }{1-\delta }\, d_\Omega (\omega ,\omega ')\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000054">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The empirical metric \(d_{\mathcal S,2}\) is a root mean square of the pointwise differences, hence at most their supremum; apply the pointwise bound. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-picard-init-lipschitz">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">58</span>
+    <span class="theorem_thmtitle">Lipschitz dependence of the iterates on the initial datum</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-picard-init-lipschitz">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000055"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-iterate-perturb-contraction">Theorem 349</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.dist_iterate_init_le" class="lean_decl">NeuralOperator.dist_iterate_init_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Under Assumption <a href="sect0003.html#ass:contraction">1</a>, for all \(\omega \in \Omega _{\rm eq}\), \(u_0,v_0\in U_{0,R}\) and \(\ell \in \mathbb N\), </p>
+<div class="displaymath" id="a0000000056">
+  \[  \| \mathcal T^{[\ell ]}_{\omega ,u_0}[0]-\mathcal T^{[\ell ]}_{\omega ,v_0}[0]\| _{L^\infty (Q_T)} \le \frac{1-\delta ^\ell }{1-\delta }\, C_S\, \| u_0-v_0\| _{L^\infty (D)}.  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000055">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The maps \(\mathcal T_{\omega ,u_0}\) and \(\mathcal T_{\omega ,v_0}\) are \(\delta \)-contractions at uniform distance \(\le C_S\| u_0-v_0\| \); apply the perturbation lemma for iterates of nearby contractions. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-covering-reduction">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">59</span>
+    <span class="theorem_thmtitle">Covering-number reduction</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-covering-reduction">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000057"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-covering">Definition 41</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-covering">Definition 9</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-covering">Definition 41</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-covering">Definition 9</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0006.html#lem:no-covering-lipschitz-image">Theorem 54</a></li>
+          
+          <li><a href="sect0006.html#lem:no-picard-class-emp-lipschitz">Theorem 57</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empCoveringNumber_b_le" class="lean_decl">NeuralOperator.empCoveringNumber_b_le</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empCoveringNumber_b_le_of_le" class="lean_decl">NeuralOperator.empCoveringNumber_b_le_of_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Under Assumption <a href="sect0003.html#ass:contraction">1</a>, for every sample, every \(\ell \) and every \(\varepsilon {\gt}0\), </p>
+<div class="displaymath" id="a0000000058">
+  \[  N(\mathcal B^{\Omega _{\rm eq}}_\ell ,d_{\mathcal S,2},\varepsilon ) \le N\Bigl(\Omega _{\rm eq},d_\Omega ,\frac{(1-\delta )\varepsilon }{1-\delta ^\ell }\Bigr) \le N\bigl(\Omega _{\rm eq},d_\Omega ,(1-\delta )\varepsilon \bigr).  \]
+</div>
+<p><em>Formalization.</em> If \(\frac{1-\delta ^\ell }{1-\delta }\varepsilon '\le \varepsilon \) then \(N(\mathcal B^{\Omega _{\rm eq}}_\ell ,d_{\mathcal S,2},\varepsilon ) \le N(\Omega _{\rm eq},d_\Omega ,\varepsilon ')\) (this covers \(\ell =0\)). Covering numbers are internal and may be infinite. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000057">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(C\subset \Omega _{\rm eq}\) be any \(\varepsilon '\)-net of \((\Omega _{\rm eq},d_\Omega )\) (if there is no finite one, the right-hand side is infinite). By the Lipschitz estimate in the empirical metric (Lemma <a href="sect0006.html#lem:no-picard-class-emp-lipschitz">57</a>), every \(b_{\omega ,\ell }\) is within \(d_{\mathcal S,2}\)-distance \(\frac{1-\delta ^\ell }{1-\delta }\varepsilon '\le \varepsilon \) of some \(b_{\omega ',\ell }\) with \(\omega '\in C\), so \(\{ b_{\omega ',\ell }:\omega '\in C\} \) is an internal \(\varepsilon \)-net of the class with at most \(|C|\) elements: this is the image of a net under a Lipschitz map (Lemma <a href="sect0006.html#lem:no-covering-lipschitz-image">54</a>), applied to \(\omega \mapsto \bigl((nq)^{-1/2}b_{\omega ,\ell }(a_i,z_{i,j})\bigr)_{i,j}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-class-separable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">60</span>
+    <span class="theorem_thmtitle">Separability of the Picard class</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-class-separable">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000059"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-sup-separable">Definition 36</a></li>
+          
+          <li><a href="sect0006.html#lem:no-picard-class-lipschitz">Theorem 56</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.isSupSeparable_b" class="lean_decl">NeuralOperator.isSupSeparable_b</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    If \((\Omega _{\rm eq},d_\Omega )\) is separable, then for every \(\ell \) the abstract Picard class \(\mathcal B^{\Omega _{\rm eq}}_\ell \) is separable in the sup norm: there is a countable \(D\subset \Omega _{\rm eq}\) such that for every \(\omega \) and \(\varepsilon {\gt}0\) there is \(\omega '\in D\) with \(\sup _{v,z}|b_{\omega ,\ell }(v,z)-b_{\omega ',\ell }(v,z)|\le \varepsilon \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000059">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(D\) be a countable \(d_\Omega \)-dense subset of \(\Omega _{\rm eq}\). Given \(\omega \) and \(\varepsilon {\gt}0\), choose \(\omega '\in D\) with \(d_\Omega (\omega ,\omega '){\lt}(1-\delta )\varepsilon \); by the Lipschitz dependence on the parameter, \(|b_{\omega ,\ell }(v,z)-b_{\omega ',\ell }(v,z)| \le \frac{1}{1-\delta }d_\Omega (\omega ,\omega ')\le \varepsilon \) for all \(v\), \(z\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-class-separable-obs">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">61</span>
+    <span class="theorem_thmtitle">Separability of the finite-observation Picard class</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-class-separable-obs">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000060"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#def:no-uniformly-separable">Definition 37</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-sup-separable">Definition 36</a></li>
+          
+          <li><a href="sect0006.html#lem:no-picard-class-lipschitz">Theorem 56</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0006.html#lem:no-picard-init-lipschitz">Theorem 58</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.isSupSeparable_bObs" class="lean_decl">NeuralOperator.isSupSeparable_bObs</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    If \((\Omega _{\rm eq},d_\Omega )\) is separable and \(\mathcal E_m\) is separable for the uniform distance \(\sup _a\| E(a)-E'(a)\| _{L^\infty (D)}\), then for every \(\ell \) the abstract finite-observation Picard class \(\mathcal B^{\Omega _{\rm eq}}_{m,\ell }\) is separable in the sup norm. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000060">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By the triangle inequality and the two Lipschitz estimates, \(|b_{\omega ,E,\ell }(a,z)-b_{\omega ',E',\ell }(a,z)| \le \frac{1-\delta ^\ell }{1-\delta }\bigl(C_S\| E(a)-E'(a)\| +d_\Omega (\omega ,\omega ')\bigr)\). Take the product of a countable \(d_\Omega \)-dense subset of \(\Omega _{\rm eq}\) and a countable uniformly dense subset of \(\mathcal E_m\). </p>
+<p>Choose \(\omega '\) in the dense set with \(d_\Omega (\omega ,\omega '){\lt}(1-\delta )\varepsilon /2\) and \(E'\) in the dense subclass with \(\sup _a\| E(a)-E'(a)\| \le (1-\delta )\varepsilon /(2(C_S+1))\); each of the two terms is then at most \(\varepsilon /2\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-block-loss">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">62</span>
+    <span class="definition_thmtitle">Block loss</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def:no-block-loss">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.blockLoss" class="lean_decl">NeuralOperator.blockLoss</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    For \(b:\mathcal X\times Q_T\to \mathbb R\), the block loss of \(b\) on a trajectory block \((w,z_1,\dots ,z_q)\) is </p>
+<div class="displaymath" id="a0000000061">
+  \[  \phi (b)(w,z_1,\dots ,z_q):=\frac1q\sum _{j=1}^q\ell \bigl(b(A(w),z_j),y(w,z_j)\bigr).  \]
+</div>
+<p> The empirical risk \(\widehat L_{\mathcal X,n,q}[b]\) is the empirical mean of \(\phi (b)\) over the \(n\) blocks. If \(b\) and \(y\) take values in \([-M,M]\), then \(0\le \phi (b)\le 4M^2\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-block-loss-lipschitz">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">63</span>
+    <span class="theorem_thmtitle">The block loss is Lipschitz for the Euclidean norm</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-block-loss-lipschitz">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000062"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def:no-block-loss">Definition 62</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.abs_blockLoss_sub_le_sqrt" class="lean_decl">NeuralOperator.abs_blockLoss_sub_le_sqrt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(q\ge 1\) and let \(b_1,b_2:\mathcal X\times Q_T\to [-M,M]\) and \(y\) be \([-M,M]\)-valued. For every block \((w,z_1,\dots ,z_q)\), </p>
+<div class="displaymath" id="a0000000063">
+  \[  |\phi (b_1)-\phi (b_2)|(w,z_1,\dots ,z_q) \le \frac{4M}{\sqrt q}\Bigl(\sum _{j=1}^q|b_1(A(w),z_j)-b_2(A(w),z_j)|^2\Bigr)^{1/2}.  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000062">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (Cauchy–Schwarz). With \(d_j=b_1(A(w),z_j)-b_2(A(w),z_j)\), \(\sum _j|d_j|\le \sqrt q\, (\sum _jd_j^2)^{1/2}\). </p>
+<p>Step 2. The squared loss is \(4M\)-Lipschitz in the prediction on \([-M,M]\), so \(|\phi (b_1)-\phi (b_2)|\le \frac1q\sum _j4M|d_j|\le \frac{4M}{\sqrt q}(\sum _jd_j^2)^{1/2}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-emp-risk-sup-lipschitz">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">64</span>
+    <span class="theorem_thmtitle">The empirical risk is Lipschitz for the sup norm</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-emp-risk-sup-lipschitz">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000064"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#eq:empirical-observed-risk">Definition 27</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0006.html#def:no-block-loss">Definition 62</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.abs_empRiskObs_sub_le" class="lean_decl">NeuralOperator.abs_empRiskObs_sub_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(n,q\ge 1\), \(M\ge 0\), and let \(b_1,b_2:\mathcal X\times Q_T\to [-M,M]\) and \(y\) be \([-M,M]\)-valued with \(\sup _{a,z}|b_1(a,z)-b_2(a,z)|\le \eta \). Then \(|\widehat L_{\mathcal X,n,q}[b_1]-\widehat L_{\mathcal X,n,q}[b_2]|\le 4M\eta \) on every sample. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000064">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-risk-sup-lipschitz">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">65</span>
+    <span class="theorem_thmtitle">The population risk is Lipschitz for the sup norm</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-risk-sup-lipschitz">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000065"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.abs_riskObs_sub_le" class="lean_decl">NeuralOperator.abs_riskObs_sub_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(M\ge 0\), and let \(b_1,b_2:\mathcal X\times Q_T\to [-M,M]\) and \(y\) be \([-M,M]\)-valued and jointly measurable with \(\sup _{a,z}|b_1(a,z)-b_2(a,z)|\le \eta \). Then \(|L_{\mathcal X}[b_1]-L_{\mathcal X}[b_2]|\le 4M\eta \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000065">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The integrands are integrable and differ by at most \(4M\eta \) pointwise, because the squared loss is \(4M\)-Lipschitz in the prediction on \([-M,M]\); integrate over the probability measure \(\nu \otimes \mu \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-block-loss-mean">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">66</span>
+    <span class="theorem_thmtitle">The mean of the block loss is the population risk</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-block-loss-mean">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000066"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def:no-block-loss">Definition 62</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0022.html#lem:tf-block-coordinate">Theorem 633</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.integral_blockLoss" class="lean_decl">NeuralOperator.integral_blockLoss</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(q\ge 1\) and let \(b:\mathcal X\times Q_T\to [-M,M]\) and \(y\) be \([-M,M]\)-valued and jointly measurable. Then </p>
+<div class="displaymath" id="a0000000067">
+  \[  \int \phi (b)\, d(\nu \otimes \mu ^{\otimes q})=L_{\mathcal X}[b].  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000066">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. For every \(j\) the map \((w,z_1,\dots ,z_q)\mapsto (w,z_j)\) sends \(\nu \otimes \mu ^{\otimes q}\) to \(\nu \otimes \mu \) (<span class="ttfamily">lem:tf-block-coordinate</span>), so the \(j\)-th term of the block loss is integrable with integral \(L_{\mathcal X}[b]\). </p>
+<p>Step 2. The mean of the \(q\) equal integrals is \(L_{\mathcal X}[b]\) (\(q\ge 1\)). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-block-loss-deviation">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">67</span>
+    <span class="theorem_thmtitle">Deviation of the centred block losses</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-block-loss-deviation">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000068"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def:no-block-loss">Definition 62</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#eq:empirical-observed-risk">Definition 27</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0006.html#lem:no-block-loss-mean">Theorem 66</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empMean_blockLoss_sub_integral" class="lean_decl">NeuralOperator.empMean_blockLoss_sub_integral</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(n,q\ge 1\) and let \(b:\mathcal X\times Q_T\to [-M,M]\) and \(y\) be \([-M,M]\)-valued and jointly measurable. For \(s\in \mathbb R\) and a sample \((x_1,\dots ,x_n)\) of \(n\) blocks, the empirical mean of \(f:=s(\phi (b)-2M^2)\) minus its mean is the signed deviation of the risks: </p>
+<div class="displaymath" id="a0000000069">
+  \[  \frac1n\sum _{k=1}^nf(x_k)-\int f\, d(\nu \otimes \mu ^{\otimes q}) =s\bigl(\widehat L_{\mathcal X,n,q}[b]-L_{\mathcal X}[b]\bigr).  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000068">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The block loss is bounded and measurable, hence integrable, with mean \(L_{\mathcal X}[b]\) (<span class="ttfamily">lem:no-block-loss-mean</span>); its empirical mean over the blocks is \(\widehat L_{\mathcal X,n,q}[b]\), and the constant \(2M^2\) cancels (\(n\ge 1\)). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-rademacher-nonneg">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">68</span>
+    <span class="theorem_thmtitle">The empirical Rademacher complexity is nonnegative</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-rademacher-nonneg">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000070"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher-pt">Definition 38</a></li>
+          
+          <li><a href="sect0022.html#lem:tf-sum-sup-odd-nonneg">Theorem 632</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empRademacherPt_nonneg" class="lean_decl">NeuralOperator.empRademacherPt_nonneg</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(\mathcal B\neq \emptyset \) be a class of functions \(\mathcal X\times Q_T\to [-M,M]\), \(M\ge 0\). Then \(\widehat{\mathfrak R}^{\rm pt}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B)\ge 0\) for every sample. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000070">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The Rademacher sums are bounded by \(M\) and change sign when all the signs are flipped; apply <span class="ttfamily">lem:tf-sum-sup-odd-nonneg</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-uniform-deviation-countable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">69</span>
+    <span class="theorem_thmtitle">One-sided uniform deviation of a countable class</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-uniform-deviation-countable">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000071"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#eq:empirical-observed-risk">Definition 27</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0006.html#def:no-block-loss">Definition 62</a></li>
+          
+          <li><a href="sect0006.html#lem:no-block-loss-deviation">Theorem 67</a></li>
+          
+          <li><a href="sect0006.html#lem:no-block-loss-lipschitz">Theorem 63</a></li>
+          
+          <li><a href="sect0006.html#lem:no-rademacher-nonneg">Theorem 68</a></li>
+          
+          <li><a href="sect0022.html#lem:tf-rademacher-vector-contraction">Theorem 631</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher-pt">Definition 38</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.exists_event_signed_countable" class="lean_decl">NeuralOperator.exists_event_signed_countable</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(M{\gt}0\), \(n,q\ge 1\), and let \(\mathcal C=\{ c_i\} _{i\in I}\) be a countable nonempty family of functions \(\mathcal X\times Q_T\to [-M,M]\) such that the functions \((w,z)\mapsto c_i(A(w),z)\) and the \([-M,M]\)-valued target \(y\) are jointly measurable. Let \(s\in \{ +1,-1\} \) and \(\varepsilon \ge 0\). There is a measurable event of probability at least \(1-2\exp \bigl(-n\varepsilon ^2/(8M^4)\bigr)\) on which, for every \(i\in I\), </p>
+<div class="displaymath" id="a0000000072">
+  \[  s\bigl(\widehat L_{\mathcal X,n,q}[c_i]-L_{\mathcal X}[c_i]\bigr) \le 16M\, \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal C)+3\varepsilon .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000071">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (blocks as observations). A block is one observation of the law \(P_0=\nu \otimes \mu ^{\otimes q}\), and the sample consists of \(n\) independent observations. The functions \(f_i:=s(\phi (c_i)-2M^2)\) of a block are measurable with values in \([-2M^2,2M^2]\), and the empirical mean of \(f_i\) minus its mean is \(s(\widehat L_{\mathcal X,n,q}[c_i]-L_{\mathcal X}[c_i])\) (<span class="ttfamily">lem:no-block-loss-deviation</span>). </p>
+<p>Step 2 (vector contraction). Fix a sample. Since \(|s|=1\), the map \(c_i\mapsto f_i(w_k,z_{k,1},\dots ,z_{k,q})\) is \(4M/\sqrt q\)-Lipschitz for the Euclidean norm of \((c_i(a_k,z_{k,j}))_{j}\) (<span class="ttfamily">lem:no-block-loss-lipschitz</span>). Maurer’s vector contraction inequality (<span class="ttfamily">lem:tf-rademacher-vector-contraction</span>) bounds the one-sided empirical Rademacher complexity of \(\{ f_i\} \) on the \(n\) blocks by \(\sqrt3\cdot \frac{4M}{\sqrt q}\cdot \frac1n\cdot nq\,  \widehat{\mathfrak R}^{\rm pt}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal C) =4\sqrt3M\, \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal C) \le 8M\, \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal C)\), because the complexity is nonnegative (<span class="ttfamily">lem:no-rademacher-nonneg</span>). </p>
+<p>Step 3 (symmetrization and McDiarmid). The one-sided tail bound of FoML for a countable class bounded by \(2M^2\), with the observed complexity (one-sided symmetrization, McDiarmid’s inequality for the one-sided deviation and for the empirical complexity): with \(x_k\) the \(k\)-th block, the event \(\sup _i\bigl(\frac1n\sum _kf_i(x_k)-\mathbb Ef_i\bigr)\ge 2\cdot 8M\, \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal C)+3\varepsilon \) has probability at most \(2\exp \bigl(-n\varepsilon ^2/(2(2M^2)^2)\bigr)\). </p>
+<p>Step 4 (the event). Let \(G\) be the set of samples on which the claimed bound holds for every \(i\). It is a countable intersection of measurable sets: the empirical risks and the Rademacher complexity of the countable class are measurable functions of the sample. Its complement is contained in the event of Step 3. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-uniform-deviation-separable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">70</span>
+    <span class="theorem_thmtitle">One-sided uniform deviation of a separable class</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-uniform-deviation-separable">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000073"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#eq:empirical-observed-risk">Definition 27</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0004.html#def:no-sup-separable">Definition 36</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0006.html#lem:no-risk-sup-lipschitz">Theorem 65</a></li>
+          
+          <li><a href="sect0006.html#lem:no-uniform-deviation-countable">Theorem 69</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher-pt">Definition 38</a></li>
+          
+          <li><a href="sect0006.html#lem:no-emp-risk-sup-lipschitz">Theorem 64</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.exists_event_signed" class="lean_decl">NeuralOperator.exists_event_signed</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(M{\gt}0\), \(n,q\ge 1\), and let \(\mathcal B\) be a sup-norm separable class of functions \(\mathcal X\times Q_T\to [-M,M]\) such that the functions \((w,z)\mapsto b(A(w),z)\) and the \([-M,M]\)-valued target \(y\) are jointly measurable. Let \(s\in \{ +1,-1\} \) and \(\varepsilon \ge 0\). There is a measurable event of probability at least \(1-2\exp \bigl(-n\varepsilon ^2/(8M^4)\bigr)\) on which, for every \(b\in \mathcal B\), </p>
+<div class="displaymath" id="a0000000074">
+  \[  s\bigl(\widehat L_{\mathcal X,n,q}[b]-L_{\mathcal X}[b]\bigr) \le 16M\, \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B)+3\varepsilon .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000073">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 0. If the class is empty, the whole sample space is the event. </p>
+<p>Step 1 (countable subclass). Let \(\mathcal D\subset \mathcal B\) be a countable subclass that is dense for the sup norm; it is nonempty. Let \(G\) be the event of <span class="ttfamily">lem:no-uniform-deviation-countable</span> for \(\mathcal D\). </p>
+<p>Step 2. The Rademacher complexity of the subclass is at most that of the class: \(\widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal D)\le \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B)\) (suprema of bounded families over a subfamily). </p>
+<p>Step 3 (approximation). Let \(b\in \mathcal B\) and \(\delta {\gt}0\), and take \(b'\in \mathcal D\) with \(\sup |b-b'|\le \delta /(8M)\). The empirical and the population risk are \(4M\)-Lipschitz for the sup norm (<span class="ttfamily">lem:no-emp-risk-sup-lipschitz</span>, <span class="ttfamily">lem:no-risk-sup-lipschitz</span>), so on \(G\), \(s(\widehat L_{\mathcal X,n,q}[b]-L_{\mathcal X}[b]) \le s(\widehat L_{\mathcal X,n,q}[b']-L_{\mathcal X}[b'])+\delta \le 16M\, \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B)+3\varepsilon +\delta \). Let \(\delta \to 0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-uniform-deviation-signed">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">71</span>
+    <span class="theorem_thmtitle">One-sided uniform deviation with a sign</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-uniform-deviation-signed">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000075"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#eq:empirical-observed-risk">Definition 27</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0004.html#def:no-sup-separable">Definition 36</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0006.html#def:no-block-loss">Definition 62</a></li>
+          
+          <li><a href="sect0006.html#lem:no-uniform-deviation-separable">Theorem 70</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-risk">Definition 23</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.uniform_deviation_signed" class="lean_decl">NeuralOperator.uniform_deviation_signed</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    In the setting of the uniform deviation estimate (sup-norm separable class \(\mathcal B\) of \([-M,M]\)-valued functions, jointly measurable, \([-M,M]\)-valued jointly measurable target, \(n,q\ge 1\), \(0{\lt}\zeta {\lt}1\)) let \(s\in \{ +1,-1\} \). There is a measurable event of probability at least \(1-\zeta \) on which, for every \(b\in \mathcal B\), </p>
+<div class="displaymath" id="a0000000076">
+  \[  s\bigl(\widehat L_{\mathcal X,n,q}[b]-L_{\mathcal X}[b]\bigr) \le 16M\, \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B) +12M^2\sqrt{\frac{\log (2/\zeta )}{2n}} .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000075">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 0 (the case \(M=0\)). The target takes values in \([-M,M]\), so \(M\ge 0\). If \(M=0\), all functions vanish, both risks are \(0\), and the whole sample space is the event. </p>
+<p>Step 1 (the confidence level). Let \(M{\gt}0\) and apply <span class="ttfamily">lem:no-uniform-deviation-separable</span> with \(\varepsilon =4M^2\sqrt{\log (2/\zeta )/(2n)}\): then \(2\exp \bigl(-n\varepsilon ^2/(8M^4)\bigr)=2\exp (-\log (2/\zeta ))=\zeta \) and \(3\varepsilon =12M^2\sqrt{\log (2/\zeta )/(2n)}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="rem:uniform-deviation">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">72</span>
+    <span class="theorem_thmtitle">Uniform deviation estimate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#rem:uniform-deviation">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000077"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#eq:empirical-observed-risk">Definition 27</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0004.html#def:no-sup-separable">Definition 36</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0006.html#lem:no-uniform-deviation-signed">Theorem 71</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.rem_uniform_deviation" class="lean_decl">NeuralOperator.rem_uniform_deviation</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(\mathcal X\) be an input space and let \(\mathcal B\subset \{ b:\mathcal X\times Q_T\to [-M,M]\} \). Let \(W\) be a latent trajectory variable with law \(\nu \), let \(A(W)\in \mathcal X\) be the model input, and let \(y(W,z)\in [-M,M]\) be the target value at the query point \(z\). For independent blocks \((W_i,z_{i,1},\ldots ,z_{i,q})\sim \nu \otimes \mu ^{\otimes q}\), set \(a_i=A(W_i)\) and \(y_{i,j}=y(W_i,z_{i,j})\). Define </p>
+<div class="displaymath" id="a0000000078">
+  \[  L_{\mathcal X}[b] := \mathbb E_{W\sim \nu ,z\sim \mu } \ell _{\Lambda _{\mathrm{clip}}}\bigl(b(A(W),z),y(W,z)\bigr)  \]
+</div>
+<p> and </p>
+<div class="displaymath" id="a0000000079">
+  \[  \widehat L_{\mathcal X,n,q}[b] := \frac1n\sum _{i=1}^n\frac1q\sum _{j=1}^q \ell _{\Lambda _{\mathrm{clip}}}\bigl(b(a_i,z_{i,j}),y_{i,j}\bigr).  \]
+</div>
+<p> Then there exists a universal constant \(C{\gt}0\) such that, with probability at least \(1-\zeta \), </p>
+<div class="displaymath" id="a0000000080">
+  \[  \sup _{b\in \mathcal B} \left| L_{\mathcal X}[b]-\widehat L_{\mathcal X,n,q}[b] \right| \le C M \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B) + C M^2 \sqrt{\frac{\log (2/\zeta )}{n}} .  \]
+</div>
+<p><em>Formalization.</em> The loss is the squared loss (the clipped loss of the paper on \([-M,M]\), Lemma <a href="sect0004.html#lem:no-clipped-loss-eq">19</a>). The class is sup-norm separable (a countable subclass is dense in the sup norm; the paper assumes that every member is the pointwise limit of a sequence from a fixed countable subclass), and the functions \((w,z)\mapsto b(A(w),z)\) and \(y\) are jointly measurable. For \(0{\lt}\zeta {\lt}1\) and \(n,q\ge 1\) there is a measurable event of probability at least \(1-\zeta \) on which, for every \(b\in \mathcal B\), </p>
+<div class="displaymath" id="a0000000081">
+  \[  \left|L_{\mathcal X}[b]-\widehat L_{\mathcal X,n,q}[b]\right| \le 16M\, \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B) +12M^2\sqrt{\frac{\log (4/\zeta )}{2n}} .  \]
+</div>
+<p> The bound of the paper follows with \(C=16\) (Remark <a href="sect0006.html#rem:uniform-deviation-paper">74</a>), because \(\log (4/\zeta )\le 2\log (2/\zeta )\) for \(0{\lt}\zeta \le 1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000077">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (two one-sided events). Apply the signed one-sided estimate (<span class="ttfamily">lem:no-uniform-deviation-signed</span>) with the confidence level \(\zeta /2\) to the sign \(s=+1\) and to the sign \(s=-1\): there are measurable events \(G_+\) and \(G_-\), each of probability at least \(1-\zeta /2\), on which \(\pm (\widehat L_{\mathcal X,n,q}[b]-L_{\mathcal X}[b])\le 16M\, \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B) +12M^2\sqrt{\log (4/\zeta )/(2n)}\) for every \(b\in \mathcal B\), because \(\log (2/(\zeta /2))=\log (4/\zeta )\). </p>
+<p>Step 2 (union bound). The event \(G=G_+\cap G_-\) is measurable, and its complement \(G_+^c\cup G_-^c\) has probability at most \(\zeta /2+\zeta /2=\zeta \). On \(G\) both one-sided bounds hold, which is the bound for the absolute value. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-confidence-term">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">73</span>
+    <span class="theorem_thmtitle">The confidence term of the paper</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-confidence-term">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000082"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.sqrt_log_four_div_le" class="lean_decl">NeuralOperator.sqrt_log_four_div_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(0{\lt}\zeta \le 1\) and \(n\in \mathbb N\), </p>
+<div class="displaymath" id="a0000000083">
+  \[  \sqrt{\frac{\log (4/\zeta )}{2n}}\le \sqrt{\frac{\log (2/\zeta )}{n}} .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000082">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>\(4/\zeta \le (2/\zeta )^2\) because \(\zeta \le 1\), hence \(\log (4/\zeta )\le 2\log (2/\zeta )\); divide by \(2n\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="rem:uniform-deviation-paper">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">74</span>
+    <span class="theorem_thmtitle">Uniform deviation estimate, the form of the paper</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#rem:uniform-deviation-paper">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000084"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#eq:empirical-observed-risk">Definition 27</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0004.html#def:no-sup-separable">Definition 36</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0006.html#rem:uniform-deviation">Theorem 72</a></li>
+          
+          <li><a href="sect0006.html#lem:no-confidence-term">Theorem 73</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.rem_uniform_deviation_paper" class="lean_decl">NeuralOperator.rem_uniform_deviation_paper</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    In the setting of Remark <a href="sect0006.html#rem:uniform-deviation">72</a>, with probability at least \(1-\zeta \), </p>
+<div class="displaymath" id="a0000000085">
+  \[  \sup _{b\in \mathcal B} \left|L_{\mathcal X}[b]-\widehat L_{\mathcal X,n,q}[b]\right| \le C M\widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B) +C M^2\sqrt{\frac{\log (2/\zeta )}{n}}  \]
+</div>
+<p> with the universal constant \(C=16\). </p>
+<p><em>Formalization.</em> The number \(16\) plays the role of \(C\) in both terms. The hypotheses are those of the formal Remark <a href="sect0006.html#rem:uniform-deviation">72</a>: the loss is the squared loss, \(0{\lt}\zeta {\lt}1\), \(n,q\ge 1\), the class is sup-norm separable, and the functions \((w,z)\mapsto b(A(w),z)\) and \(y\) are jointly measurable; the conclusion holds for every sample of a measurable event of probability at least \(1-\zeta \) and every \(b\in \mathcal B\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000084">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Remark <a href="sect0006.html#rem:uniform-deviation">72</a> and Lemma <a href="sect0006.html#lem:no-confidence-term">73</a>, \(12M^2\sqrt{\log (4/\zeta )/(2n)}\le 12M^2\sqrt{\log (2/\zeta )/n} \le 16M^2\sqrt{\log (2/\zeta )/n}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-uniform-deviation-one-sided">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">75</span>
+    <span class="theorem_thmtitle">One-sided uniform deviation</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-uniform-deviation-one-sided">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000086"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#eq:empirical-observed-risk">Definition 27</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0004.html#def:no-sup-separable">Definition 36</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0006.html#lem:no-uniform-deviation-signed">Theorem 71</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.uniform_deviation_oneSided" class="lean_decl">NeuralOperator.uniform_deviation_oneSided</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    In the setting of the uniform deviation estimate (sup-norm separable class \(\mathcal B\) of \([-M,M]\)-valued functions, jointly measurable, \([-M,M]\)-valued jointly measurable target, \(n,q\ge 1\), \(0{\lt}\zeta {\lt}1\)) there is a measurable event of probability at least \(1-\zeta \) on which, for every \(b\in \mathcal B\), </p>
+<div class="displaymath" id="a0000000087">
+  \[  L_{\mathcal X}[b]-\widehat L_{\mathcal X,n,q}[b] \le 16M\, \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B) +12M^2\sqrt{\frac{\log (2/\zeta )}{2n}} .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000086">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> This is the signed one-sided estimate (<span class="ttfamily">lem:no-uniform-deviation-signed</span>) for the sign \(s=-1\): \(-(\widehat L_{\mathcal X,n,q}[b]-L_{\mathcal X}[b]) =L_{\mathcal X}[b]-\widehat L_{\mathcal X,n,q}[b]\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-fixed-deviation">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">76</span>
+    <span class="theorem_thmtitle">Deviation of the empirical risk of one function</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-fixed-deviation">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000088"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#eq:empirical-observed-risk">Definition 27</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0006.html#def:no-block-loss">Definition 62</a></li>
+          
+          <li><a href="sect0006.html#lem:no-block-loss-deviation">Theorem 67</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-risk">Definition 23</a></li>
+          
+          <li><a href="sect0022.html#lem:tf-hoeffding-empirical-mean">Theorem 634</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.fixed_deviation" class="lean_decl">NeuralOperator.fixed_deviation</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(b_0:\mathcal X\times Q_T\to [-M,M]\) and the target \(y\) be \([-M,M]\)-valued and jointly measurable, \(n,q\ge 1\) and \(0{\lt}\zeta {\lt}1\). There is a measurable event of probability at least \(1-\zeta \) on which </p>
+<div class="displaymath" id="a0000000089">
+  \[  \widehat L_{\mathcal X,n,q}[b_0]-L_{\mathcal X}[b_0] \le 4M^2\sqrt{\frac{\log (1/\zeta )}{2n}} .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000088">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 0 (the case \(M=0\)). Then \(b_0\) and \(y\) vanish, both risks are \(0\), and the whole sample space is the event. </p>
+<p>Step 1 (Hoeffding). Let \(M{\gt}0\). A block is one observation of the law \(\nu \otimes \mu ^{\otimes q}\), and the centred block loss \(\phi (b_0)-2M^2\) is measurable with values in \([-2M^2,2M^2]\); its empirical mean minus its mean is \(\widehat L_{\mathcal X,n,q}[b_0]-L_{\mathcal X}[b_0]\) (<span class="ttfamily">lem:no-block-loss-deviation</span>). Hoeffding’s inequality (<span class="ttfamily">lem:tf-hoeffding-empirical-mean</span>) gives, for \(t\ge 0\), \(\mathbb P(\widehat L_{\mathcal X,n,q}[b_0]-L_{\mathcal X}[b_0]\ge t) \le \exp (-nt^2/(8M^4))\). </p>
+<p>Step 2 (the confidence level). For \(t=4M^2\sqrt{\log (1/\zeta )/(2n)}\) the bound is \(\exp (-\log (1/\zeta ))=\zeta \). The event \(G=\{ \widehat L_{\mathcal X,n,q}[b_0]-L_{\mathcal X}[b_0]\le t\} \) is measurable and its complement is contained in the event of Step 1. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-limsup-events">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">77</span>
+    <span class="theorem_thmtitle">Probability of the limit superior of events</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-limsup-events">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000090"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.measureReal_iInter_iUnion_ge" class="lean_decl">NeuralOperator.measureReal_iInter_iUnion_ge</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \((G_k)_{k\in \mathbb N}\) be measurable events of a probability space with \(\mathbb P(G_k)\ge c\) for every \(k\). Then the event \(\limsup _k G_k=\bigcap _{N}\bigcup _{k}G_{N+k}\) of the points that belong to infinitely many \(G_k\) satisfies \(\mathbb P(\limsup _k G_k)\ge c\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000090">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The sets \(A_N:=\bigcup _k G_{N+k}\) are measurable and decrease in \(N\), so by continuity from above of the finite measure, \(\mathbb P(\bigcap _N A_N)=\inf _N\mathbb P(A_N)\); and \(\mathbb P(A_N)\ge \mathbb P(G_N)\ge c\) because \(G_N\subset A_N\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-oracle-chain">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">78</span>
+    <span class="theorem_thmtitle">Oracle inequality on a good sample</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-oracle-chain">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000091"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-impl-error-obs">Definition 31</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#eq:empirical-observed-risk">Definition 27</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error">Definition 30</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.riskObs_embed_le_of_deviation" class="lean_decl">NeuralOperator.riskObs_embed_le_of_deviation</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    In the setting of Remark <a href="sect0006.html#rem:uniform-deviation">72</a>, let \(\{ b_i\} _{i\in I}\) be a class of \([-M,M]\)-valued functions, \(\operatorname {embed}\) an embedding with \([-M,M]\)-valued predictors, \(y\) a \([-M,M]\)-valued target and \(\zeta {\gt}0\). Let \(\mathcal S\) be a sample such that </p>
+<div class="displaymath" id="a0000000092">
+  \[  L_{\mathcal X}[b_i]-\widehat L_{\mathcal X,n,q}[b_i] \le 16M\, \widehat{\mathfrak R}_{\mathcal S}(\mathcal B) +12M^2\sqrt{\frac{\log (2/(\zeta /2))}{2n}}\quad (i\in I), \qquad \widehat L_{\mathcal X,n,q}[b_{i_0}]-L_{\mathcal X}[b_{i_0}] \le 4M^2\sqrt{\frac{\log (1/(\zeta /2))}{2n}}  \]
+</div>
+<p> for a comparison parameter \(i_0\). Then every \(\eta \)-approximate empirical risk minimizer \(\widehat\imath \) on \(\mathcal S\) satisfies </p>
+<div class="displaymath" id="a0000000093">
+  \[  L_{\mathcal X}[\operatorname {embed}\widehat\imath ]\le \varepsilon _{\rm imp} +L_{\mathcal X}[b_{i_0}]+16M\, \widehat{\mathfrak R}_{\mathcal S}(\mathcal B) +16M^2\sqrt{\frac{\log (4/\zeta )}{2n}}+\eta .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000091">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (implementation error). All risks lie in \([0,4M^2]\), so the supremum defining \(\varepsilon _{\rm imp}\) is finite and \(L_{\mathcal X}[\operatorname {embed}\widehat\imath ] \le L_{\mathcal X}[b_{\widehat\imath }]+\varepsilon _{\rm imp}\). </p>
+<p>Step 2 (uniform deviation and minimality). By the first hypothesis for \(b_{\widehat\imath }\) and \(2/(\zeta /2)=4/\zeta \), \(L_{\mathcal X}[b_{\widehat\imath }]\le \widehat L_{\mathcal X,n,q}[b_{\widehat\imath }] +16M\, \widehat{\mathfrak R}_{\mathcal S}(\mathcal B)+12M^2\sqrt{\log (4/\zeta )/(2n)}\), and by the \(\eta \)-minimality, \(\widehat L_{\mathcal X,n,q}[b_{\widehat\imath }] \le \widehat L_{\mathcal X,n,q}[b_{i_0}]+\eta \). </p>
+<p>Step 3 (comparison function). By the second hypothesis, \(1/(\zeta /2)=2/\zeta \) and the monotonicity of the logarithm, \(\widehat L_{\mathcal X,n,q}[b_{i_0}]\le L_{\mathcal X}[b_{i_0}] +4M^2\sqrt{\log (2/\zeta )/(2n)}\le L_{\mathcal X}[b_{i_0}]+4M^2\sqrt{\log (4/\zeta )/(2n)}\). Add the four inequalities: \(12+4=16\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-oracle-inequality">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">79</span>
+    <span class="theorem_thmtitle">Oracle inequality for an abstract class</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:no-oracle-inequality">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000094"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-impl-error-obs">Definition 31</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0004.html#def:no-sup-separable">Definition 36</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0006.html#lem:no-uniform-deviation-one-sided">Theorem 75</a></li>
+          
+          <li><a href="sect0006.html#lem:no-limsup-events">Theorem 77</a></li>
+          
+          <li><a href="sect0006.html#lem:no-oracle-chain">Theorem 78</a></li>
+          
+          <li><a href="sect0004.html#eq:empirical-observed-risk">Definition 27</a></li>
+          
+          <li><a href="sect0006.html#lem:no-fixed-deviation">Theorem 76</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.oracle_inequality_frequently" class="lean_decl">NeuralOperator.oracle_inequality_frequently</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    In the setting of Remark <a href="sect0006.html#rem:uniform-deviation">72</a> (sup-norm separable class \(\mathcal B=\{ b_i\} _{i\in I}\) of \([-M,M]\)-valued functions, jointly measurable, \([-M,M]\)-valued jointly measurable target, \(n,q\ge 1\), \(0{\lt}\zeta {\lt}1\)), let \(\operatorname {embed}\) be an embedding with \([-M,M]\)-valued predictors, with implementation error \(\varepsilon _{\rm imp}=\sup _{i}|L_{\mathcal X}[\operatorname {embed}i] -L_{\mathcal X}[b_i]|\), and let \((i_k)_{k\in \mathbb N}\) be a sequence of comparison parameters. There is a measurable event of probability at least \(1-\zeta \) on which, for every \(\eta \)-approximate empirical risk minimizer \(\widehat\imath \), the inequality </p>
+<div class="displaymath" id="a0000000095">
+  \[  L_{\mathcal X}[\operatorname {embed}\widehat\imath ]\le \varepsilon _{\rm imp} +L_{\mathcal X}[b_{i_k}] +16M\, \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B) +16M^2\sqrt{\frac{\log (4/\zeta )}{2n}}+\eta  \]
+</div>
+<p> holds for infinitely many \(k\). In particular, for a constant sequence \(i_k=i_0\) it holds with \(L_{\mathcal X}[b_{i_0}]\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000094">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (uniform deviation). By the one-sided uniform deviation estimate (Lemma <a href="sect0006.html#lem:no-uniform-deviation-one-sided">75</a>) with confidence \(\zeta /2\), there is a measurable event \(G_1\) with \(\mathbb P(G_1)\ge 1-\zeta /2\) on which \(L_{\mathcal X}[b]\le \widehat L_{\mathcal X,n,q}[b] +16M\, \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B) +12M^2\sqrt{\log (4/\zeta )/(2n)}\) for every \(b\in \mathcal B\). </p>
+<p>Step 2 (one function). By Hoeffding’s inequality for the \(n\) independent block losses of the single function \(b_{i_k}\) (Lemma <a href="sect0006.html#lem:no-fixed-deviation">76</a>) with confidence \(\zeta /2\), for every \(k\) there is a measurable event \(G_{2,k}\) with \(\mathbb P(G_{2,k})\ge 1-\zeta /2\) on which \(\widehat L_{\mathcal X,n,q}[b_{i_k}]\le L_{\mathcal X}[b_{i_k}] +4M^2\sqrt{\log (2/\zeta )/(2n)}\). </p>
+<p>Step 3 (the event). Let \(G:=G_1\cap \limsup _kG_{2,k}\), where \(\limsup _kG_{2,k}=\bigcap _N\bigcup _kG_{2,N+k}\) is the set of samples that belong to infinitely many \(G_{2,k}\). It is measurable, \(\mathbb P(\limsup _kG_{2,k})\ge 1-\zeta /2\) by Lemma <a href="sect0006.html#lem:no-limsup-events">77</a>, and \(\mathbb P(G)\ge 1-\zeta \) by the union bound. </p>
+<p>Step 4 (oracle inequality). A sample of \(G\) belongs to \(G_1\cap G_{2,k}\) for infinitely many \(k\); for these \(k\) the inequality is Lemma <a href="sect0006.html#lem:no-oracle-chain">78</a> with \(i_0=i_k\): \(L_{\mathcal X}[\operatorname {embed}\widehat\imath ] \le L_{\mathcal X}[b_{\widehat\imath }]+\varepsilon _{\rm imp}\), \(L_{\mathcal X}[b_{\widehat\imath }]\le \widehat L_{\mathcal X,n,q}[b_{\widehat\imath }] +16M\, \widehat{\mathfrak R}+12M^2\sqrt{\log (4/\zeta )/(2n)}\), \(\widehat L_{\mathcal X,n,q}[b_{\widehat\imath }]\le \widehat L_{\mathcal X,n,q}[b_{i_k}]+\eta \) and \(\widehat L_{\mathcal X,n,q}[b_{i_k}]\le L_{\mathcal X}[b_{i_k}] +4M^2\sqrt{\log (4/\zeta )/(2n)}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:generalization">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">80</span>
+    <span class="theorem_thmtitle">Generalization error bounds</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#thm:generalization">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000096"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error">Definition 30</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0004.html#def:no-rec-error-fixed">Definition 32</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error-obs">Definition 31</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-uniformly-separable">Definition 37</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0004.html#def:no-rec-error">Definition 33</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error-obs">Definition 31</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-uniformly-separable">Definition 37</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0005.html#lem:picard_error1">Theorem 52</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error-obs">Definition 31</a></li>
+          
+          <li><a href="sect0006.html#lem:no-class-separable">Theorem 60</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0006.html#lem:no-oracle-inequality">Theorem 79</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0005.html#lem:picard_error2">Theorem 53</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0006.html#lem:no-oracle-inequality">Theorem 79</a></li>
+          
+          <li><a href="sect0006.html#lem:no-class-separable-obs">Theorem 61</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0005.html#lem:picard_error2">Theorem 53</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0004.html#def:no-rec-error-fixed">Definition 32</a></li>
+          
+          <li><a href="sect0006.html#lem:no-oracle-inequality">Theorem 79</a></li>
+          
+          <li><a href="sect0006.html#lem:no-class-separable-obs">Theorem 61</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.thm_generalization_i" class="lean_decl">NeuralOperator.thm_generalization_i</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.thm_generalization_ii" class="lean_decl">NeuralOperator.thm_generalization_ii</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.thm_generalization_ii_rec" class="lean_decl">NeuralOperator.thm_generalization_ii_rec</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that Assumption <a href="sect0003.html#ass:contraction">1</a> holds and that all predictors are clipped to \([-M,M]\). Then there exists a universal constant \(C{\gt}0\) such that, for every \(0{\lt}\zeta {\lt}1\), the following statements hold with probability at least \(1-\zeta \): </p>
+<ol class="enumerate">
+  <li><p>Let \(\widehat b_{\ell }\in \operatorname *{argmin}_{b\in \mathcal B^{\Omega _{\rm eq}}_{\ell }}\widehat L_{n,q}[b]\) and set \(\widehat\Gamma _{\ell }:=\operatorname {embed}(\widehat b_{\ell })\in \mathfrak N_{\ell }\). Then </p>
+<div class="displaymath" id="a0000000097">
+  \[  L[\widehat\Gamma _{\ell }]\le \varepsilon _{\rm imp} +\frac{M^2\delta ^{2\ell }}{(1-\delta )^2}+CM\widehat{\mathfrak R}^{\Omega _{\rm eq}} +CM^2\sqrt{\frac{\log (2/\zeta )}{n}}.  \]
+</div>
+</li>
+  <li><p>Let \(\widehat b_{m,\ell }\in \operatorname *{argmin}_{b\in \mathcal B^{\Omega _{\rm eq}}_{m,\ell }}\widehat L_{m,n,q}[b]\) and set \(\widehat\Gamma _{m,\ell }:=\operatorname {embed}_m(\widehat b_{m,\ell })\in \mathfrak N_{m,\ell }\). Then </p>
+<div class="displaymath" id="a0000000098">
+  \[  L_m[\widehat\Gamma _{m,\ell }]\le \varepsilon _{\rm imp}^{m} +\frac{2M^2\delta ^{2\ell }}{(1-\delta )^2} +\frac{2C_S^2}{(1-\delta )^2}\varepsilon _{\rm rec}^2(m) +CM\widehat{\mathfrak R}_{m}^{\Omega _{\rm eq}}+CM^2\sqrt{\frac{\log (2/\zeta )}{n}}.  \]
+</div>
+</li>
+</ol>
+<p><em>Formalization.</em> The target is \(\mathcal G_\ast =\mathcal G_{\omega _\ast }\) with \(\omega _\ast \in \Omega _{\rm eq}\), the loss is the squared loss (the clipped loss of the paper on \([-M,M]\)), \(n,q\ge 1\), \((\Omega _{\rm eq},d_\Omega )\) is separable (in (ii) also \(\mathcal E_m\), for the uniform distance), and the models, the target and the embedded predictors are jointly measurable. The separability replaces the pointwise measurability of the classes assumed in the paper, and neither the existence nor a measurable choice of empirical minimizers is assumed. The class, the minimizer and the embedding are indexed by the parameters \(\omega \) (resp. \((\omega ,E)\)). For \(0{\lt}\zeta {\lt}1\) there is a measurable event of probability at least \(1-\zeta \) on which every \(\eta \)-approximate empirical risk minimizer \(\widehat\omega \) satisfies </p>
+<div class="displaymath" id="a0000000099">
+  \[  L[\operatorname {embed}\widehat\omega ]\le \varepsilon _{\rm imp} +\frac{M^2\delta ^{2\ell }}{(1-\delta )^2}+16M\, \widehat{\mathfrak R}^{\Omega _{\rm eq}} +16M^2\sqrt{\frac{\log (4/\zeta )}{2n}}+\eta ,  \]
+</div>
+<p> and similarly in (ii), where the term with \(\varepsilon _{\rm rec}^2(m)\) is first proved with \(\mathbb E_{u_0\sim \Pi }\| E_0(P_mu_0)-u_0\| ^2_{L^\infty (D)}\) for a fixed \(E_0\in \mathcal E_m\). The two parts are separate statements, each with its own event of probability at least \(1-\zeta \). The bounds of the paper follow with \(C=16\) (Theorems <a href="sect0006.html#thm:generalization-paper-i">81</a>, <a href="sect0006.html#thm:generalization-paper-ii">82</a> and <a href="sect0006.html#thm:generalization-paper-ii-rec">83</a>), because \(\log (4/\zeta )\le 2\log (2/\zeta )\) for \(0{\lt}\zeta \le 1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000096">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (boundedness and measurability). Put \(\mathcal B_\ell :=\mathcal B^{\Omega _{\rm eq}}_\ell \). Since all predictors are clipped to \([-M,M]\) and \(\mathcal G_\ast [u_0]\in U_M\), the target values also belong to \([-M,M]\); the squared loss is bounded by \(4M^2\), and by joint measurability every risk is a genuine expectation. The class is sup-norm separable because \((\Omega _{\rm eq},d_\Omega )\) is separable (Lemma <a href="sect0006.html#lem:no-class-separable">60</a>). </p>
+<p>Step 2 (oracle inequality). Apply Lemma <a href="sect0006.html#lem:no-oracle-inequality">79</a> with \(W=u_0\), \(A(W)=u_0\), \(y(W,z)=\mathcal G_\ast (u_0)(z)\) and the constant comparison sequence \(\omega _\ast \). Its event has probability at least \(1-\zeta \): it is the intersection of the event of the one-sided uniform deviation estimate, on which \(L[b]\le \widehat L_{n,q}[b]+\Delta _\ell \) for every \(b\in \mathcal B_\ell \) with \(\Delta _\ell =16M\widehat{\mathfrak R}^{\Omega _{\rm eq}}+12M^2\sqrt{\log (4/\zeta )/(2n)}\), and of the event of Hoeffding’s inequality for the single function \(b_{\omega _\ast ,\ell }\), on which \(\widehat L_{n,q}[b_{\omega _\ast ,\ell }]\le L[b_{\omega _\ast ,\ell }] +4M^2\sqrt{\log (2/\zeta )/(2n)}\); each fails with probability at most \(\zeta /2\). On this event, by the definition of the implementation error and the empirical (\(\eta \)-)minimality of \(\widehat b_\ell \), \(L[\widehat\Gamma _\ell ]\le \varepsilon _{\rm imp}+L[\widehat b_\ell ]\) and \(L[\widehat b_\ell ]\le \widehat L_{n,q}[\widehat b_\ell ]+\Delta _\ell \le \widehat L_{n,q}[b_{\omega _\ast ,\ell }]+\eta +\Delta _\ell \), hence \(L[\widehat\Gamma _\ell ]\le \varepsilon _{\rm imp}+L[b_{\omega _\ast ,\ell }] +16M\widehat{\mathfrak R}^{\Omega _{\rm eq}}+16M^2\sqrt{\log (4/\zeta )/(2n)}+\eta \). </p>
+<p>Step 3. By Lemma <a href="sect0005.html#lem:picard_error1">52</a>, \(L[b_{\omega _\ast ,\ell }]\le \frac{M^2\delta ^{2\ell }}{(1-\delta )^2}\). Collect the terms; this proves part (i). </p>
+<p>Step 4 (part (ii)). The same argument with \(A(W)=P_mu_0\), the class \(\mathcal B_{m,\ell }:=\mathcal B^{\Omega _{\rm eq}}_{m,\ell }\) (sup-norm separable by Lemma <a href="sect0006.html#lem:no-class-separable-obs">61</a>), the comparison parameter \((\omega _\ast ,E_0)\) and Lemma <a href="sect0005.html#lem:picard_error2">53</a> for the fixed reconstruction map \(E_0\) gives part (ii) with \(\mathbb E\| E_0(P_mu_0)-u_0\| ^2\) in place of \(\varepsilon _{\rm rec}^2(m)\). For the form with \(\varepsilon _{\rm rec}^2(m)\), choose \(E_k\in \mathcal E_m\) with \(\mathbb E\| E_k(P_mu_0)-u_0\| ^2{\lt}\varepsilon _{\rm rec}^2(m)+\frac1{k+1}\) and apply Lemma <a href="sect0006.html#lem:no-oracle-inequality">79</a> with the comparison sequence \((\omega _\ast ,E_k)\): on its event the bound with \(L_m[b_{\omega _\ast ,E_k,\ell }]\) holds for infinitely many \(k\); apply Lemma <a href="sect0005.html#lem:picard_error2">53</a> for \(E_k\) and let \(k\to \infty \) along these \(k\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:generalization-paper-i">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">81</span>
+    <span class="theorem_thmtitle">Generalization error bound (i), the form of the paper</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#thm:generalization-paper-i">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000100"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error">Definition 30</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0006.html#lem:no-confidence-term">Theorem 73</a></li>
+          
+          <li><a href="sect0006.html#thm:generalization">Theorem 80</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.thm_generalization_i_paper" class="lean_decl">NeuralOperator.thm_generalization_i_paper</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that Assumption <a href="sect0003.html#ass:contraction">1</a> holds and that all predictors are clipped to \([-M,M]\). Then, with the universal constant \(C=16\), for every \(0{\lt}\zeta {\lt}1\), with probability at least \(1-\zeta \): for \(\widehat b_{\ell }\in \operatorname *{argmin}_{b\in \mathcal B^{\Omega _{\rm eq}}_{\ell }}\widehat L_{n,q}[b]\) and \(\widehat\Gamma _{\ell }:=\operatorname {embed}(\widehat b_{\ell })\in \mathfrak N_{\ell }\), </p>
+<div class="displaymath" id="a0000000101">
+  \[  L[\widehat\Gamma _{\ell }]\le \varepsilon _{\rm imp} +\frac{M^2\delta ^{2\ell }}{(1-\delta )^2}+CM\widehat{\mathfrak R}^{\Omega _{\rm eq}} +CM^2\sqrt{\frac{\log (2/\zeta )}{n}}.  \]
+</div>
+<p><em>Formalization.</em> The number \(16\) plays the role of \(C\) in both terms. The hypotheses are those of the formal Theorem <a href="sect0006.html#thm:generalization">80</a> (i): the target is \(\mathcal G_\ast =\mathcal G_{\omega _\ast }\) with \(\omega _\ast \in \Omega _{\rm eq}\), the loss is the squared loss, \(n,q\ge 1\), \((\Omega _{\rm eq},d_\Omega )\) is separable, and the models, the target and the embedded predictors are jointly measurable. The bound holds, with the additional term \(\eta \), for every sample of a measurable event of probability at least \(1-\zeta \) and every \(\eta \)-approximate empirical risk minimizer \(\widehat\omega \) (\(\eta =0\): the minimizers of the paper). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000100">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Theorem <a href="sect0006.html#thm:generalization">80</a> (i) and Lemma <a href="sect0006.html#lem:no-confidence-term">73</a>: \(16M^2\sqrt{\log (4/\zeta )/(2n)}\le 16M^2\sqrt{\log (2/\zeta )/n}\) for \(0{\lt}\zeta \le 1\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:generalization-paper-ii">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">82</span>
+    <span class="theorem_thmtitle">Generalization error bound (ii), the form of the paper, fixed \(E_0\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#thm:generalization-paper-ii">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000102"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0004.html#def:no-rec-error-fixed">Definition 32</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error-obs">Definition 31</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-uniformly-separable">Definition 37</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0006.html#lem:no-confidence-term">Theorem 73</a></li>
+          
+          <li><a href="sect0006.html#thm:generalization">Theorem 80</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.thm_generalization_ii_paper" class="lean_decl">NeuralOperator.thm_generalization_ii_paper</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Part (ii) of Theorem <a href="sect0006.html#thm:generalization">80</a> with the universal constant \(C=16\) and a fixed comparison reconstruction map \(E_0\in \mathcal E_m\): for every \(0{\lt}\zeta {\lt}1\), with probability at least \(1-\zeta \), for \(\widehat b_{m,\ell }\in \operatorname *{argmin}_{b\in \mathcal B^{\Omega _{\rm eq}}_{m,\ell }}\widehat L_{m,n,q}[b]\) and \(\widehat\Gamma _{m,\ell }:=\operatorname {embed}_m(\widehat b_{m,\ell })\), </p>
+<div class="displaymath" id="a0000000103">
+  \[  L_m[\widehat\Gamma _{m,\ell }]\le \varepsilon _{\rm imp}^{m} +\frac{2M^2\delta ^{2\ell }}{(1-\delta )^2} +\frac{2C_S^2}{(1-\delta )^2}\mathbb E_{u_0\sim \Pi }\| E_0(P_mu_0)-u_0\| ^2_{L^\infty (D)} +CM\widehat{\mathfrak R}_{m}^{\Omega _{\rm eq}}+CM^2\sqrt{\frac{\log (2/\zeta )}{n}}.  \]
+</div>
+<p><em>Formalization.</em> The number \(16\) plays the role of \(C\) in both terms. The hypotheses are those of the formal Theorem <a href="sect0006.html#thm:generalization">80</a> (ii) for a fixed \(E_0\) (separability of \((\Omega _{\rm eq},d_\Omega )\) and of \(\mathcal E_m\), joint measurability, integrability of \(\| E_0(P_mu_0)-u_0\| ^2\), \(n,q\ge 1\)); the bound holds, with the additional term \(\eta \), for every sample of a measurable event of probability at least \(1-\zeta \) and every \(\eta \)-approximate empirical risk minimizer. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000102">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Theorem <a href="sect0006.html#thm:generalization">80</a> (ii) for the fixed \(E_0\) and Lemma <a href="sect0006.html#lem:no-confidence-term">73</a>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:generalization-paper-ii-rec">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">83</span>
+    <span class="theorem_thmtitle">Generalization error bound (ii), the form of the paper</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#thm:generalization-paper-ii-rec">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000104"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-rec-error">Definition 33</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error-obs">Definition 31</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-uniformly-separable">Definition 37</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0006.html#lem:no-confidence-term">Theorem 73</a></li>
+          
+          <li><a href="sect0006.html#thm:generalization">Theorem 80</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.thm_generalization_ii_rec_paper" class="lean_decl">NeuralOperator.thm_generalization_ii_rec_paper</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that Assumption <a href="sect0003.html#ass:contraction">1</a> holds and that all predictors are clipped to \([-M,M]\). Then, with the universal constant \(C=16\), for every \(0{\lt}\zeta {\lt}1\), with probability at least \(1-\zeta \): for \(\widehat b_{m,\ell }\in \operatorname *{argmin}_{b\in \mathcal B^{\Omega _{\rm eq}}_{m,\ell }}\widehat L_{m,n,q}[b]\) and \(\widehat\Gamma _{m,\ell }:=\operatorname {embed}_m(\widehat b_{m,\ell })\in \mathfrak N_{m,\ell }\), </p>
+<div class="displaymath" id="a0000000105">
+  \[  L_m[\widehat\Gamma _{m,\ell }]\le \varepsilon _{\rm imp}^{m} +\frac{2M^2\delta ^{2\ell }}{(1-\delta )^2} +\frac{2C_S^2}{(1-\delta )^2}\varepsilon _{\rm rec}^2(m) +CM\widehat{\mathfrak R}_{m}^{\Omega _{\rm eq}}+CM^2\sqrt{\frac{\log (2/\zeta )}{n}}.  \]
+</div>
+<p><em>Formalization.</em> The number \(16\) plays the role of \(C\) in both terms. The hypotheses are those of the formal Theorem <a href="sect0006.html#thm:generalization">80</a> (ii) with \(\varepsilon _{\rm rec}^2(m)\): the target is \(\mathcal G_\ast =\mathcal G_{\omega _\ast }\), the loss is the squared loss, \(n,q\ge 1\), \((\Omega _{\rm eq},d_\Omega )\) is separable, \(\mathcal E_m\) is nonempty and separable for the uniform distance, every \(\| E(P_mu_0)-u_0\| ^2\) is integrable, and the models, the target and the embedded predictors are jointly measurable. The bound holds, with the additional term \(\eta \), for every sample of a measurable event of probability at least \(1-\zeta \) and every \(\eta \)-approximate empirical risk minimizer \((\widehat\omega ,\widehat E)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000104">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By Theorem <a href="sect0006.html#thm:generalization">80</a> (ii) with \(\varepsilon _{\rm rec}^2(m)\) and Lemma <a href="sect0006.html#lem:no-confidence-term">73</a>. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0005.html" title="Picard truncation and reconstruction errors"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0002.html" title="Generalization error bounds for Picard-type operator learning"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0007.html" title="Entropy integrals and the practical scaling"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Fourier truncation rate and the choice of parameters</title>
+<link rel="next" href="sect0013.html" title="Long-time rollout of the Picard-type Fourier neural operator" />
+<link rel="prev" href="sect0011.html" title="The Picard-type Fourier neural operator on the torus" />
+<link rel="up" href="sect0002.html" title="Generalization error bounds for Picard-type operator learning" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Generalization Error Bounds for Neural Operator</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class=" active">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Generalization error bounds for Picard-type operator learning</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Abstract Picard systems</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Risks, samples and Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Picard truncation and reconstruction errors</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Generalization error bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Entropy integrals and the practical scaling</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Long-time prediction by local rollout</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Semilinear equations and the Picard assumption</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">The semilinear heat equation on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">The Picard-type Fourier neural operator on the torus</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">The Fourier truncation rate and the choice of parameters</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
+ </li>
+<li class="">
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000013">11 The Fourier truncation rate and the choice of parameters</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:torus-sobolev-data">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">204</span>
+    <span class="definition_thmtitle">Sobolev ball of initial data</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#def:torus-sobolev-data">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-ball">Definition 599</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.sobolevData" class="lean_decl">NeuralOperator.Torus.sobolevData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let \(s_0{\gt}d/2\) and </p>
+<div class="displaymath" id="a0000000283">
+  \[  U_0:=\{ u_0\in H^{s_0}(\mathbb T^d):\| u_0\| _{H^{s_0}}\le R_0\} \subset U_{0,R}.  \]
+</div>
+<p><em>Formalization.</em> \(U_0\) is the set of the \(u_0\in U_{0,R}\) (continuous functions with \(\| u_0\| _{L^\infty (\mathbb T^d)}\le R\)) that belong to the Sobolev ball of order \(s_0\) and radius \(R_0\) of the unit torus (Definition <a href="sect0021.html#def:torus-sobolev-ball">599</a>): the Sobolev ball intersected with \(U_{0,R}\). The inclusion \(U_0\subset U_{0,R}\), which the paper assumes, holds when \(C_\infty (d,s_0)R_0\le R\) (Lemma <a href="sect0012.html#lem:torus-sobolev-data-inclusion">208</a>); it is not a hypothesis of the theorems, which hold for the intersection. The definition is made for all real \(s_0\), \(R_0\), \(R\); the set is empty if \(R_0{\lt}0\) or \(R{\lt}0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-sobolev-data-mem">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">205</span>
+    <span class="theorem_thmtitle">Membership in the Sobolev ball of initial data</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-sobolev-data-mem">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000284"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-ball">Definition 599</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.mem_sobolevData_iff" class="lean_decl">NeuralOperator.Torus.mem_sobolevData_iff</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    An element \(u_0\in U_{0,R}\) belongs to \(U_0\) if and only if the function \(u_0\) belongs to the Sobolev ball of order \(s_0\) and radius \(R_0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000284">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-sobolev-data-radius-nonneg">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">206</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-sobolev-data-radius-nonneg">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000285"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-energy">Definition 598</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-ball">Definition 599</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.nonneg_of_mem_sobolevData" class="lean_decl">NeuralOperator.Torus.nonneg_of_mem_sobolevData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(U_0\) is nonempty, then \(R_0\ge 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000285">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-sobolev-data-image">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">207</span>
+    <span class="theorem_thmtitle">The Sobolev ball of initial data as a set of functions</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-sobolev-data-image">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000286"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-ball">Definition 599</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.image_val_sobolevData_eq_inter" class="lean_decl">NeuralOperator.Torus.image_val_sobolevData_eq_inter</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    As a set of functions, \(U_0\) is the intersection of the Sobolev ball of order \(s_0\) and radius \(R_0\) with the ball \(\{ f\in C(\mathbb T^d):\| f\| _\infty \le R\} \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000286">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-sobolev-data-inclusion">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">208</span>
+    <span class="theorem_thmtitle">The inclusion \(U_0\subset U_{0,R}\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-sobolev-data-inclusion">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000287"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0021.html#def:torus-sobolev-sup-const">Definition 611</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-ball">Definition 599</a></li>
+          
+          <li><a href="sect0021.html#lem:torus-sobolev-sup">Theorem 615</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.exists_mem_sobolevData_of_mem_sobolevBall" class="lean_decl">NeuralOperator.Torus.exists_mem_sobolevData_of_mem_sobolevBall</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(s_0{\gt}d/2\) and \(C_\infty (d,s_0)R_0\le R\), where \(C_\infty (d,s_0)=\bigl(\sum _{\xi \in \mathbb Z^d}(1+|\xi |^2)^{-s_0}\bigr)^{1/2}\) is the constant of the Sobolev embedding \(H^{s_0}(\mathbb T^d)\subset C(\mathbb T^d)\) (Lemma <a href="sect0021.html#lem:torus-sobolev-sup">615</a>). Then every \(f\) in the Sobolev ball of order \(s_0\) and radius \(R_0\) satisfies \(\| f\| _{L^\infty (\mathbb T^d)}\le R\): the inclusion \(U_0=\{ u_0\in H^{s_0}(\mathbb T^d):\| u_0\| _{H^{s_0}}\le R_0\} \subset U_{0,R}\) assumed in Section 7 holds, and the set \(U_0\) of the formalization is the whole Sobolev ball. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000287">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By the Sobolev embedding, \(\| f\| _\infty \le C_\infty (d,s_0)R_0\le R\), so \(f\in U_{0,R}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-sobolev-data-eq-ball">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">209</span>
+    <span class="theorem_thmtitle">The Sobolev ball of initial data is the whole Sobolev ball</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-sobolev-data-eq-ball">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000288"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0021.html#def:torus-sobolev-sup-const">Definition 611</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-ball">Definition 599</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-sobolev-data-inclusion">Theorem 208</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.image_val_sobolevData" class="lean_decl">NeuralOperator.Torus.image_val_sobolevData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    If \(s_0{\gt}d/2\) and \(C_\infty (d,s_0)R_0\le R\), then, as a set of functions, \(U_0\) is the Sobolev ball of order \(s_0\) and radius \(R_0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000288">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-sobolev-data-compact">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">210</span>
+    <span class="theorem_thmtitle">Compactness of the Sobolev ball of initial data</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-sobolev-data-compact">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000289"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0021.html#lem:torus-sobolev-compact">Theorem 623</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-ball">Definition 599</a></li>
+          
+          <li><a href="sect0011.html#def:no-compact-initial-data">Theorem 167</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.isCompact_sobolevData" class="lean_decl">NeuralOperator.Torus.isCompact_sobolevData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(s_0{\gt}d/2\). Then \(U_0=\{ u_0\in H^{s_0}(\mathbb T^d):\| u_0\| _{H^{s_0}}\le R_0\} \) (intersected with \(U_{0,R}\)) is a compact subset of \(U_{0,R}\) for the sup norm: “\(U_0\) is compact in \(C(\mathbb T^d)\)” in the proof of Theorem <a href="sect0012.html#thm:torus-implementation-error">230</a>. No condition on \(R\) and \(R_0\) is needed. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000289">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The Sobolev ball is compact in \(C(\mathbb T^d)\) (Lemma <a href="sect0021.html#lem:torus-sobolev-compact">623</a>), and \(U_{0,R}\) is a closed subset of \(C(\mathbb T^d)\) (Definition <a href="sect0011.html#def:no-compact-initial-data">167</a>). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-sobolev-data-zero">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">211</span>
+    <span class="theorem_thmtitle">The Sobolev ball of initial data is nonempty</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-sobolev-data-zero">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000290"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-weight">Definition 594</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-energy">Definition 598</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-ball">Definition 599</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.zero_mem_sobolevData" class="lean_decl">NeuralOperator.Torus.zero_mem_sobolevData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For \(R\ge 0\) and \(R_0\ge 0\), the zero function belongs to \(U_0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000290">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-sobolev-data-const">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">212</span>
+    <span class="theorem_thmtitle">Constants in the Sobolev ball of initial data</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-sobolev-data-const">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000291"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0021.html#lem:torus-sobolev-const">Theorem 607</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-energy">Definition 598</a></li>
+          
+          <li><a href="sect0021.html#lem:torus-sobolev-ball-mono">Theorem 601</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-ball">Definition 599</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.const_mem_sobolevData" class="lean_decl">NeuralOperator.Torus.const_mem_sobolevData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For every real \(c\) with \(|c|\le R\) and \(|c|\le R_0\), the constant function \(c\) belongs to \(U_0\); in particular \(U_0\) contains nonzero functions when \(R,R_0{\gt}0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000291">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:torus-fourier-rate-const">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">213</span>
+    <span class="definition_thmtitle">Constant of the explicit Fourier truncation rate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#def:torus-fourier-rate-const">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0021.html#def:torus-heat-holder-const">Definition 590</a></li>
+          
+          <li><a href="sect0021.html#def:fejer-holder-moment-const">Definition 561</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-holder-const">Definition 619</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.fourierRateConst" class="lean_decl">NeuralOperator.Torus.fourierRateConst</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    For \(0{\lt}\gamma {\lt}\min \{ s_0-d/2,1\} \) put </p>
+<div class="displaymath" id="a0000000292">
+  \[  C_{\gamma ,d,s_0}:=C_\gamma \, d\,  \max \Bigl\{ C^{\rm Sob}_{\gamma ,d,s_0},\  \frac{C^{\rm heat}_{\gamma ,d}}{1-\gamma /2}\Bigr\} ,  \]
+</div>
+<p> where \(C_\gamma =1+\frac1{2(1-\gamma )}\) is the constant of the Fejér rate for Hölder functions (Definition <a href="sect0021.html#def:fejer-holder-moment-const">561</a>), \(C^{\rm Sob}_{\gamma ,d,s_0}=2(\pi \sqrt d)^\gamma \bigl(\sum _{\xi \in \mathbb Z^d}(1+|\xi |^2)^{-(s_0-\gamma )}\bigr)^{1/2}\) is the constant of the Sobolev embedding \(H^{s_0}\subset C^{0,\gamma }\) (Definition <a href="sect0021.html#def:torus-sobolev-holder-const">619</a>) and \(C^{\rm heat}_{\gamma ,d}=2d\, \pi ^{\gamma /2}\) is the constant of the Hölder smoothing estimate of the heat semigroup (Definition <a href="sect0021.html#def:torus-heat-holder-const">590</a>). This is the constant \(C_{\gamma ,d,s_0}\) of Proposition <a href="sect0012.html#prop:F:fourier-rate">227</a>, in the normalization of the unit torus; it depends on \(\gamma \), \(d\) and \(s_0\) only. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-const-nonneg">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">214</span>
+    <span class="theorem_thmtitle">The constant of the Fourier truncation rate is nonnegative</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-const-nonneg">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000293"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0012.html#def:torus-fourier-rate-const">Definition 213</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-sup-const">Definition 611</a></li>
+          
+          <li><a href="sect0021.html#def:torus-heat-holder-const">Definition 590</a></li>
+          
+          <li><a href="sect0021.html#lem:fejer-holder-moment-const-pos">Theorem 563</a></li>
+          
+          <li><a href="sect0021.html#def:fejer-holder-moment-const">Definition 561</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-weight">Definition 594</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-holder-const">Definition 619</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.fourierRateConst_nonneg" class="lean_decl">NeuralOperator.Torus.fourierRateConst_nonneg</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For \(\gamma {\lt}1\) and all \(d\ge 0\), \(s_0\in \mathbb R\), \(C_{\gamma ,d,s_0}\ge 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000293">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-const-pos">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">215</span>
+    <span class="theorem_thmtitle">The constant of the Fourier truncation rate is positive</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-const-pos">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000294"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0012.html#def:torus-fourier-rate-const">Definition 213</a></li>
+          
+          <li><a href="sect0021.html#def:torus-heat-holder-const">Definition 590</a></li>
+          
+          <li><a href="sect0021.html#lem:fejer-holder-moment-const-pos">Theorem 563</a></li>
+          
+          <li><a href="sect0021.html#def:fejer-holder-moment-const">Definition 561</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-holder-const">Definition 619</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.fourierRateConst_pos" class="lean_decl">NeuralOperator.Torus.fourierRateConst_pos</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For \(d\ge 1\) and \(\gamma {\lt}1\) (in particular for \(0{\lt}\gamma {\lt}\min \{ s_0-d/2,1\} \)), \(C_{\gamma ,d,s_0}{\gt}0\). For \(d=0\) the torus is a point and \(C_{\gamma ,0,s_0}=0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000294">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> \(C_\gamma \ge 1\), \(d\ge 1\), and \(C^{\rm heat}_{\gamma ,d}/(1-\gamma /2) =2d\, \pi ^{\gamma /2}/(1-\gamma /2){\gt}0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-const-ge-sobolev">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">216</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-const-ge-sobolev">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000295"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0021.html#def:fejer-holder-moment-const">Definition 561</a></li>
+          
+          <li><a href="sect0012.html#def:torus-fourier-rate-const">Definition 213</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-holder-const">Definition 619</a></li>
+          
+          <li><a href="sect0021.html#def:torus-heat-holder-const">Definition 590</a></li>
+          
+          <li><a href="sect0021.html#lem:fejer-holder-moment-const-pos">Theorem 563</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.fejerMomentConst_mul_sobolevHolderConst_le" class="lean_decl">NeuralOperator.Torus.fejerMomentConst_mul_sobolevHolderConst_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\gamma {\lt}1\), \(C_\gamma \, d\, C^{\rm Sob}_{\gamma ,d,s_0}\le C_{\gamma ,d,s_0}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000295">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-const-ge-heat">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">217</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-const-ge-heat">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000296"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0021.html#def:torus-heat-holder-const">Definition 590</a></li>
+          
+          <li><a href="sect0021.html#def:fejer-holder-moment-const">Definition 561</a></li>
+          
+          <li><a href="sect0012.html#def:torus-fourier-rate-const">Definition 213</a></li>
+          
+          <li><a href="sect0021.html#lem:fejer-holder-moment-const-pos">Theorem 563</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-holder-const">Definition 619</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.fejerMomentConst_mul_heatHolderConst_le" class="lean_decl">NeuralOperator.Torus.fejerMomentConst_mul_heatHolderConst_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(\gamma {\lt}1\), \(C_\gamma \, d\, C^{\rm heat}_{\gamma ,d}/(1-\gamma /2)\le C_{\gamma ,d,s_0}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000296">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-weight-integrable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">218</span>
+    <span class="theorem_thmtitle">Integrability of the singular weight</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-weight-integrable">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000297"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.intervalIntegrable_sub_rpow" class="lean_decl">NeuralOperator.Torus.intervalIntegrable_sub_rpow</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(a{\gt}-1\) and \(t\in \mathbb R\), the function \(\tau \mapsto (t-\tau )^a\) is integrable on the interval between \(0\) and \(t\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000297">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>\(x\mapsto x^a\) is integrable on \([0,t]\) (‘intervalIntegral.intervalIntegrable_rpow’‘); substitute \(x=t-\tau \) (‘IntervalIntegrable.comp_sub_left‘). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-weight-integral">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">219</span>
+    <span class="theorem_thmtitle">Integral of the singular weight</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-weight-integral">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000298"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.integral_sub_rpow" class="lean_decl">NeuralOperator.Torus.integral_sub_rpow</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(a{\gt}-1\) and \(t\in \mathbb R\), </p>
+<div class="displaymath" id="a0000000299">
+  \[  \int _0^t(t-\tau )^a\, d\tau =\frac{t^{a+1}}{a+1} .  \]
+</div>
+<p> For \(a=-\gamma /2\), \(0{\lt}\gamma {\lt}2\): \(\int _0^t(t-\tau )^{-\gamma /2}\, d\tau =\frac{t^{1-\gamma /2}}{1-\gamma /2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000298">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Substitute \(x=t-\tau \) (‘intervalIntegral.integral_comp_sub_left‘) and use \(\int _0^tx^a\, dx=t^{a+1}/(a+1)\) (‘integral_rpow‘). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-initial">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">220</span>
+    <span class="theorem_thmtitle">Fourier truncation of the initial term</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-initial">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000300"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0021.html#def:fejer-holder-moment-const">Definition 561</a></li>
+          
+          <li><a href="sect0021.html#def:tm-heat-semigroup">Definition 497</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-holder-const">Definition 619</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-ball">Definition 599</a></li>
+          
+          <li><a href="sect0011.html#truncated_heat_semigroup">Definition 153</a></li>
+          
+          <li><a href="sect0021.html#eq:F:fejer-holder-rate">Theorem 574</a></li>
+          
+          <li><a href="sect0021.html#lem:torus-heat-holder-preserved">Theorem 593</a></li>
+          
+          <li><a href="sect0021.html#Fejer_proj">Definition 520</a></li>
+          
+          <li><a href="sect0021.html#def:torus-holder">Definition 549</a></li>
+          
+          <li><a href="sect0021.html#lem:torus-sobolev-holder">Theorem 620</a></li>
+          
+          <li><a href="sect0011.html#truncated_heat_semigroup">Definition 153</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.norm_truncatedHeatSemigroup_sub_le_of_mem_sobolevBall" class="lean_decl">NeuralOperator.Torus.norm_truncatedHeatSemigroup_sub_le_of_mem_sobolevBall</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(0{\lt}\gamma {\lt}1\), \(\gamma {\lt}s_0-d/2\), and let \(u_0\) be in the Sobolev ball of order \(s_0\) and radius \(R_0\) of the unit torus. Then for all \(N\in \mathbb N\) and \(t\in \mathbb R\), </p>
+<div class="displaymath" id="a0000000301">
+  \[  \| S_N(t)u_0-e^{t\Delta _{\mathbb T^d}}u_0\| _{L^\infty (\mathbb T^d)} =\| (P_N-I)e^{t\Delta _{\mathbb T^d}}u_0\| _{L^\infty (\mathbb T^d)} \le C_\gamma \, d\, C^{\rm Sob}_{\gamma ,d,s_0}\, R_0\, (N+1)^{-\gamma } .  \]
+</div>
+<p> This is the estimate \(\alpha _N\le C_{\gamma ,d,s_0}R_0N^{-\gamma }\) of the proof of Proposition <a href="sect0012.html#prop:F:fourier-rate">227</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000300">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. By the Sobolev embedding (Lemma <a href="sect0021.html#lem:torus-sobolev-holder">620</a>), \(u_0\) is \(\gamma \)-Hölder with constant \(C^{\rm Sob}_{\gamma ,d,s_0}R_0\), and so is \(e^{t\Delta }u_0\), because the heat semigroup does not increase the Hölder seminorm (Lemma <a href="sect0021.html#lem:torus-heat-holder-preserved">593</a>). </p>
+<p>Step 2. Apply the Fejér rate for Hölder functions (<a href="sect0021.html#eq:F:fejer-holder-rate">574</a>) to \(e^{t\Delta }u_0\); \(S_N(t)u_0=P_N(e^{t\Delta }u_0)\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-smoothing">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">221</span>
+    <span class="theorem_thmtitle">Fourier truncation after heat smoothing</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-smoothing">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000302"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0021.html#def:torus-heat-holder-const">Definition 590</a></li>
+          
+          <li><a href="sect0021.html#def:fejer-holder-moment-const">Definition 561</a></li>
+          
+          <li><a href="sect0021.html#def:tm-heat-semigroup">Definition 497</a></li>
+          
+          <li><a href="sect0011.html#truncated_heat_semigroup">Definition 153</a></li>
+          
+          <li><a href="sect0021.html#eq:F:fejer-holder-rate">Theorem 574</a></li>
+          
+          <li><a href="sect0021.html#Fejer_proj">Definition 520</a></li>
+          
+          <li><a href="sect0021.html#lem:torus-heat-holder-smoothing">Theorem 592</a></li>
+          
+          <li><a href="sect0021.html#def:torus-holder">Definition 549</a></li>
+          
+          <li><a href="sect0011.html#truncated_heat_semigroup">Definition 153</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.norm_truncatedHeatSemigroup_sub_le_rpow" class="lean_decl">NeuralOperator.Torus.norm_truncatedHeatSemigroup_sub_le_rpow</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(0{\lt}\gamma {\lt}1\). For \(s{\gt}0\), \(N\in \mathbb N\) and \(f\in C(\mathbb T^d)\), </p>
+<div class="displaymath" id="a0000000303">
+  \[  \| (P_N-I)S(s)f\| _{L^\infty } \le C_{\gamma ,d}N^{-\gamma }s^{-\gamma /2}\| f\| _{L^\infty } .  \]
+</div>
+<p><em>Formalization.</em> Unit torus, \(S(s)=e^{s\Delta _{\mathbb T^d}}\), the rate is \((N+1)^{-\gamma }\) (all \(N\ge 0\)), and the constant is explicit: \(C_{\gamma ,d}=C_\gamma \, d\, C^{\rm heat}_{\gamma ,d}\) with \(C_\gamma =1+\frac1{2(1-\gamma )}\) and \(C^{\rm heat}_{\gamma ,d}=2d\, \pi ^{\gamma /2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000302">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By the Hölder smoothing estimate (Lemma <a href="sect0021.html#lem:torus-heat-holder-smoothing">592</a>), \(S(s)f\) is \(\gamma \)-Hölder with constant \(C^{\rm heat}_{\gamma ,d}s^{-\gamma /2}\| f\| _\infty \); apply the Fejér rate for Hölder functions (<a href="sect0021.html#eq:F:fejer-holder-rate">574</a>). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-duhamel">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">222</span>
+    <span class="theorem_thmtitle">Fourier truncation of the Duhamel term</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-duhamel">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000304"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0021.html#def:torus-heat-holder-const">Definition 590</a></li>
+          
+          <li><a href="sect0021.html#def:fejer-holder-moment-const">Definition 561</a></li>
+          
+          <li><a href="sect0021.html#def:tm-heat-semigroup">Definition 497</a></li>
+          
+          <li><a href="sect0011.html#def:no-truncated-duhamel">Definition 154</a></li>
+          
+          <li><a href="sect0021.html#def:tm-duhamel-integral">Definition 452</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-smoothing">Theorem 221</a></li>
+          
+          <li><a href="sect0021.html#lem:fejer-holder-moment-const-pos">Theorem 563</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-duhamel-integrand">Theorem 453</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-weight-integrable">Theorem 218</a></li>
+          
+          <li><a href="sect0021.html#lem:torus-heat-holder-const-nonneg">Theorem 591</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-weight-integral">Theorem 219</a></li>
+          
+          <li><a href="sect0011.html#lem:no-truncated-heat-family">Theorem 170</a></li>
+          
+          <li><a href="sect0010.html#lem:no-torus-heat-family">Theorem 139</a></li>
+          
+          <li><a href="sect0011.html#truncated_heat_semigroup">Definition 153</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.norm_truncatedDuhamel_sub_duhamelIntegral_le" class="lean_decl">NeuralOperator.Torus.norm_truncatedDuhamel_sub_duhamelIntegral_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(0{\lt}\gamma {\lt}1\), \(0\le t\le T\), and let \(g:[0,T]\to C(\mathbb T^d)\) be continuous with \(\| g(\tau )\| _{L^\infty }\le G\) for \(\tau \in [0,t]\). Then, with \(\mathcal K[g](t)=\int _0^te^{(t-\tau )\Delta _{\mathbb T^d}}g(\tau )\, d\tau \), </p>
+<div class="displaymath" id="a0000000305">
+  \[  \| (\mathcal K_N-\mathcal K)[g](t)\| _{L^\infty (\mathbb T^d)} \le C_\gamma \, d\, C^{\rm heat}_{\gamma ,d}\, (N+1)^{-\gamma }\, G \int _0^t(t-\tau )^{-\gamma /2}\, d\tau =C_\gamma \, d\, C^{\rm heat}_{\gamma ,d}\, (N+1)^{-\gamma }\, G\,  \frac{t^{1-\gamma /2}}{1-\gamma /2} .  \]
+</div>
+<p> With \(G=LM\) this is the estimate \(\beta _{N,j}\le C_{\gamma ,d}LMT^{1-\gamma /2}N^{-\gamma }\), uniformly in \(j\), of the proof of Proposition <a href="sect0012.html#prop:F:fourier-rate">227</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000304">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Both integrands \(\tau \mapsto S_N(t-\tau )g(\tau )\) and \(\tau \mapsto S(t-\tau )g(\tau )\) are continuous on \([0,t]\) (Lemma <a href="sect0021.html#lem:tm-duhamel-integrand">453</a>), hence \((\mathcal K_N-\mathcal K)[g](t)=\int _0^t(P_N-I)S(t-\tau )g(\tau )\, d\tau \). </p>
+<p>Step 2. For \(0{\lt}\tau {\lt}t\), by the smoothing estimate (Lemma <a href="sect0012.html#lem:torus-fourier-rate-smoothing">221</a>) with \(s=t-\tau {\gt}0\), \(\| (P_N-I)S(t-\tau )g(\tau )\| \le K\, G\, (t-\tau )^{-\gamma /2}\), \(K:=C_\gamma dC^{\rm heat}_{\gamma ,d}(N+1)^{-\gamma }\). This holds for almost every \(\tau \in (0,t]\) (all \(\tau \ne t\)), and the weight is integrable because \(-\gamma /2{\gt}-1\) (Lemma <a href="sect0012.html#lem:torus-fourier-rate-weight-integrable">218</a>). </p>
+<p>Step 3. Integrate (‘intervalIntegral.norm_integral_le_of_norm_le‘) and use \(\int _0^t(t-\tau )^{-\gamma /2}\, d\tau =t^{1-\gamma /2}/(1-\gamma /2)\) (Lemma <a href="sect0012.html#lem:torus-fourier-rate-weight-integral">219</a>). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-nonlinear-bound">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">223</span>
+    <span class="theorem_thmtitle">Bound of the nonlinear terms</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-nonlinear-bound">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000306"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0010.html#def:no-torus-nonlin-extend">Definition 135</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-nonlin-extend">Definition 135</a></li>
+          
+          <li><a href="sect0010.html#lem:no-torus-picard-map-apply">Theorem 141</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.norm_superposition_extend_le" class="lean_decl">NeuralOperator.Torus.norm_superposition_extend_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For \(G\in \mathcal F_{M,L}\) and \(f\in C(\mathbb T^d)\) with \(\| f\| _{L^\infty }\le M\), \(\| G(f)\| _{L^\infty (\mathbb T^d)}\le LM\). In particular \(\| g\| _{L^\infty (Q_T)}\le LM\) for every \(g\in \mathcal D_j\) (the functions \(G(u)\), \(G\in \mathcal F_{M,L}\), \(u\in U_M\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000306">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> \(|G(f(x))|=|G(f(x))-G(0)|\le L|f(x)|\le LM\) since \(G(0)=0\) and \({\rm Lip}(G)\le L\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-consistency">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">224</span>
+    <span class="theorem_thmtitle">Consistency of the Fourier truncation with a rate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-consistency">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000307"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-nonlin-extend">Definition 135</a></li>
+          
+          <li><a href="sect0010.html#picard-torus">Definition 137</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0012.html#def:torus-fourier-rate-const">Definition 213</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0011.html#eq:F:approx-picard-map">Definition 158</a></li>
+          
+          <li><a href="sect0021.html#def:torus-heat-holder-const">Definition 590</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-const-nonneg">Theorem 214</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0011.html#def:no-nonlin-class">Definition 155</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-duhamel">Theorem 222</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-const-ge-heat">Theorem 217</a></li>
+          
+          <li><a href="sect0011.html#lem:no-fno-duhamel-form">Theorem 175</a></li>
+          
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          
+          <li><a href="sect0011.html#def:no-truncated-duhamel">Definition 154</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-sobolev-data-radius-nonneg">Theorem 206</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-nonlinear-bound">Theorem 223</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-initial">Theorem 220</a></li>
+          
+          <li><a href="sect0021.html#def:torus-sobolev-holder-const">Definition 619</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-const-ge-sobolev">Theorem 216</a></li>
+          
+          <li><a href="sect0011.html#truncated_heat_semigroup">Definition 153</a></li>
+          
+          <li><a href="sect0021.html#def:fejer-holder-moment-const">Definition 561</a></li>
+          
+          <li><a href="sect0010.html#lem:no-torus-picard-map-apply">Theorem 141</a></li>
+          
+          <li><a href="sect0021.html#def:tm-heat-semigroup">Definition 497</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0011.html#eq:F:composition-continuity">Theorem 188</a></li>
+          
+          <li><a href="sect0021.html#def:tm-duhamel-integral">Definition 452</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.dist_approxPicardMap_picardMap_le_of_mem_sobolevData" class="lean_decl">NeuralOperator.Torus.dist_approxPicardMap_picardMap_le_of_mem_sobolevData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume <a href="sect0010.html#key_para" class="eqref">136</a>, let \(0{\lt}\gamma {\lt}1\), \(\gamma {\lt}s_0-d/2\), and let \(U_0\) be the Sobolev ball of initial data (Definition <a href="sect0012.html#def:torus-sobolev-data">204</a>). Then for all \(N\in \mathbb N\), \(G\in \mathcal F_{M,L}\), \(u_0\in U_0\) and \(w\in U_M\), </p>
+<div class="displaymath" id="a0000000308">
+  \[  \left\| \mathcal T^N_{G,u_0}[w]-\mathcal T_{G,u_0}[w]\right\| _{L^\infty (Q_T)} \le C_{\gamma ,d,s_0}\left(R_0+LMT^{1-\frac\gamma 2}\right)(N+1)^{-\gamma } .  \]
+</div>
+<p> In the notation of the paper this is \(\alpha _N+\beta _{N,j}\le C_{\gamma ,d,s_0}(R_0+LMT^{1-\gamma /2})N^{-\gamma }\), uniformly in \(j\): the quantitative form of Lemma <a href="sect0011.html#lem:no-fno-consistency">190</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000307">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (Duhamel forms). Let \(g(\tau ):=G(w(\tau ))\), a continuous function of \(\tau \) with \(\| g(\tau )\| _\infty \le LM\) (Lemma <a href="sect0012.html#lem:torus-fourier-rate-nonlinear-bound">223</a>). By Lemma <a href="sect0011.html#lem:no-fno-duhamel-form">175</a> and Lemma <a href="sect0010.html#lem:no-torus-picard-map-apply">141</a>, for \(t\in [0,T]\), </p>
+<div class="displaymath" id="a0000000309">
+  \[  \mathcal T^N_{G,u_0}[w](t)-\mathcal T_{G,u_0}[w](t) =(S_N(t)u_0-e^{t\Delta }u_0)+(\mathcal K_N-\mathcal K)[g](t) .  \]
+</div>
+<p>Step 2. The first term is at most \(C_\gamma dC^{\rm Sob}_{\gamma ,d,s_0}R_0(N+1)^{-\gamma }\) (Lemma <a href="sect0012.html#lem:torus-fourier-rate-initial">220</a>) and the second one at most \(C_\gamma dC^{\rm heat}_{\gamma ,d}(N+1)^{-\gamma }LM\, t^{1-\gamma /2}/(1-\gamma /2)\) (Lemma <a href="sect0012.html#lem:torus-fourier-rate-duhamel">222</a>), with \(t^{1-\gamma /2}\le T^{1-\gamma /2}\). </p>
+<p>Step 3. Both constants are at most \(C_{\gamma ,d,s_0}\) by its definition (Definition <a href="sect0012.html#def:torus-fourier-rate-const">213</a>); add the two bounds. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-iterate">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">225</span>
+    <span class="theorem_thmtitle">Fourier truncation of the Picard iterates with a rate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-iterate">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000310"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-nonlin-extend">Definition 135</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0011.html#def:F:picard-type-fno">Definition 159</a></li>
+          
+          <li><a href="sect0012.html#def:torus-fourier-rate-const">Definition 213</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0010.html#picard-torus">Definition 137</a></li>
+          
+          <li><a href="sect0010.html#notation_picardsol">Theorem 146</a></li>
+          
+          <li><a href="sect0011.html#def:no-nonlin-class">Definition 155</a></li>
+          
+          <li><a href="sect0011.html#eq:F:approx-picard-con">Theorem 177</a></li>
+          
+          <li><a href="sect0011.html#def:F:picard-type-fno">Definition 159</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-consistency">Theorem 224</a></li>
+          
+          <li><a href="sect0011.html#eq:F:approx-picard-map">Definition 158</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.dist_fnoIterate_iterate_le_of_mem_sobolevData" class="lean_decl">NeuralOperator.Torus.dist_fnoIterate_iterate_le_of_mem_sobolevData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume <a href="sect0010.html#key_para" class="eqref">136</a>, let \(0{\lt}\gamma {\lt}1\), \(\gamma {\lt}s_0-d/2\), and let \(U_0\) be the Sobolev ball of initial data. Then for all \(\ell ,N\in \mathbb N\), \(G\in \mathcal F_{M,L}\) and \(u_0\in U_0\), </p>
+<div class="displaymath" id="a0000000311">
+  \[  \left\| u^{(\ell )}_{N,G,u_0}-u^{(\ell )}_{G,u_0}\right\| _{L^\infty (Q_T)} \le \frac{1-\delta ^\ell }{1-\delta }\,  C_{\gamma ,d,s_0}\left(R_0+LMT^{1-\frac\gamma 2}\right)(N+1)^{-\gamma } .  \]
+</div>
+<p> This is the recursion <span class="ttfamily">eq:F:fourier-error-recursion</span>, \(d_{N,j+1}\le \alpha _N+\beta _{N,j}+\delta d_{N,j}\), \(d_{N,0}=0\), with the bound of \(\alpha _N+\beta _{N,j}\) of Lemma <a href="sect0012.html#lem:torus-fourier-rate-consistency">224</a>, summed: \(\sum _{j=0}^{\ell -1}\delta ^{\ell -1-j}=\frac{1-\delta ^\ell }{1-\delta }\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000310">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Induction on \(\ell \); both iterates are \(0\) for \(\ell =0\). </p>
+<p>Step 2. By the triangle inequality, the \(\delta \)-contractivity of \(\mathcal T^N_{G,u_0}\) (<a href="sect0011.html#eq:F:approx-picard-con" class="eqref">177</a>) and the one-step bound (Lemma <a href="sect0012.html#lem:torus-fourier-rate-consistency">224</a>) at \(w=u^{(\ell )}_{G,u_0}\), </p>
+<div class="displaymath" id="a0000000312">
+  \[  \| u^{(\ell +1)}_{N,G,u_0}-u^{(\ell +1)}_{G,u_0}\|  \le \delta \| u^{(\ell )}_{N,G,u_0}-u^{(\ell )}_{G,u_0}\| +E_N .  \]
+</div>
+<p>Step 3. \(\delta \cdot \frac{1-\delta ^\ell }{1-\delta }+1=\frac{1-\delta ^{\ell +1}}{1-\delta }\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-all-radii">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">226</span>
+    <span class="theorem_thmtitle">Explicit Fourier truncation rate, all radii</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-all-radii">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000313"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#eq:F:a-N-ell-definition">Definition 166</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0012.html#def:torus-fourier-rate-const">Definition 213</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-nonlin-extend">Definition 135</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-const-nonneg">Theorem 214</a></li>
+          
+          <li><a href="sect0011.html#def:F:picard-type-fno">Definition 159</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-iterate">Theorem 225</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-sobolev-data-radius-nonneg">Theorem 206</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.fourierError_sobolevData_le" class="lean_decl">NeuralOperator.Torus.fourierError_sobolevData_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume <a href="sect0010.html#key_para" class="eqref">136</a>, let \(0{\lt}\gamma {\lt}1\), \(\gamma {\lt}s_0-d/2\), and let \(U_0\) be the Sobolev ball of initial data of radius \(R_0\in \mathbb R\). Then for all \(\ell ,N\in \mathbb N\), </p>
+<div class="displaymath" id="a0000000314">
+  \[  a_N(\ell )\le C_{\gamma ,d,s_0}\frac{1-\delta ^\ell }{1-\delta } \left(\max \{ R_0,0\} +LMT^{1-\frac\gamma 2}\right)(N+1)^{-\gamma } .  \]
+</div>
+<p> (For \(R_0{\lt}0\) the set \(U_0\) is empty and \(a_N(\ell )=0\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000313">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The supremum defining \(a_N(\ell )\) is over \(G\in \mathcal F_{M,L}\) and \(u_0\in U_0\); if there is such a \(u_0\) then \(R_0\ge 0\), and each term is bounded by Lemma <a href="sect0012.html#lem:torus-fourier-rate-iterate">225</a>. The right-hand side is nonnegative (‘Real.iSup_le‘). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:F:fourier-rate">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">227</span>
+    <span class="theorem_thmtitle">Explicit Fourier truncation rate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#prop:F:fourier-rate">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000315"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#eq:F:a-N-ell-definition">Definition 166</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0012.html#def:torus-fourier-rate-const">Definition 213</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-all-radii">Theorem 226</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.prop_F_fourier_rate" class="lean_decl">NeuralOperator.Torus.prop_F_fourier_rate</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume the setting of Theorem <a href="sect0012.html#thm:torus-implementation-error">230</a>. For any \(0{\lt}\gamma {\lt}\min \{ s_0-d/2,1\} \), there exists a constant \(C_{\gamma ,d,s_0}{\gt}0\) such that </p>
+<div class="displaymath" id="a0000000316">
+  \[  a_N(\ell )\le C_{\gamma ,d,s_0}\frac{1-\delta ^\ell }{1-\delta } \left(R_0+LMT^{1-\frac\gamma 2}\right)N^{-\gamma }  \]
+</div>
+<p> for any \(N,\ell \in \mathbb N\). In particular, this bound is independent of \(\eta \) and uniform in the Picard depth \(\ell \). </p>
+<p><em>Formalization.</em> Assume <a href="sect0010.html#key_para" class="eqref">136</a>, \(0{\lt}\gamma {\lt}1\), \(\gamma {\lt}s_0-d/2\) and \(R_0\ge 0\). With \(U_0\) the Sobolev ball of initial data (Definition <a href="sect0012.html#def:torus-sobolev-data">204</a>), \(a_N(\ell )\) the Fourier truncation error <a href="sect0011.html#eq:F:a-N-ell-definition" class="eqref">166</a> and the explicit constant \(C_{\gamma ,d,s_0}\) of Definition <a href="sect0012.html#def:torus-fourier-rate-const">213</a>, </p>
+<div class="displaymath" id="a0000000317">
+  \[  a_N(\ell )\le C_{\gamma ,d,s_0}\frac{1-\delta ^\ell }{1-\delta } \left(R_0+LMT^{1-\frac\gamma 2}\right)(N+1)^{-\gamma } \qquad (\ell ,N\in \mathbb N).  \]
+</div>
+<p> Differences: (i) the rate is \((N+1)^{-\gamma }\le N^{-\gamma }\) and \(N=0\) is included; the form with \(N^{-\gamma }\) holds for \(N\ge 1\) (Lemma <a href="sect0012.html#lem:torus-fourier-rate-pos">228</a>), and not for \(N=0\), where the right-hand side of the paper is infinite. (ii) \(a_N(\ell )\) is the supremum \(d_{N,\ell }\), which is at most the paper’s \(\sum _{j{\lt}\ell }\delta ^{\ell -1-j}(\alpha _N+\beta _{N,j})\); the proof bounds \(\alpha _N\) and \(\beta _{N,j}\) as in the paper (Lemmas <a href="sect0012.html#lem:torus-fourier-rate-initial">220</a> and <a href="sect0012.html#lem:torus-fourier-rate-duhamel">222</a>), so the same bound holds for that sum. (iii) The torus is the unit torus, and the \(H^{s_0}\) norm and the Hölder seminorm are those of the unit torus; this changes the value of the constant only. \(C_{\gamma ,d,s_0}{\gt}0\) for \(d\ge 1\) (Lemma <a href="sect0012.html#lem:torus-fourier-rate-const-pos">215</a>). (iv) \(R,T,L,\delta \ge 0\) as in <a href="sect0010.html#key_para" class="eqref">136</a>; \(U_0\) is the Sobolev ball intersected with \(U_{0,R}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000315">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (initial term, \(\alpha _N\)). By the Sobolev embedding \([u_0]_{C^{0,\gamma }}\le C\| u_0\| _{H^{s_0}}\), the fact that the heat semigroup does not increase the Hölder seminorm, and the Fejér rate <a href="sect0021.html#eq:F:fejer-holder-rate" class="eqref">574</a>: Lemma <a href="sect0012.html#lem:torus-fourier-rate-initial">220</a>. </p>
+<p>Step 2 (Duhamel term, \(\beta _{N,j}\)). By \(\| (P_N-I)S(s)f\| _\infty \le CN^{-\gamma }s^{-\gamma /2}\| f\| _\infty \), \(\| g\| _{L^\infty (Q_T)}\le LM\) and \(\int _0^t(t-\tau )^{-\gamma /2}d\tau =t^{1-\gamma /2}/(1-\gamma /2)\): Lemma <a href="sect0012.html#lem:torus-fourier-rate-duhamel">222</a>. </p>
+<p>Step 3 (recursion). Substituting into \(d_{N,j+1}\le \alpha _N+\beta _{N,j}+\delta d_{N,j}\) and summing the geometric series: Lemma <a href="sect0012.html#lem:torus-fourier-rate-iterate">225</a> and Lemma <a href="sect0012.html#lem:torus-fourier-rate-all-radii">226</a>, with \(\max \{ R_0,0\} =R_0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-pos">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">228</span>
+    <span class="theorem_thmtitle">Explicit Fourier truncation rate, form of the paper</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-pos">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000318"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#eq:F:a-N-ell-definition">Definition 166</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0012.html#def:torus-fourier-rate-const">Definition 213</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-const-nonneg">Theorem 214</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0012.html#prop:F:fourier-rate">Theorem 227</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.prop_F_fourier_rate_of_pos" class="lean_decl">NeuralOperator.Torus.prop_F_fourier_rate_of_pos</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume <a href="sect0010.html#key_para" class="eqref">136</a>, \(0{\lt}\gamma {\lt}1\), \(\gamma {\lt}s_0-d/2\) and \(R_0\ge 0\). Then for all \(\ell \in \mathbb N\) and all integers \(N\ge 1\), </p>
+<div class="displaymath" id="a0000000319">
+  \[  a_N(\ell )\le C_{\gamma ,d,s_0}\frac{1-\delta ^\ell }{1-\delta } \left(R_0+LMT^{1-\frac\gamma 2}\right)N^{-\gamma } .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000318">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> \((N+1)^{-\gamma }\le N^{-\gamma }\) for \(N\ge 1\) (‘Real.rpow_le_rpow_of_nonpos‘), and the coefficient is nonnegative; apply Proposition <a href="sect0012.html#prop:F:fourier-rate">227</a>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-fourier-rate-uniform">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">229</span>
+    <span class="theorem_thmtitle">Fourier truncation rate, uniformly in the depth</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-fourier-rate-uniform">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000320"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#eq:F:a-N-ell-definition">Definition 166</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0012.html#def:torus-fourier-rate-const">Definition 213</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-all-radii">Theorem 226</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-const-nonneg">Theorem 214</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.fourierError_sobolevData_le_const_mul_rpow" class="lean_decl">NeuralOperator.Torus.fourierError_sobolevData_le_const_mul_rpow</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume <a href="sect0010.html#key_para" class="eqref">136</a>, \(0{\lt}\gamma {\lt}1\) and \(\gamma {\lt}s_0-d/2\), and let \(U_0\) be the Sobolev ball of initial data of radius \(R_0\in \mathbb R\). Then for all \(\ell \in \mathbb N\) and all integers \(N\ge 1\), </p>
+<div class="displaymath" id="a0000000321">
+  \[  a_N(\ell )\le \frac{C_{\gamma ,d,s_0}}{1-\delta } \left(\max \{ R_0,0\} +LMT^{1-\frac\gamma 2}\right)N^{-\gamma } :  \]
+</div>
+<p> \(a_N(\ell )\le C_\gamma N^{-\gamma }\) with a constant \(C_\gamma \) independent of \(N\), \(\ell \) and \(\eta \), as in Theorem <a href="sect0012.html#thm:torus-implementation-error">230</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000320">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> \(\frac{1-\delta ^\ell }{1-\delta }\le \frac1{1-\delta }\) and \((N+1)^{-\gamma }\le N^{-\gamma }\) for \(N\ge 1\); apply Lemma <a href="sect0012.html#lem:torus-fourier-rate-all-radii">226</a>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:torus-implementation-error">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">230</span>
+    <span class="theorem_thmtitle">Implementation error for the Picard-type FNO</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#thm:torus-implementation-error">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000322"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#PFNO">Definition 160</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0021.html#def:tm-shallow-relu">Definition 378</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0011.html#eq:F:embed-N-eta-thm74-corrected">Definition 165</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0011.html#eq:F:rho-F-approx">Definition 163</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error">Definition 30</a></li>
+          
+          <li><a href="sect0011.html#eq:F:a-N-ell-definition">Definition 166</a></li>
+          
+          <li><a href="sect0011.html#eq:F:implementation-sup-error">Theorem 187</a></li>
+          
+          <li><a href="sect0011.html#eq:F:fourier-error-recursion">Theorem 191</a></li>
+          
+          <li><a href="sect0010.html#lem:no-torus-measurable">Theorem 152</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-const-nonneg">Theorem 214</a></li>
+          
+          <li><a href="sect0011.html#eq:F:fno-implementation-error">Theorem 192</a></li>
+          
+          <li><a href="sect0012.html#def:torus-fourier-rate-const">Definition 213</a></li>
+          
+          <li><a href="sect0011.html#eq:F:rho-F-size">Theorem 184</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-sobolev-data-compact">Theorem 210</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-uniform">Theorem 229</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.thm_torus_implementation_error_sobolev" class="lean_decl">NeuralOperator.Torus.thm_torus_implementation_error_sobolev</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(s_0{\gt}d/2\) and \(U_0:=\{ u_0\in H^{s_0}(\mathbb T^d):\| u_0\| _{H^{s_0}}\le R_0\} \subset U_{0,R}\). Assume <a href="sect0010.html#key_para" class="eqref">136</a>. Then, for any \(\eta \in (0,1)\) and any \(F\in \mathcal F_{M,L}\), there exists a one-dimensional ReLU network \(\rho _F\) such that </p>
+<div class="displaymath" id="a0000000323">
+  \[  \| F-\rho _F\| _{L^\infty ([-M,M])}\le \eta ,\quad \rho _F(0)=0,\quad {\rm Lip}_{[-M,M]}(\rho _F)\le L,\quad H(\rho _F)\le C(1+ML\eta ^{-1}).  \]
+</div>
+<p> Moreover, there exist errors \(a_N(\ell )\), independent of \(\eta \), such that </p>
+<div class="displaymath" id="a0000000324">
+  \[  \sup _{F\in \mathcal F_{M,L}}\sup _{u_0\in U_0} \left\| \Gamma ^{\rm FNO}_{N,\ell ,\rho _F}(u_0)-\mathcal T_{F,u_0}^{[\ell ]}[0] \right\| _{L^\infty (Q_T)} \le \frac{1-\delta ^\ell }{1-\delta }\, T\eta +a_N(\ell ).  \]
+</div>
+<p> In addition, for any \(0{\lt}\gamma {\lt}\min \{ s_0-d/2,1\} \), there exists a constant \(C_\gamma {\gt}0\), independent of \(N,\ell ,\eta \), such that </p>
+<div class="displaymath" id="a0000000325">
+  \[  a_N(\ell )\le C_\gamma N^{-\gamma }\quad \text{for any }N,\ell \in \mathbb N.  \]
+</div>
+<p> Consequently, the implementation map \(\operatorname {embed}_{N,\eta }(b_{(-\Delta _{\mathbb T^d},F),\ell }) :=\Gamma ^{\rm FNO}_{N,\ell ,\rho _F}\), defined using one fixed representative \(F\) for each predictor, satisfies </p>
+<div class="displaymath" id="a0000000326">
+  \[  \varepsilon _{\rm imp}^{\rm FNO}(N,\ell ,\eta ) \le 4M\left\{ \frac{1-\delta ^\ell }{1-\delta }\, T\eta +a_N(\ell )\right\} .  \]
+</div>
+<p> In particular, this error can be made arbitrarily small by choosing \(\eta \) sufficiently small and \(N\) sufficiently large, uniformly in \(\ell \). </p>
+<p><em>Formalization.</em> \(U_0\) is the Sobolev ball of initial data (Definition <a href="sect0012.html#def:torus-sobolev-data">204</a>: the Sobolev ball of the unit torus intersected with \(U_{0,R}\); no relation between \(R_0\) and \(R\) is assumed), for any real \(R_0\). There is one family \(a_N(\ell )\), \(\ell ,N\in \mathbb N\) (the Fourier truncation error <a href="sect0011.html#eq:F:a-N-ell-definition" class="eqref">166</a>), chosen before \(\eta \), such that: (i) \(a_N(\ell )\to 0\) as \(N\to \infty \) for every \(\ell \) (stated in the proof and in Theorem 7.4 of the paper); (ii) for every \(\gamma \) with \(0{\lt}\gamma {\lt}1\) and \(\gamma {\lt}s_0-d/2\) there is \(C_\gamma {\gt}0\) with \(a_N(\ell )\le C_\gamma N^{-\gamma }\) for all \(\ell \) and all \(N\ge 1\) (\(N=0\) is excluded: \(N^{-\gamma }\) is infinite there); one can take \(C_\gamma =1+C_{\gamma ,d,s_0}(\max \{ R_0,0\} +LMT^{1-\gamma /2})/(1-\delta )\) (Lemma <a href="sect0012.html#lem:torus-fourier-rate-uniform">229</a>); (iii) for every \(\eta {\gt}0\) (\(\eta {\lt}1\) is not needed) there are networks \(\rho _F\) with one hidden layer of one width \(H\le 3(1+ML\eta ^{-1})\) (the size is the width, \(C=3\)) with <a href="sect0011.html#eq:F:rho-F-approx" class="eqref">163</a>, for which the sup error bound holds for all \(\ell \), \(N\), \(F\) and \(u_0\in U_0\), and the bound of the implementation error holds for all \(\ell \), \(N\), all probability measures \(\nu \) on \(U_{0,R}\) with \(\nu (U_{0,R}\setminus U_0)=0\) and \(\mu \) on \(Q_T\), and every target \(\mathcal G_{F_\ast }\), \(F_\ast \in \mathcal F_{M,L}\). The embedding is indexed by \(F\) (Definition <a href="sect0011.html#eq:F:embed-N-eta-thm74-corrected">165</a>). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000322">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Take \(a_N(\ell )\) as in <a href="sect0011.html#eq:F:a-N-ell-definition" class="eqref">166</a>, for the Sobolev ball \(U_0\). Since \(s_0{\gt}d/2\), \(U_0\) is compact (Lemma <a href="sect0012.html#lem:torus-sobolev-data-compact">210</a>), so \(a_N(\ell )\to 0\) for every \(\ell \) (<a href="sect0011.html#eq:F:fourier-error-recursion" class="eqref">191</a>). </p>
+<p>Step 2 (the rate). By Proposition <a href="sect0012.html#prop:F:fourier-rate">227</a> in the form of Lemma <a href="sect0012.html#lem:torus-fourier-rate-uniform">229</a>, \(a_N(\ell )\le C'_\gamma N^{-\gamma }\) for \(N\ge 1\) with \(C'_\gamma :=C_{\gamma ,d,s_0}(\max \{ R_0,0\} +LMT^{1-\gamma /2})/(1-\delta )\ge 0\); take \(C_\gamma :=C'_\gamma +1{\gt}0\). </p>
+<p>Step 3. Part (a) of the theorem (<a href="sect0011.html#eq:F:rho-F-size" class="eqref">184</a>) gives the width \(H\) and the networks \(\rho _F\); the sup error bound is <a href="sect0011.html#eq:F:implementation-sup-error" class="eqref">187</a> and the bound of the implementation error is <a href="sect0011.html#eq:F:fno-implementation-error" class="eqref">192</a>, for the target \(\mathcal G_{F_\ast }\), which is \([-M,M]\)-valued and jointly measurable. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-parameter-scaling-pow-le-exp">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">231</span>
+    <span class="theorem_thmtitle">Geometric decay in exponential form</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-parameter-scaling-pow-le-exp">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000327"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.pow_le_exp_neg_mul" class="lean_decl">NeuralOperator.Torus.pow_le_exp_neg_mul</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(x\ge 0\) and \(n\in \mathbb N\), \(x^n\le e^{-n(1-x)}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000327">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>\(x\le e^{x-1}\) (‘Real.add_one_le_exp‘); take \(n\)-th powers. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-parameter-scaling-depth">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">232</span>
+    <span class="theorem_thmtitle">Choice of the Picard depth</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-parameter-scaling-depth">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000328"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.exists_depth_pow_le" class="lean_decl">NeuralOperator.Torus.exists_depth_pow_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(0\le \delta {\lt}1\), \(K\ge 1\) and \(0{\lt}\varepsilon {\lt}1\). Then \(\ell :=\lceil \log (K/\varepsilon )/(2(1-\delta ))\rceil \) satisfies \(\ell \ge 1\), </p>
+<div class="displaymath" id="a0000000329">
+  \[  \delta ^{2\ell }\le \frac\varepsilon K,\qquad \ell \le \Bigl(1+\frac{\log K+1}{2(1-\delta )}\Bigr)\bigl(1+\log \varepsilon ^{-1}\bigr) .  \]
+</div>
+<p> (\(\delta =0\) is allowed: the bound \(\delta \le e^{-(1-\delta )}\) replaces \(\log (1/\delta )\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000328">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. \(\ell :=\lceil x\rceil \) with \(x:=\log (K/\varepsilon )/(2(1-\delta )){\gt}0\), so \(\ell \ge 1\) and \(x\le \ell {\lt}x+1\). </p>
+<p>Step 2. \(\delta ^{2\ell }\le e^{-2\ell (1-\delta )}\le e^{-\log (K/\varepsilon )} =\varepsilon /K\) (Lemma <a href="sect0012.html#lem:torus-parameter-scaling-pow-le-exp">231</a>). </p>
+<p>Step 3. \(\ell \le x+1\) and \(x=(\log K+\log \varepsilon ^{-1})/(2(1-\delta ))\), with \(\log K\ge 0\) and \(\log \varepsilon ^{-1}\ge 0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-parameter-scaling-cutoff">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">233</span>
+    <span class="theorem_thmtitle">Choice of the Fourier cutoff</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-parameter-scaling-cutoff">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000330"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.exists_cutoff_rpow_le" class="lean_decl">NeuralOperator.Torus.exists_cutoff_rpow_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\gamma {\gt}0\), \(K\ge 1\) and \(0{\lt}\varepsilon {\lt}1\). Then \(N:=\lceil (K/\varepsilon )^{1/\gamma }\rceil \) satisfies </p>
+<div class="displaymath" id="a0000000331">
+  \[  N\ge 1,\qquad N^{-\gamma }\le \frac\varepsilon K,\qquad N\le 2K^{1/\gamma }\varepsilon ^{-1/\gamma } .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000330">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1. \(y:=(K/\varepsilon )^{1/\gamma }\ge 1\) and \(N:=\lceil y\rceil \), so \(N\ge 1\) and \(y\le N{\lt}y+1\le 2y\). </p>
+<p>Step 2. \(N^{-\gamma }\le y^{-\gamma }=(K/\varepsilon )^{-1}=\varepsilon /K\). </p>
+<p>Step 3. \(N\le y+1\le 2y=2K^{1/\gamma }\varepsilon ^{-1/\gamma }\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-parameter-scaling-card-modes">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">234</span>
+    <span class="theorem_thmtitle">Number of retained Fourier modes</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-parameter-scaling-card-modes">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000332"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0021.html#def:tm-fejer-box">Definition 515</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.card_fejerBox" class="lean_decl">NeuralOperator.Torus.card_fejerBox</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    The set \(\Lambda _N=\{ \xi \in \mathbb Z^d:|\xi _r|\le N,\  r=1,\cdots ,d\} \) of the Fourier modes retained by the Fejér cutoff \(P_N\) has \(|\Lambda _N|=(2N+1)^d\) elements. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000332">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:torus-parameter-scaling-risk-bound">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">235</span>
+    <span class="theorem_thmtitle">Risk bound with one constant</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#lem:torus-parameter-scaling-risk-bound">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000333"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0021.html#def:tm-shallow-relu">Definition 378</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0011.html#eq:F:embed-N-eta-thm74-corrected">Definition 165</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0011.html#eq:F:rho-F-approx">Definition 163</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0021.html#def:tm-shallow-relu-eval">Definition 379</a></li>
+          
+          <li><a href="sect0011.html#eq:F:a-N-ell-definition">Definition 166</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-lipschitz-entropy-zero-mem">Theorem 426</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-const-nonneg">Theorem 214</a></li>
+          
+          <li><a href="sect0012.html#def:torus-fourier-rate-const">Definition 213</a></li>
+          
+          <li><a href="sect0011.html#eq:F:torus-fno-generalization-bound-corrected">Theorem 200</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-fourier-rate-uniform">Theorem 229</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.torus_fno_risk_le_const_mul" class="lean_decl">NeuralOperator.Torus.torus_fno_risk_le_const_mul</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume the setting of Theorem <a href="sect0011.html#thm:torus-fno-generalization">201</a> and fix \(0{\lt}\gamma {\lt}\min \{ s_0-d/2,1\} \). By Proposition <a href="sect0012.html#prop:F:fourier-rate">227</a> and Theorem <a href="sect0011.html#thm:torus-fno-generalization">201</a>, there exists a constant \(C{\gt}0\), depending only on the fixed parameters, such that </p>
+<div class="displaymath" id="a0000000334">
+  \[  L\! \left[\widehat\Gamma ^{\rm FNO}_{N,\ell ,\eta }\right] \le C\left(\eta +N^{-\gamma }+\delta ^{2\ell }+\sqrt{\frac{1+\log (1/\zeta )}{n}}\right)  \]
+</div>
+<p> with probability at least \(1-\zeta \). </p>
+<p><em>Formalization.</em> Assume <a href="sect0010.html#key_para" class="eqref">136</a>, \(0{\lt}\gamma {\lt}1\), \(\gamma {\lt}s_0-d/2\), and let \(U_0\) be the Sobolev ball of initial data of radius \(R_0\in \mathbb R\). There is \(C\ge 1\), depending on \(d,R,M,L,T,\delta ,s_0,\gamma ,R_0\) only, such that for all probability measures \(\nu \) on \(U_{0,R}\) with \(\nu (U_{0,R}\setminus U_0)=0\) and \(\mu \) on \(Q_T\), every \(F_\ast \in \mathcal F_{M,L}\), all \(\ell \), \(N\ge 1\), \(n\ge 1\), \(q\ge 1\), every \(\eta \) and every family \(F\mapsto \rho _F\) of ReLU networks with <a href="sect0011.html#eq:F:rho-F-approx" class="eqref">163</a>, and every \(0{\lt}\zeta {\lt}1\), there is a measurable event of probability at least \(1-\zeta \) on which every \(\eta _{\rm erm}\)-approximate empirical risk minimizer \(\widehat F\) over the Picard class satisfies </p>
+<div class="displaymath" id="a0000000335">
+  \[  L\left[\Gamma ^{\rm FNO}_{N,\ell ,\rho _{\widehat F}}\right] \le C\left(\eta +N^{-\gamma }+\delta ^{2\ell }+\sqrt{\frac{1+\log (1/\zeta )}{n}}\right) +\eta _{\rm erm} .  \]
+</div>
+<p> One can take \(C=1+\frac{4MT}{1-\delta }+4MC_a+\frac{M^2}{(1-\delta )^2} +16C_0M^2\sqrt{\frac{LT}{1-\delta }}+16M^2\) with \(C_a=C_{\gamma ,d,s_0}(\max \{ R_0,0\} +LMT^{1-\gamma /2})/(1-\delta )\) and \(C_0=24\sqrt{12\log 3}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000333">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (the constant). Put \(c_1:=4MT/(1-\delta )\), \(c_2:=4MC_a\), \(c_3:=M^2/(1-\delta )^2\), \(c_4:=16C_0M^2\sqrt{LT/(1-\delta )}+16M^2\) and \(C:=c_1+c_2+c_3+c_4+1\); all \(c_i\ge 0\). </p>
+<p>Step 2. Apply the generalization bound for a family of networks (<a href="sect0011.html#eq:F:torus-fno-generalization-bound-corrected" class="eqref">200</a>): on an event of probability at least \(1-\zeta \), \(L[\Gamma ^{\rm FNO}_{N,\ell ,\rho _{\widehat F}}]\le 4M\{ \frac{1-\delta ^\ell }{1-\delta }T\eta +a_N(\ell )\} +\frac{M^2\delta ^{2\ell }}{(1-\delta )^2} +16C_0M^2\sqrt{\frac{LT(1-\delta ^\ell )}{(1-\delta )n}} +16M^2\sqrt{\frac{\log (4/\zeta )}{2n}}+\eta _{\rm erm}\). </p>
+<p>Step 3 (the term with \(\eta \)). \(\frac{1-\delta ^\ell }{1-\delta }\le \frac1{1-\delta }\), so \(4M\frac{1-\delta ^\ell }{1-\delta }T\eta \le c_1\eta \). </p>
+<p>Step 4 (the Fourier truncation error). By Proposition <a href="sect0012.html#prop:F:fourier-rate">227</a> in the form of Lemma <a href="sect0012.html#lem:torus-fourier-rate-uniform">229</a>, \(a_N(\ell )\le C_aN^{-\gamma }\) for \(N\ge 1\), so \(4Ma_N(\ell )\le c_2N^{-\gamma }\). </p>
+<p>Step 5 (the Picard truncation term) is \(c_3\delta ^{2\ell }\). </p>
+<p>Step 6 (the Rademacher term). Since \(1-\delta ^\ell \le 1\le 1+\log (1/\zeta )\), \(\frac{LT(1-\delta ^\ell )}{(1-\delta )n}\le \frac{LT}{1-\delta }\cdot \frac{1+\log (1/\zeta )}n\); take square roots. </p>
+<p>Step 7 (the confidence term). \(\log (4/\zeta )=\log 4+\log (1/\zeta )\le 2(1+\log (1/\zeta ))\) because \(\log 4=2\log 2\le 2\), so \(\frac{\log (4/\zeta )}{2n}\le \frac{1+\log (1/\zeta )}n\). </p>
+<p>Step 8. Add the five bounds; each coefficient \(c_i\) is at most \(C\) and the four quantities \(\eta \), \(N^{-\gamma }\), \(\delta ^{2\ell }\), \(\sqrt{(1+\log (1/\zeta ))/n}\) are nonnegative. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="cor:F:parameter-scaling">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">236</span>
+    <span class="theorem_thmtitle">Parameter choices for a prescribed risk</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0012.html#cor:F:parameter-scaling">#</a>
+    
+    <a class="icon proof" href="sect0012.html#a0000000336"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0021.html#def:tm-shallow-relu">Definition 378</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0011.html#eq:F:embed-N-eta-thm74-corrected">Definition 165</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0011.html#eq:F:rho-F-approx">Definition 163</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0012.html#def:torus-sobolev-data">Definition 204</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0021.html#def:tm-fejer-box">Definition 515</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-parameter-scaling-cutoff">Theorem 233</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-parameter-scaling-risk-bound">Theorem 235</a></li>
+          
+          <li><a href="sect0011.html#eq:F:rho-F-size">Theorem 184</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-parameter-scaling-card-modes">Theorem 234</a></li>
+          
+          <li><a href="sect0012.html#lem:torus-parameter-scaling-depth">Theorem 232</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.cor_F_parameter_scaling" class="lean_decl">NeuralOperator.Torus.cor_F_parameter_scaling</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume the setting of Theorem <a href="sect0011.html#thm:torus-fno-generalization">201</a>, and fix \(0{\lt}\gamma {\lt}\min \{ s_0-d/2,1\} \). For any \(\varepsilon ,\zeta \in (0,1)\), the parameters can be chosen so that </p>
+<div class="displaymath" id="a0000000337">
+  \[  L\! \left[\widehat\Gamma ^{\rm FNO}_{N,\ell ,\eta }\right]\le \varepsilon  \]
+</div>
+<p> with probability at least \(1-\zeta \). A sufficient choice has the scaling </p>
+<div class="displaymath" id="a0000000338">
+  \[  \eta \asymp \varepsilon ,\quad H=O(\varepsilon ^{-1}),\quad \ell =O\! \left(1+\log \varepsilon ^{-1}\right),\quad N=O(\varepsilon ^{-1/\gamma }),\quad n=O\! \left(\varepsilon ^{-2}(1+\log (1/\zeta ))\right).  \]
+</div>
+<p> The implied constants may depend on \(R,M,L,T,\delta ,R_0,d,s_0,\gamma \), but not on \(\varepsilon ,\zeta \), or \(q\). The number of retained Fourier modes satisfies </p>
+<div class="displaymath" id="a0000000339">
+  \[  |\Lambda _N|=(2N+1)^d=O(\varepsilon ^{-d/\gamma }).  \]
+</div>
+<p><em>Formalization.</em> Assume <a href="sect0010.html#key_para" class="eqref">136</a>, \(0{\lt}\gamma {\lt}1\), \(\gamma {\lt}s_0-d/2\), and let \(U_0\) be the Sobolev ball of initial data (Definition <a href="sect0012.html#def:torus-sobolev-data">204</a>) of radius \(R_0\in \mathbb R\). There exist constants \(c_\eta ,C_H,C_\ell ,C_N,C_n,C_\Lambda {\gt}0\) (depending on \(d,R,M,L,T,\delta ,s_0,\gamma ,R_0\) only) such that for every \(\varepsilon \in (0,1)\) there are a width \(H\le C_H\varepsilon ^{-1}\), ReLU networks \(\rho _F\) of width \(H\) with <a href="sect0011.html#eq:F:rho-F-approx" class="eqref">163</a> for \(\eta =c_\eta \varepsilon \), a depth \(\ell \le C_\ell (1+\log \varepsilon ^{-1})\) and a cutoff \(N\ge 1\) with \(N\le C_N\varepsilon ^{-1/\gamma }\) and \(|\Lambda _N|\le C_\Lambda \varepsilon ^{-d/\gamma }\), for which: for every \(\zeta \in (0,1)\), every \(n\ge C_n\varepsilon ^{-2}(1+\log (1/\zeta ))\), every \(q\ge 1\), all probability measures \(\nu \) on \(U_{0,R}\) with \(\nu (U_{0,R}\setminus U_0)=0\) and \(\mu \) on \(Q_T\), and every target \(\mathcal G_{F_\ast }\), \(F_\ast \in \mathcal F_{M,L}\), there is a measurable event of probability at least \(1-\zeta \) over the trajectory-level sample on which every \(\eta _{\rm erm}\)-approximate empirical risk minimizer \(\widehat F\) over the Picard class satisfies </p>
+<div class="displaymath" id="a0000000340">
+  \[  L\left[\Gamma ^{\rm FNO}_{N,\ell ,\rho _{\widehat F}}\right]\le \varepsilon +\eta _{\rm erm}  \]
+</div>
+<p> (so \(\le \varepsilon \) for exact minimizers). Differences: the constants are chosen before \(\varepsilon \), \(\zeta \), and \(H\), \(\rho _F\), \(\ell \), \(N\) depend on \(\varepsilon \) only; “\(n=O(\cdot )\)” is “every \(n\) above the threshold”; \(|\Lambda _N|\) is the cardinality of the set of retained modes (Lemma <a href="sect0012.html#lem:torus-parameter-scaling-card-modes">234</a>); the cases \(\delta =0\), \(M=0\), \(T=0\), \(L=0\) are included. With the constant \(C\) of Lemma <a href="sect0012.html#lem:torus-parameter-scaling-risk-bound">235</a> one can take \(c_\eta =\frac1{4C}\), \(C_H=3+12CML\), \(C_\ell =1+\frac{\log (4C)+1}{2(1-\delta )}\), \(C_N=2(4C)^{1/\gamma }\), \(C_n=16C^2\), \(C_\Lambda =(3C_N)^d\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000336">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Let \(C\ge 1\) be the constant of Lemma <a href="sect0012.html#lem:torus-parameter-scaling-risk-bound">235</a>, and put \(c_\eta :=\frac1{4C}\), \(C_H:=3+12CML\), \(C_\ell :=1+\frac{\log (4C)+1}{2(1-\delta )}\), \(C_N:=2(4C)^{1/\gamma }\), \(C_n:=16C^2\), \(C_\Lambda :=(3C_N)^d\). </p>
+<p>Step 2 (the networks). With \(\eta :=\varepsilon /(4C)\), part (a) of Theorem <a href="sect0012.html#thm:torus-implementation-error">230</a> gives networks \(\rho _F\) of width \(H\le 3(1+ML\eta ^{-1})=3(1+4CML\varepsilon ^{-1})\le (3+12CML)\varepsilon ^{-1}\), since \(\varepsilon {\lt}1\). </p>
+<p>Step 3 (depth and cutoff). Choose \(\ell \) with \(\delta ^{2\ell }\le \varepsilon /(4C)\) (Lemma <a href="sect0012.html#lem:torus-parameter-scaling-depth">232</a>) and \(N\ge 1\) with \(N^{-\gamma }\le \varepsilon /(4C)\) (Lemma <a href="sect0012.html#lem:torus-parameter-scaling-cutoff">233</a>). </p>
+<p>Step 4 (the number of modes). \(|\Lambda _N|=(2N+1)^d\le (3N)^d \le (3C_N\varepsilon ^{-1/\gamma })^d=C_\Lambda \varepsilon ^{-d/\gamma }\). </p>
+<p>Step 5 (the sample size). If \(n\ge 16C^2(1+\log (1/\zeta ))\varepsilon ^{-2}\) then \(n\ge 1\) and \(\sqrt{(1+\log (1/\zeta ))/n}\le \varepsilon /(4C)\). </p>
+<p>Step 6. Apply Lemma <a href="sect0012.html#lem:torus-parameter-scaling-risk-bound">235</a>: each of the four terms is at most \(\varepsilon /(4C)\), so the risk is at most \(C\cdot 4\cdot \frac\varepsilon {4C}+\eta _{\rm erm}=\varepsilon +\eta _{\rm erm}\). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0011.html" title="The Picard-type Fourier neural operator on the torus"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0002.html" title="Generalization error bounds for Picard-type operator learning"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0013.html" title="Long-time rollout of the Picard-type Fourier neural operator"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Entropy integrals and the practical scaling</title>
+<link rel="next" href="sect0008.html" title="Long-time prediction by local rollout" />
+<link rel="prev" href="sect0006.html" title="Generalization error bounds" />
+<link rel="up" href="sect0002.html" title="Generalization error bounds for Picard-type operator learning" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Generalization Error Bounds for Neural Operator</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class=" active">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Generalization error bounds for Picard-type operator learning</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Abstract Picard systems</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Risks, samples and Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Picard truncation and reconstruction errors</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Generalization error bounds</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Entropy integrals and the practical scaling</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Long-time prediction by local rollout</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Semilinear equations and the Picard assumption</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">The semilinear heat equation on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">The Picard-type Fourier neural operator on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">The Fourier truncation rate and the choice of parameters</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
+ </li>
+<li class="">
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000008">6 Entropy integrals and the practical scaling</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-rademacher-flat">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">84</span>
+    <span class="theorem_thmtitle">The block Rademacher complexity as a Rademacher complexity of \(nq\) points</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-rademacher-flat">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000106"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher-pt">Definition 38</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empRademacherPt_eq_foml" class="lean_decl">NeuralOperator.empRademacherPt_eq_foml</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For a class \(\mathcal B\) and a block sample \(\mathcal S=\{ (a_i,\{ z_{i,j}\} _{j=1}^q)\} _{i=1}^n\), the pointwise empirical Rademacher complexity \(\widehat{\mathfrak R}^{\rm pt}_{\mathcal S}(\mathcal B)\) is the (one-sided) empirical Rademacher complexity of \(\mathcal B\), as a class of functions on \(\mathcal X\times Q_T\), on the sample of the \(nq\) points \((a_i,z_{i,j})\): </p>
+<div class="displaymath" id="a0000000107">
+  \[  \widehat{\mathfrak R}^{\rm pt}_{\mathcal S}(\mathcal B) =\mathbb E_\sigma \Bigl[\sup _{b\in \mathcal B}\frac1{nq}\sum _{k=1}^{nq}\sigma _k b(x_k)\Bigr].  \]
+</div>
+<p><em>Formalization.</em> The right-hand side is the definition of the library FoML (signs in \(\{ -1,1\} \subset \mathbb Z\), sample indexed by \(\{ 1,\dots ,nq\} \)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000106">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Reindex the \(nq\) pairs \((i,j)\) by \(\{ 1,\dots ,nq\} \) and identify the sign patterns \((\sigma _{i,j})\) with the sign vectors of length \(nq\); both sides are averages over \(2^{nq}\) sign patterns of the same suprema. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-emp-covering-finite">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">85</span>
+    <span class="theorem_thmtitle">Finiteness of the empirical covering numbers</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-emp-covering-finite">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000108"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-emp-covering">Definition 41</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-dist">Definition 40</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empCoveringNumber_ne_top" class="lean_decl">NeuralOperator.empCoveringNumber_ne_top</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    If \(|b(a_i,z_{i,j})|\le M\) for all \(b\in \mathcal B\) and all sample points, then \(N(\mathcal B,d_{\mathcal S,2},\varepsilon ){\lt}\infty \) for every \(\varepsilon {\gt}0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000108">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The vectors \(((nq)^{-1/2}b(a_i,z_{i,j}))_{i,j}\) lie in the closed ball of radius \(M\) of \(\mathbb R^{n\times q}\), which is compact; a totally bounded set has a finite internal \(\varepsilon \)-net. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-covering-open-closed">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">86</span>
+    <span class="theorem_thmtitle">Open-ball and closed-ball covering numbers</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-covering-open-closed">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000109"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-emp-covering">Definition 41</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-dist">Definition 40</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.foml_coveringNumber_le" class="lean_decl">NeuralOperator.foml_coveringNumber_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(N^{\circ }(\mathcal B,d_{\mathcal S,2},x)\) be the smallest number of open \(d_{\mathcal S,2}\)-balls of radius \(x\) with centers in \(\mathcal B\) that cover \(\mathcal B\) (the covering number of the library FoML, for the \(nq\) sample points). For \(0\le \varepsilon '{\lt}x\), \(N^{\circ }(\mathcal B,d_{\mathcal S,2},x)\le N(\mathcal B,d_{\mathcal S,2},\varepsilon ')\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000109">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Let \(C\) be a finite internal closed \(\varepsilon '\)-net of the image of the class in \(\mathbb R^{n\times q}\) (an infinite one gives nothing to prove). Choose for every point of \(C\) a member of the class with these values on the sample. Since the map \(b\mapsto ((nq)^{-1/2}b(a_i,z_{i,j}))_{i,j}\) is an isometry for \(d_{\mathcal S,2}\) and a closed \(\varepsilon '\)-ball is contained in the open \(x\)-ball with the same center, the chosen functions are the centers of an open \(x\)-cover with at most \(|C|\) elements. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-dudley-pre">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">87</span>
+    <span class="theorem_thmtitle">Dudley’s bound with a discretization error</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-dudley-pre">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000110"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-entropy-integral">Definition 43</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher-pt">Definition 38</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-entropy">Definition 42</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-dist">Definition 40</a></li>
+          
+          <li><a href="sect0007.html#lem:no-emp-covering-finite">Theorem 85</a></li>
+          
+          <li><a href="sect0007.html#lem:no-covering-open-closed">Theorem 86</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-covering">Definition 41</a></li>
+          
+          <li><a href="sect0007.html#lem:no-rademacher-flat">Theorem 84</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empRademacherPt_le_add" class="lean_decl">NeuralOperator.empRademacherPt_le_add</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(\mathcal B\) be a nonempty class with \(|b(a_i,z_{i,j})|\le M\) on the sample, \(M{\gt}0\), \(n,q\ge 1\), \(D\ge M/2\), and let \(\mathcal H\) satisfy \(\log N(\mathcal B,d_{\mathcal S,2},\varepsilon )\le \mathcal H(\varepsilon )\) for \(0{\lt}\varepsilon \le D\), with \(\sqrt{\mathcal H}\) integrable on \([0,D]\). Then for \(0{\lt}t{\lt}M/2\), </p>
+<div class="displaymath" id="a0000000111">
+  \[  \widehat{\mathfrak R}^{\rm pt}_{\mathcal S}(\mathcal B) \le 4t+\frac{12}{\sqrt{nq}}(1+t)\int _0^{D}\sqrt{\mathcal H(\varepsilon )}\, d\varepsilon .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000110">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (Dudley’s entropy integral, from FoML). The \(nq\) points \((a_i,z_{i,j})\) are one sample of size \(N=nq\) (Lemma <a href="sect0007.html#lem:no-rademacher-flat">84</a>), the class is totally bounded for \(d_{\mathcal S,2}\) and has empirical \(L^2\) norms \(\le M\). Dudley’s bound with discretization level \(t\) gives \(\widehat{\mathfrak R}^{\rm pt}_{\mathcal S}(\mathcal B) \le 4t+\frac{12}{\sqrt N}\int _t^{M/2}\sqrt{\log N^{\circ }(\mathcal B,d_{\mathcal S,2},x)}\, dx\) with open-ball covering numbers. </p>
+<p>Step 2 (open and closed balls). Put \(\theta :=1/(1+t){\lt}1\). For \(x\in [t,M/2]\), by Lemma <a href="sect0007.html#lem:no-covering-open-closed">86</a> and the finiteness of the empirical covering numbers, \(\log N^{\circ }(\mathcal B,d_{\mathcal S,2},x) \le \log N(\mathcal B,d_{\mathcal S,2},\theta x)\le \mathcal H(\theta x)\). </p>
+<p>Step 3 (change of variables). Since the integrand is nonnegative and \([\theta t,\theta M/2]\subset [0,D]\), \(\int _t^{M/2}\sqrt{\mathcal H(\theta x)}\, dx =\theta ^{-1}\int _{\theta t}^{\theta M/2}\sqrt{\mathcal H(u)}\, du \le (1+t)\int _0^{D}\sqrt{\mathcal H(u)}\, du\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-dudley">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">88</span>
+    <span class="theorem_thmtitle">Dudley’s entropy integral for the block Rademacher complexity</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-dudley">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000112"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-entropy-integral">Definition 43</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-entropy">Definition 42</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral">Definition 43</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-entropy">Definition 42</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher-pt">Definition 38</a></li>
+          
+          <li><a href="sect0007.html#lem:no-dudley-pre">Theorem 87</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empRademacher_le_entropyIntegral_of_le" class="lean_decl">NeuralOperator.empRademacher_le_entropyIntegral_of_le</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empRademacher_le_entropyIntegral" class="lean_decl">NeuralOperator.empRademacher_le_entropyIntegral</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Dudley’s entropy integral gives \(\widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B)\lesssim n^{-1/2}\int _0^{2M}\sqrt{\log N(\mathcal B,d_{\mathcal S,2},\varepsilon )}\, d\varepsilon \). </p>
+<p><em>Formalization.</em> Let \(M\ge 0\), let \(|b(a_i,z_{i,j})|\le M\) for all \(b\in \mathcal B\) and all sample points, let \(D\ge M/2\), and let \(\mathcal H\) satisfy \(\log N(\mathcal B,d_{\mathcal S,2},\varepsilon )\le \mathcal H(\varepsilon )\) for \(0{\lt}\varepsilon \le D\), with \(\varepsilon \mapsto \sqrt{\mathcal H(\varepsilon )}\) integrable on \([0,D]\). Then </p>
+<div class="displaymath" id="a0000000113">
+  \[  \widehat{\mathfrak R}_{\mathcal S}(\mathcal B) \le \frac{12}{\sqrt n}\int _0^{D}\sqrt{\mathcal H(\varepsilon )}\, d\varepsilon .  \]
+</div>
+<p> The constant is \(12\), there is no discretization error, the class may be empty and \(n\), \(q\) may be \(0\); no monotonicity of \(\mathcal H\) is assumed. The upper limit \(M/2\) suffices. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000112">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (degenerate cases). If the class is empty, or \(n=0\), or \(q=0\), or \(M=0\), the class is bounded by \(0\) on the sample, so \(\widehat{\mathfrak R}_{\mathcal S}(\mathcal B)\le 0\), and the right-hand side is nonnegative. </p>
+<p>Step 2 (limit). Let \(I:=\int _0^{D}\sqrt{\mathcal H}\) and \(c:=12/\sqrt{nq}\). By Lemma <a href="sect0007.html#lem:no-dudley-pre">87</a>, \(\widehat{\mathfrak R}^{\rm pt}_{\mathcal S}(\mathcal B)\le cI+(4+cI)t\) for every \(0{\lt}t{\lt}M/2\); let \(t\to 0\). </p>
+<p>Step 3 (normalization). Multiply by \(\sqrt q\): \(\widehat{\mathfrak R}_{\mathcal S}(\mathcal B) =\sqrt q\, \widehat{\mathfrak R}^{\rm pt}_{\mathcal S}(\mathcal B) \le \sqrt q\cdot \frac{12}{\sqrt{nq}}I=\frac{12}{\sqrt n}I\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-dudley-param">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">89</span>
+    <span class="theorem_thmtitle">Dudley’s bound through a covering-number reduction</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-dudley-param">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000114"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-entropy-integral">Definition 43</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-covering">Definition 41</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0007.html#lem:no-dudley">Theorem 88</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empRademacher_le_of_coveringNumber_le" class="lean_decl">NeuralOperator.empRademacher_le_of_coveringNumber_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(|b(a_i,z_{i,j})|\le M\) on the sample, \(M\ge 0\), \(\kappa {\gt}0\), and let \(N_\Theta :[0,\infty )\to \mathbb N\cup \{ \infty \} \) be such that \(N(\mathcal B,d_{\mathcal S,2},\varepsilon )\le N_\Theta (\varepsilon ')\) whenever \(\varepsilon '\le \kappa \varepsilon \), with \(N_\Theta (\varepsilon ){\lt}\infty \) and \(\log N_\Theta (\varepsilon )\le \mathcal H(\varepsilon )\) for \(\varepsilon {\gt}0\). If \(\varepsilon \mapsto \sqrt{\mathcal H(\kappa \varepsilon )}\) is integrable on \([0,2M]\), then </p>
+<div class="displaymath" id="a0000000115">
+  \[  \widehat{\mathfrak R}_{\mathcal S}(\mathcal B) \le \frac{12}{\sqrt n}\int _0^{2M}\sqrt{\mathcal H(\kappa \varepsilon )}\, d\varepsilon .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000114">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> For \(\varepsilon {\gt}0\), \(\log N(\mathcal B,d_{\mathcal S,2},\varepsilon )\le \log N_\Theta (\kappa \varepsilon ) \le \mathcal H(\kappa \varepsilon )\) (the logarithm is monotone on the finite covering numbers); apply Lemma <a href="sect0007.html#lem:no-dudley">88</a> to the entropy bound \(\varepsilon \mapsto \mathcal H(\kappa \varepsilon )\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-rademacher-param-entropy">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">90</span>
+    <span class="theorem_thmtitle">Entropy bound of the full-information Rademacher term</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-rademacher-param-entropy">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000116"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-param-entropy">Definition 44</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral-param">Definition 45</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-covering">Definition 9</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral">Definition 43</a></li>
+          
+          <li><a href="sect0006.html#lem:no-covering-reduction">Theorem 59</a></li>
+          
+          <li><a href="sect0007.html#lem:no-dudley-param">Theorem 89</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empRademacher_b_le_entropyIntegral" class="lean_decl">NeuralOperator.empRademacher_b_le_entropyIntegral</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    If \(\log N(\Omega _{\rm eq},d_\Omega ,\varepsilon )\le \mathcal H_\Omega (\varepsilon )\), then, by applying the Rademacher-complexity estimate of [Sonoda2025depth] to the abstract Picard transition class and using the contraction property in Assumption&#160;<a href="sect0003.html#ass:contraction">1</a>, the full-information Rademacher term satisfies </p>
+<div class="displaymath" id="a0000000117">
+  \[  \widehat{\mathfrak R}^{\Omega _{\rm eq}}\lesssim \frac1{\sqrt n}\int _0^{2M} \sqrt{\mathcal H_\Omega (c(1-\delta )\varepsilon )}\, d\varepsilon ,  \]
+</div>
+<p> where \(c{\gt}0\) is a universal constant. In particular, this upper bound is independent of the Picard depth \(\ell \). </p>
+<p><em>Formalization.</em> Assume that \(N(\Omega _{\rm eq},d_\Omega ,\varepsilon ){\lt}\infty \) and \(\log N(\Omega _{\rm eq},d_\Omega ,\varepsilon )\le \mathcal H_\Omega (\varepsilon )\) for every \(\varepsilon {\gt}0\), and that \(\varepsilon \mapsto \sqrt{\mathcal H_\Omega ((1-\delta )\varepsilon )}\) is integrable on \([0,2M]\). Then for every \(\ell \) and every sample </p>
+<div class="displaymath" id="a0000000118">
+  \[  \widehat{\mathfrak R}^{\Omega _{\rm eq}}\le \frac{12}{\sqrt n}\, \mathcal I_\Omega ,\qquad \mathcal I_\Omega =\int _0^{2M}\sqrt{\mathcal H_\Omega ((1-\delta )\varepsilon )}\, d\varepsilon :  \]
+</div>
+<p> the constants are \(12\) and \(c=1\). The finiteness of the covering numbers is necessary in the formal statement (the entropy of an infinite covering number is \(\log 0=0\) there); no monotonicity of \(\mathcal H_\Omega \) is assumed. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000116">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The class \(\mathcal B^{\Omega _{\rm eq}}_\ell \) is bounded by \(M\), and by the covering-number reduction (Lemma <a href="sect0006.html#lem:no-covering-reduction">59</a>), \(N(\mathcal B^{\Omega _{\rm eq}}_\ell ,d_{\mathcal S,2},\varepsilon ) \le N(\Omega _{\rm eq},d_\Omega ,\varepsilon ')\) whenever \(\varepsilon '\le (1-\delta )\varepsilon \), for every \(\ell \). Apply Lemma <a href="sect0007.html#lem:no-dudley-param">89</a> with \(\kappa =1-\delta \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-picard-class-lipschitz-obs">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">91</span>
+    <span class="theorem_thmtitle">Lipschitz dependence of the finite-observation class on the parameters</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-picard-class-lipschitz-obs">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000119"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-dist">Definition 46</a></li>
+          
+          <li><a href="sect0006.html#lem:no-picard-class-lipschitz">Theorem 56</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0006.html#lem:no-picard-init-lipschitz">Theorem 58</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.edist_bObs_le_obsParamEDist" class="lean_decl">NeuralOperator.edist_bObs_le_obsParamEDist</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Under Assumption <a href="sect0003.html#ass:contraction">1</a>, for all \((\omega ,E),(\omega ',E')\in \Omega _{\rm eq}\times \mathcal E_m\), \(\ell \), \(a\) and \(z\in Q_T\), </p>
+<div class="displaymath" id="a0000000120">
+  \[  |b_{\omega ,E,\ell }(a,z)-b_{\omega ',E',\ell }(a,z)| \le \frac{1-\delta ^\ell }{1-\delta }\,  d_{\Omega ,m}\bigl((\omega ,E),(\omega ',E')\bigr),\qquad d_{\Omega ,m}=d_\Omega (\omega ,\omega ')+C_S\sup _a\| E(a)-E'(a)\| _{L^\infty (D)} .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000119">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By the triangle inequality, \(|b_{\omega ,E,\ell }(a,z)-b_{\omega ',E',\ell }(a,z)| \le |b_{\omega ,\ell }(E(a),z)-b_{\omega ',\ell }(E(a),z)| +|b_{\omega ',\ell }(E(a),z)-b_{\omega ',\ell }(E'(a),z)|\). The first term is at most \(\frac{1-\delta ^\ell }{1-\delta }d_\Omega (\omega ,\omega ')\) (Lemma <a href="sect0006.html#lem:no-picard-class-lipschitz">56</a>) and the second at most \(\frac{1-\delta ^\ell }{1-\delta }C_S\| E(a)-E'(a)\| \) (Lemma <a href="sect0006.html#lem:no-picard-init-lipschitz">58</a>). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-covering-reduction-obs">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">92</span>
+    <span class="theorem_thmtitle">Covering-number reduction, finite observations</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-covering-reduction-obs">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000121"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-covering">Definition 41</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-covering">Definition 48</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-covering">Definition 41</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-covering">Definition 48</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-space">Definition 47</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0004.html#def:no-emp-dist">Definition 40</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0006.html#lem:no-covering-lipschitz-image">Theorem 54</a></li>
+          
+          <li><a href="sect0007.html#lem:no-picard-class-lipschitz-obs">Theorem 91</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-dist">Definition 46</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empCoveringNumber_bObs_le" class="lean_decl">NeuralOperator.empCoveringNumber_bObs_le</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empCoveringNumber_bObs_le_of_le" class="lean_decl">NeuralOperator.empCoveringNumber_bObs_le_of_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Under Assumption <a href="sect0003.html#ass:contraction">1</a>, for every sample of observed inputs, every \(\ell \) and every \(\varepsilon {\gt}0\), </p>
+<div class="displaymath" id="a0000000122">
+  \[  N(\mathcal B^{\Omega _{\rm eq}}_{m,\ell },d_{\mathcal S,2},\varepsilon ) \le N\Bigl(\Omega _{\rm eq}\times \mathcal E_m,d_{\Omega ,m}, \frac{(1-\delta )\varepsilon }{1-\delta ^\ell }\Bigr) \le N\bigl(\Omega _{\rm eq}\times \mathcal E_m,d_{\Omega ,m}, (1-\delta )\varepsilon \bigr).  \]
+</div>
+<p><em>Formalization.</em> If \(\frac{1-\delta ^\ell }{1-\delta }\varepsilon '\le \varepsilon \) then \(N(\mathcal B^{\Omega _{\rm eq}}_{m,\ell },d_{\mathcal S,2},\varepsilon ) \le N(\Omega _{\rm eq}\times \mathcal E_m,d_{\Omega ,m},\varepsilon ')\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000121">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The map \((\omega ,E)\mapsto \bigl((nq)^{-1/2}b_{\omega ,E,\ell }(a_i,z_{i,j})\bigr)_{i,j}\) is \(\frac{1-\delta ^\ell }{1-\delta }\)-Lipschitz from \(d_{\Omega ,m}\) to the Euclidean distance (Lemma <a href="sect0007.html#lem:no-picard-class-lipschitz-obs">91</a>; \(d_{\mathcal S,2}\) is at most the sup distance), and the image of a net under a Lipschitz map is a net (Lemma <a href="sect0006.html#lem:no-covering-lipschitz-image">54</a>). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-rademacher-param-entropy-obs">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">93</span>
+    <span class="theorem_thmtitle">Entropy bound of the finite-observation Rademacher term</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-rademacher-param-entropy-obs">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000123"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-obs-param-entropy">Definition 49</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-covering">Definition 48</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral-obs">Definition 50</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+          <li><a href="sect0007.html#lem:no-covering-reduction-obs">Theorem 92</a></li>
+          
+          <li><a href="sect0007.html#lem:no-dudley-param">Theorem 89</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.empRademacher_bObs_le_entropyIntegral" class="lean_decl">NeuralOperator.empRademacher_bObs_le_entropyIntegral</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For the finite-observation class, one obtains similarly \(\widehat{\mathfrak R}_{m}^{\Omega _{\rm eq}}\lesssim \mathcal I_{\Omega ,m}/\sqrt n\), where \(\mathcal I_{\Omega ,m}\) is the entropy integral on \(\Omega _{\rm eq}\times \mathcal E_m\) defined in Appendix D (Definition <a href="sect0004.html#def:no-entropy-integral-obs">50</a>). This bound is also independent of \(\ell \). </p>
+<p><em>Formalization.</em> Let \(d_{\Omega ,m}\) be the pseudometric of Definition <a href="sect0004.html#def:no-obs-param-dist">46</a> on \(\Omega _{\rm eq}\times \mathcal E_m\). Assume that \(N(\Omega _{\rm eq}\times \mathcal E_m,d_{\Omega ,m},\varepsilon ){\lt}\infty \) and \(\log N(\Omega _{\rm eq}\times \mathcal E_m,d_{\Omega ,m},\varepsilon ) \le \mathcal H_{\Omega ,m}(\varepsilon )\) for every \(\varepsilon {\gt}0\), and that \(\varepsilon \mapsto \sqrt{\mathcal H_{\Omega ,m}((1-\delta )\varepsilon )}\) is integrable on \([0,2M]\). Then for every \(\ell \) and every sample of observed inputs </p>
+<div class="displaymath" id="a0000000124">
+  \[  \widehat{\mathfrak R}_{m}^{\Omega _{\rm eq}}\le \frac{12}{\sqrt n}\, \mathcal I_{\Omega ,m}, \qquad \mathcal I_{\Omega ,m} =\int _0^{2M}\sqrt{\mathcal H_{\Omega ,m}((1-\delta )\varepsilon )}\, d\varepsilon .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000123">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The class \(\mathcal B^{\Omega _{\rm eq}}_{m,\ell }\) is bounded by \(M\), and by Lemma <a href="sect0007.html#lem:no-covering-reduction-obs">92</a>, \(N(\mathcal B^{\Omega _{\rm eq}}_{m,\ell },d_{\mathcal S,2},\varepsilon ) \le N(\Omega _{\rm eq}\times \mathcal E_m,d_{\Omega ,m},\varepsilon ')\) whenever \(\varepsilon '\le (1-\delta )\varepsilon \), for every \(\ell \). Apply Lemma <a href="sect0007.html#lem:no-dudley-param">89</a> with \(\kappa =1-\delta \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-separable-of-covering">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">94</span>
+    <span class="theorem_thmtitle">Finite covering numbers imply separability</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-separable-of-covering">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000125"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.separableSpace_of_coveringNumber_ne_top" class="lean_decl">NeuralOperator.separableSpace_of_coveringNumber_ne_top</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \((X,d)\) be a pseudo-metric space (distances in \([0,\infty ]\)) with \(N(X,d,\varepsilon ){\lt}\infty \) for every \(\varepsilon {\gt}0\). Then \(X\) is separable. In particular, the separability hypotheses of Theorem <a href="sect0006.html#thm:generalization">80</a> follow from the finiteness of the covering numbers that is assumed in the entropy bounds. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000125">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>A finite \(r\)-net with \(r{\lt}\varepsilon \) is a finite cover by open \(\varepsilon \)-balls, so \(X\) is totally bounded, and a totally bounded pseudo-metric space is separable. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-param-separable-of-covering">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">95</span>
+    <span class="theorem_thmtitle">Finite covering numbers imply separability of the parameter space</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-param-separable-of-covering">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000126"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-covering">Definition 9</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-covering">Definition 48</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0007.html#lem:no-separable-of-covering">Theorem 94</a></li>
+          
+          <li><a href="sect0007.html#lem:no-param-covering-le-obs">Theorem 96</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-covering">Definition 9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.separableSpace_param" class="lean_decl">NeuralOperator.PicardSystem.separableSpace_param</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.separableSpace_param_of_obs" class="lean_decl">NeuralOperator.PicardSystem.separableSpace_param_of_obs</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    If \(N(\Omega _{\rm eq},d_\Omega ,\varepsilon ){\lt}\infty \) for every \(\varepsilon {\gt}0\), then \((\Omega _{\rm eq},d_\Omega )\) is separable: the separability hypothesis of the formal Theorem <a href="sect0006.html#thm:generalization">80</a> (i) follows from the entropy hypothesis. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000126">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-param-covering-le-obs">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">96</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-param-covering-le-obs">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000127"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-obs-param-covering">Definition 48</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-covering">Definition 9</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-space">Definition 47</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0006.html#lem:no-covering-lipschitz-image">Theorem 54</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-dist">Definition 46</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.paramCoveringNumber_le_obsParamCoveringNumber" class="lean_decl">NeuralOperator.PicardSystem.paramCoveringNumber_le_obsParamCoveringNumber</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(\mathcal E_m\neq \emptyset \), then \(N(\Omega _{\rm eq},d_\Omega ,\varepsilon ) \le N(\Omega _{\rm eq}\times \mathcal E_m,d_{\Omega ,m},\varepsilon )\) for every \(\varepsilon \ge 0\): the projection \((\omega ,E)\mapsto \omega \) is \(1\)-Lipschitz and onto. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000127">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-uniformly-separable-of-covering">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">97</span>
+    <span class="theorem_thmtitle">Finite covering numbers imply separability of the reconstruction class</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-uniformly-separable-of-covering">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000128"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-obs-param-covering">Definition 48</a></li>
+          
+          <li><a href="sect0004.html#def:no-uniformly-separable">Definition 37</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-space">Definition 47</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0007.html#lem:no-separable-of-covering">Theorem 94</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-dist">Definition 46</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.isUniformlySeparable_of_obsParamCoveringNumber_ne_top" class="lean_decl">NeuralOperator.PicardSystem.isUniformlySeparable_of_obsParamCoveringNumber_ne_top</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    If \(C_S{\gt}0\), \(\Omega _{\rm eq}\neq \emptyset \) and \(N(\Omega _{\rm eq}\times \mathcal E_m,d_{\Omega ,m},\varepsilon ){\lt}\infty \) for every \(\varepsilon {\gt}0\), then \(\mathcal E_m\) is separable for the uniform distance \(\sup _a\| E(a)-E'(a)\| _{L^\infty (D)}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000128">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The product space is separable (Lemma <a href="sect0007.html#lem:no-separable-of-covering">94</a>); let \(D_0\) be a countable dense subset and \(\mathcal D\) the set of the second components of its points. Given \(E\in \mathcal E_m\) and \(\varepsilon {\gt}0\), fix \(\omega \) and choose \((\omega ',E')\in D_0\) with \(d_{\Omega ,m}((\omega ,E),(\omega ',E')){\lt}C_S\varepsilon \); then \(C_S\sup _a\| E(a)-E'(a)\| \le C_S\varepsilon \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-depth-truncation">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">98</span>
+    <span class="theorem_thmtitle">Logarithmic depth reaches the statistical scale</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-depth-truncation">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000129"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.pow_two_mul_le_inv_sqrt" class="lean_decl">NeuralOperator.pow_two_mul_le_inv_sqrt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(0{\lt}\delta {\lt}1\), \(n\ge 1\) and \(\ell \ge \log n/(4|\log \delta |)\) (for example \(\ell =\ell _n=\lceil \log n/(4|\log \delta |)\rceil \)). Then \(\delta ^{2\ell }\le n^{-1/2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000129">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Since \(0{\lt}\delta {\lt}1\), \(|\log \delta |=-\log \delta {\gt}0\), hence \(\log (\delta ^{2\ell })=-2\ell |\log \delta |\le -\frac12\log n=\log (n^{-1/2})\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-scaling-exponents">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">99</span>
+    <span class="theorem_thmtitle">Exponents of the sensor scaling</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-scaling-exponents">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000130"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.scaling_exponents" class="lean_decl">NeuralOperator.scaling_exponents</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(n\ge 1\), \(\alpha \ge 0\), \(\beta {\gt}0\), \(0{\lt}c_1\), and let \(m\) satisfy \(c_1n^{1/(2(2\beta +\alpha ))}\le m\le c_2n^{1/(2(2\beta +\alpha ))}\). Then </p>
+<div class="displaymath" id="a0000000131">
+  \[  n^{-1/2}\le n^{-\beta /(2\beta +\alpha )},\qquad m^{-2\beta }\le c_1^{-2\beta }n^{-\beta /(2\beta +\alpha )},\qquad \frac{m^\alpha }{\sqrt n}\le c_2^{\alpha }n^{-\beta /(2\beta +\alpha )} .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000130">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Since \(\alpha \ge 0\), \(\beta /(2\beta +\alpha )\le 1/2\), which gives the first inequality for \(n\ge 1\). The map \(x\mapsto x^{-2\beta }\) is decreasing and \(x\mapsto x^{\alpha }\) is nondecreasing on \((0,\infty )\), and \(\bigl(n^{1/(2(2\beta +\alpha ))}\bigr)^{-2\beta }=n^{-\beta /(2\beta +\alpha )}\), \(\bigl(n^{1/(2(2\beta +\alpha ))}\bigr)^{\alpha }n^{-1/2}=n^{-\beta /(2\beta +\alpha )}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-generalization-entropy">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">100</span>
+    <span class="theorem_thmtitle">Theorem 5.1 (i) with the entropy integral</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-generalization-entropy">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000132"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-param-entropy">Definition 44</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral-param">Definition 45</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-covering">Definition 9</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error">Definition 30</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0007.html#lem:no-param-separable-of-covering">Theorem 95</a></li>
+          
+          <li><a href="sect0007.html#lem:no-rademacher-param-entropy">Theorem 90</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0006.html#thm:generalization">Theorem 80</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.thm_generalization_i_entropy" class="lean_decl">NeuralOperator.thm_generalization_i_entropy</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    In the setting of Theorem <a href="sect0006.html#thm:generalization">80</a> (i), assume that \(N(\Omega _{\rm eq},d_\Omega ,\varepsilon ){\lt}\infty \) and \(\log N(\Omega _{\rm eq},d_\Omega ,\varepsilon )\le \mathcal H_\Omega (\varepsilon )\) for \(\varepsilon {\gt}0\) and that the integrand of \(\mathcal I_\Omega =\int _0^{2M}\sqrt{\mathcal H_\Omega ((1-\delta )\varepsilon )}\, d\varepsilon \) is integrable. Then for every \(\ell \), \(0{\lt}\zeta {\lt}1\), on an event of probability at least \(1-\zeta \), every \(\eta \)-approximate empirical risk minimizer \(\widehat\omega \) satisfies </p>
+<div class="displaymath" id="a0000000133">
+  \[  L[\operatorname {embed}\widehat\omega ]\le \varepsilon _{\rm imp} +\frac{M^2\delta ^{2\ell }}{(1-\delta )^2}+\frac{192M}{\sqrt n}\, \mathcal I_\Omega +16M^2\sqrt{\frac{\log (4/\zeta )}{2n}}+\eta .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000132">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Take the event of Theorem <a href="sect0006.html#thm:generalization">80</a> (i). For every sample, \(\widehat{\mathfrak R}^{\Omega _{\rm eq}}\le \frac{12}{\sqrt n}\mathcal I_\Omega \) (Lemma <a href="sect0007.html#lem:no-rademacher-param-entropy">90</a>), hence \(16M\widehat{\mathfrak R}^{\Omega _{\rm eq}}\le \frac{192M}{\sqrt n}\mathcal I_\Omega \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="cor:practical-scaling">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">101</span>
+    <span class="theorem_thmtitle">Practical depth and sensor scaling</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#cor:practical-scaling">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000134"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-param-entropy">Definition 44</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral-param">Definition 45</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-covering">Definition 9</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error">Definition 30</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-param-entropy">Definition 44</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral-param">Definition 45</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0004.html#def:no-practical-depth">Definition 51</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-covering">Definition 9</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error">Definition 30</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-rec-error">Definition 33</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-entropy">Definition 49</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error-obs">Definition 31</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-covering">Definition 48</a></li>
+          
+          <li><a href="sect0004.html#def:no-uniformly-separable">Definition 37</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral-obs">Definition 50</a></li>
+          
+          <li><a href="sect0004.html#def:no-rec-error">Definition 33</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-entropy">Definition 49</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error-obs">Definition 31</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-practical-depth">Definition 51</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-covering">Definition 48</a></li>
+          
+          <li><a href="sect0004.html#def:no-uniformly-separable">Definition 37</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral-obs">Definition 50</a></li>
+          
+          <li><a href="sect0007.html#lem:no-depth-truncation">Theorem 98</a></li>
+          
+          <li><a href="sect0007.html#lem:no-generalization-entropy">Theorem 100</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral">Definition 43</a></li>
+          
+          <li><a href="sect0007.html#lem:no-generalization-entropy-obs">Theorem 102</a></li>
+          
+          <li><a href="sect0007.html#lem:no-depth-truncation">Theorem 98</a></li>
+          
+          <li><a href="sect0007.html#lem:no-scaling-exponents">Theorem 99</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.cor_practical_scaling_i" class="lean_decl">NeuralOperator.cor_practical_scaling_i</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.cor_practical_scaling_i_practicalDepth" class="lean_decl">NeuralOperator.cor_practical_scaling_i_practicalDepth</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.cor_practical_scaling_ii" class="lean_decl">NeuralOperator.cor_practical_scaling_ii</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.cor_practical_scaling_ii_practicalDepth" class="lean_decl">NeuralOperator.cor_practical_scaling_ii_practicalDepth</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume the setting of Theorem&#160;<a href="sect0006.html#thm:generalization">80</a>. Suppose that the full-information entropy integral is finite, \(\mathcal I_{\Omega }:=\int _0^{2M}\sqrt{\mathcal H_\Omega (c(1-\delta )\varepsilon )}\,  d\varepsilon {\lt}\infty \), and that the finite-observation entropy integral satisfies \(\mathcal I_{\Omega ,m}\le C_I m^\alpha \) for some \(C_I{\gt}0\) and \(\alpha \ge 0\). Suppose also that \(\varepsilon _{\rm rec}^2(m)\le C_{\rm rec}^2m^{-2\beta }\) for some \(\beta {\gt}0\). Let \(\ell _n:=\left\lceil \log n/(4|\log \delta |)\right\rceil \). Then the full-information bound with Picard depth \(\ell _n\) takes the form </p>
+<div class="displaymath" id="a0000000135">
+  \[  L[\widehat\Gamma _{\ell _n}]\le \varepsilon _{\rm imp}+C\left(\frac{M^2}{\sqrt n} +\frac{M\mathcal I_\Omega }{\sqrt n}+M^2\sqrt{\frac{\log (2/\zeta )}{n}}\right).  \]
+</div>
+<p> Moreover, if \(m_n\asymp n^{1/(2(2\beta +\alpha ))}\), then the finite-observation bound with \(m=m_n\) and \(\ell =\ell _n\) takes the form </p>
+<div class="displaymath" id="a0000000136">
+  \[  L_{m_n}[\widehat\Gamma _{m_n,\ell _n}]\le \varepsilon _{\rm imp}^{m_n} +C\left(n^{-\beta /(2\beta +\alpha )}+M^2\sqrt{\frac{\log (2/\zeta )}{n}}\right),  \]
+</div>
+<p> where the constant \(C\) may depend on \(M,C_S,\delta ,C_{\rm rec},C_I\), but not on \(n\). In the quasi-uniform reconstruction example, \(\beta =(s_0-d/2)/d\). </p>
+<p><em>Formalization (full information).</em> In the setting of the formal Theorem <a href="sect0006.html#thm:generalization">80</a> (i), let \(0{\lt}\delta \), let \(N(\Omega _{\rm eq},d_\Omega ,\varepsilon ){\lt}\infty \) and \(\log N(\Omega _{\rm eq},d_\Omega ,\varepsilon )\le \mathcal H_\Omega (\varepsilon )\) for \(\varepsilon {\gt}0\), with the integrand of \(\mathcal I_\Omega =\int _0^{2M}\sqrt{\mathcal H_\Omega ((1-\delta )\varepsilon )}\, d\varepsilon \) integrable, and let \(\ell \) be any depth with \(\ell \ge \log n/(4|\log \delta |)\). Then on an event of probability at least \(1-\zeta \) every \(\eta \)-approximate empirical risk minimizer \(\widehat\omega \) satisfies </p>
+<div class="displaymath" id="a0000000137">
+  \[  L[\operatorname {embed}\widehat\omega ]\le \varepsilon _{\rm imp} +\frac{M^2}{(1-\delta )^2\sqrt n}+\frac{192M}{\sqrt n}\, \mathcal I_\Omega +16M^2\sqrt{\frac{\log (4/\zeta )}{2n}}+\eta .  \]
+</div>
+<p> The constant in front of \(M^2/\sqrt n\) depends on \(\delta \), as in the proof of the paper. The form of the paper, with one constant \(C\) and \(\log (2/\zeta )\), is Corollary <a href="sect0007.html#cor:practical-scaling-paper-i">103</a> (\(C=192/(1-\delta )^2\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000134">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. By the entropy bound stated in Section 5 (Lemma <a href="sect0007.html#lem:no-generalization-entropy">100</a>), on the event of Theorem&#160;<a href="sect0006.html#thm:generalization">80</a> (i), \(L[\widehat\Gamma _\ell ]\le \varepsilon _{\rm imp}+\frac{M^2\delta ^{2\ell }}{(1-\delta )^2} +\frac{192M}{\sqrt n}\mathcal I_\Omega +16M^2\sqrt{\frac{\log (4/\zeta )}{2n}}+\eta \). </p>
+<p>Step 2. Since \(0{\lt}\delta {\lt}1\), we have \(|\log \delta |=-\log \delta \). Hence \(\delta ^{2\ell }=\exp (-2\ell |\log \delta |)\le \exp \left(-\frac12\log n\right)=n^{-1/2}\) (Lemma <a href="sect0007.html#lem:no-depth-truncation">98</a>). Therefore \(\frac{M^2\delta ^{2\ell }}{(1-\delta )^2}\le \frac{M^2}{(1-\delta )^2\sqrt n}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-generalization-entropy-obs">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">102</span>
+    <span class="theorem_thmtitle">Theorem 5.1 (ii) with the entropy integral</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#lem:no-generalization-entropy-obs">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000138"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-rec-error">Definition 33</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-entropy">Definition 49</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error-obs">Definition 31</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-covering">Definition 48</a></li>
+          
+          <li><a href="sect0004.html#def:no-uniformly-separable">Definition 37</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral-obs">Definition 50</a></li>
+          
+          <li><a href="sect0007.html#lem:no-param-separable-of-covering">Theorem 95</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0007.html#lem:no-rademacher-param-entropy-obs">Theorem 93</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0006.html#thm:generalization">Theorem 80</a></li>
+          
+          <li><a href="sect0004.html#def:no-rademacher">Definition 39</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.thm_generalization_ii_entropy" class="lean_decl">NeuralOperator.thm_generalization_ii_entropy</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Moreover, if \(\varepsilon _{\rm rec}^2(m)\le C_{\rm rec}^2m^{-2\beta }\), then </p>
+<div class="displaymath" id="a0000000139">
+  \[  L_m[\widehat\Gamma _{m,\ell }]\le \varepsilon _{\rm imp}^{m} +\frac{2M^2\delta ^{2\ell }}{(1-\delta )^2} +\frac{2C_S^2C_{\rm rec}^2}{(1-\delta )^2}m^{-2\beta } +\frac{CM}{\sqrt n}\mathcal I_{\Omega ,m}+CM^2\sqrt{\frac{\log (2/\zeta )}{n}}.  \]
+</div>
+<p><em>Formalization.</em> In the setting of Theorem <a href="sect0006.html#thm:generalization">80</a> (ii), assume that \(N(\Omega _{\rm eq}\times \mathcal E_m,d_{\Omega ,m},\varepsilon ){\lt}\infty \) and \(\log N(\Omega _{\rm eq}\times \mathcal E_m,d_{\Omega ,m},\varepsilon ) \le \mathcal H_{\Omega ,m}(\varepsilon )\) for \(\varepsilon {\gt}0\) and that the integrand of \(\mathcal I_{\Omega ,m}\) is integrable. Then for every \(\ell \), on an event of probability at least \(1-\zeta \), every \(\eta \)-approximate empirical risk minimizer \((\widehat\omega ,\widehat E)\) satisfies </p>
+<div class="displaymath" id="a0000000140">
+  \[  L_m[\operatorname {embed}_m(\widehat\omega ,\widehat E)]\le \varepsilon _{\rm imp}^{m} +\frac{2M^2\delta ^{2\ell }}{(1-\delta )^2} +\frac{2C_S^2}{(1-\delta )^2}\varepsilon _{\rm rec}^2(m) +\frac{192M}{\sqrt n}\, \mathcal I_{\Omega ,m} +16M^2\sqrt{\frac{\log (4/\zeta )}{2n}}+\eta  \]
+</div>
+<p> (insert \(\varepsilon _{\rm rec}^2(m)\le C_{\rm rec}^2m^{-2\beta }\) for the display of the paper). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000138">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Take the event of Theorem <a href="sect0006.html#thm:generalization">80</a> (ii). For every sample of observed inputs, \(\widehat{\mathfrak R}_m^{\Omega _{\rm eq}}\le \frac{12}{\sqrt n}\mathcal I_{\Omega ,m}\) (Lemma <a href="sect0007.html#lem:no-rademacher-param-entropy-obs">93</a>), hence \(16M\widehat{\mathfrak R}_m^{\Omega _{\rm eq}}\le \frac{192M}{\sqrt n}\mathcal I_{\Omega ,m}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="cor:practical-scaling-paper-i">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">103</span>
+    <span class="theorem_thmtitle">Practical depth, the form of the paper</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#cor:practical-scaling-paper-i">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000141"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-param-entropy">Definition 44</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral-param">Definition 45</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0004.html#def:no-practical-depth">Definition 51</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-covering">Definition 9</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error">Definition 30</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral">Definition 43</a></li>
+          
+          <li><a href="sect0006.html#lem:no-confidence-term">Theorem 73</a></li>
+          
+          <li><a href="sect0007.html#cor:practical-scaling">Theorem 101</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.cor_practical_scaling_i_paper" class="lean_decl">NeuralOperator.cor_practical_scaling_i_paper</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume the setting of Theorem&#160;<a href="sect0006.html#thm:generalization">80</a>. Suppose that the full-information entropy integral is finite, \(\mathcal I_{\Omega }:=\int _0^{2M}\sqrt{\mathcal H_\Omega (c(1-\delta )\varepsilon )}\,  d\varepsilon {\lt}\infty \). Let \(\ell _n:=\left\lceil \log n/(4|\log \delta |)\right\rceil \). Then the full-information bound with Picard depth \(\ell _n\) takes the form </p>
+<div class="displaymath" id="a0000000142">
+  \[  L[\widehat\Gamma _{\ell _n}]\le \varepsilon _{\rm imp}+C\left(\frac{M^2}{\sqrt n} +\frac{M\mathcal I_\Omega }{\sqrt n}+M^2\sqrt{\frac{\log (2/\zeta )}{n}}\right), \qquad C=\frac{192}{(1-\delta )^2}.  \]
+</div>
+<p><em>Formalization.</em> The number \(192/(1-\delta )^2\) plays the role of \(C\) in the three terms (it depends on \(\delta \) only, through the truncation term). The hypotheses are those of the formal Corollary <a href="sect0007.html#cor:practical-scaling">101</a> (full information): the setting of the formal Theorem <a href="sect0006.html#thm:generalization">80</a> (i), \(0{\lt}\delta \), \(N(\Omega _{\rm eq},d_\Omega ,\varepsilon ){\lt}\infty \) and \(\log N(\Omega _{\rm eq},d_\Omega ,\varepsilon )\le \mathcal H_\Omega (\varepsilon )\) for \(\varepsilon {\gt}0\), the integrand of \(\mathcal I_\Omega \) (with \(c=1\)) integrable. The bound holds, with the additional term \(\eta \), for every sample of a measurable event of probability at least \(1-\zeta \) and every \(\eta \)-approximate empirical risk minimizer. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000141">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Take the event of Corollary <a href="sect0007.html#cor:practical-scaling">101</a> (full information) for the depth \(\ell _n\): on it, \(L[\widehat\Gamma _{\ell _n}]\le \varepsilon _{\rm imp}+\frac{M^2}{(1-\delta )^2\sqrt n} +\frac{192M}{\sqrt n}\mathcal I_\Omega +16M^2\sqrt{\frac{\log (4/\zeta )}{2n}}+\eta \). </p>
+<p>Step 2. Since \(0{\lt}(1-\delta )^2\le 1\), the number \(C=192/(1-\delta )^2\) satisfies \(C\ge 192\ge 16\) and \(C\ge 1/(1-\delta )^2\); moreover \(M\ge 0\), \(\mathcal I_\Omega \ge 0\) and \(\sqrt{\log (4/\zeta )/(2n)}\le \sqrt{\log (2/\zeta )/n}\) (Lemma <a href="sect0006.html#lem:no-confidence-term">73</a>). Hence each of the three terms is at most \(C\) times the corresponding term of the paper. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="cor:practical-scaling-paper-ii">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">104</span>
+    <span class="theorem_thmtitle">Sensor scaling, the form of the paper</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#cor:practical-scaling-paper-ii">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000143"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def:no-rec-error">Definition 33</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#def:no-approx-erm">Definition 34</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-measure">Definition 22</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-entropy">Definition 49</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0004.html#def:no-impl-error-obs">Definition 31</a></li>
+          
+          <li><a href="sect0004.html#def:no-block-sample">Definition 21</a></li>
+          
+          <li><a href="sect0004.html#def:no-practical-depth">Definition 51</a></li>
+          
+          <li><a href="sect0004.html#def:no-obs-param-covering">Definition 48</a></li>
+          
+          <li><a href="sect0004.html#def:no-uniformly-separable">Definition 37</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral-obs">Definition 50</a></li>
+          
+          <li><a href="sect0004.html#def:no-entropy-integral">Definition 43</a></li>
+          
+          <li><a href="sect0006.html#lem:no-confidence-term">Theorem 73</a></li>
+          
+          <li><a href="sect0007.html#cor:practical-scaling">Theorem 101</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.cor_practical_scaling_ii_paper" class="lean_decl">NeuralOperator.cor_practical_scaling_ii_paper</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume the setting of Theorem&#160;<a href="sect0006.html#thm:generalization">80</a>. Suppose that the finite-observation entropy integral satisfies \(\mathcal I_{\Omega ,m}\le C_I m^\alpha \) for some \(C_I{\gt}0\) and \(\alpha \ge 0\), and that \(\varepsilon _{\rm rec}^2(m)\le C_{\rm rec}^2m^{-2\beta }\) for some \(\beta {\gt}0\). Let \(\ell _n:=\left\lceil \log n/(4|\log \delta |)\right\rceil \). If \(m_n\asymp n^{1/(2(2\beta +\alpha ))}\), then the finite-observation bound with \(m=m_n\) and \(\ell =\ell _n\) takes the form </p>
+<div class="displaymath" id="a0000000144">
+  \[  L_{m_n}[\widehat\Gamma _{m_n,\ell _n}]\le \varepsilon _{\rm imp}^{m_n} +C\left(n^{-\beta /(2\beta +\alpha )}+M^2\sqrt{\frac{\log (2/\zeta )}{n}}\right),  \]
+</div>
+<p> where the constant \(C\) may depend on \(M,C_S,\delta ,C_{\rm rec},C_I\), but not on \(n\). </p>
+<p><em>Formalization.</em> The role of \(C\) is played, in both terms, by </p>
+<div class="displaymath" id="a0000000145">
+  \[  C=16+\frac{2M^2}{(1-\delta )^2}+\frac{2C_S^2C_{\rm rec}^2c_1^{-2\beta }}{(1-\delta )^2} +192MC_Ic_2^{\alpha },  \]
+</div>
+<p> where \(m_n\asymp n^{1/(2(2\beta +\alpha ))}\) is \(c_1n^{1/(2(2\beta +\alpha ))}\le m\le c_2n^{1/(2(2\beta +\alpha ))}\) with \(c_1{\gt}0\): the constant depends also on \(c_1,c_2,\alpha ,\beta \). The statement is for one \(m\) and one \(n\). The hypotheses are those of the formal Corollary <a href="sect0007.html#cor:practical-scaling">101</a> (finite observations); the bound holds, with the additional term \(\eta \), for every sample of a measurable event of probability at least \(1-\zeta \) and every \(\eta \)-approximate empirical risk minimizer. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000143">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Take the event of Corollary <a href="sect0007.html#cor:practical-scaling">101</a> (finite observations) for the depth \(\ell _n\): on it, \(L_m[\widehat\Gamma _{m,\ell _n}]\le \varepsilon _{\rm imp}^m+C_0n^{-\beta /(2\beta +\alpha )} +16M^2\sqrt{\frac{\log (4/\zeta )}{2n}}+\eta \) with \(C_0=\frac{2M^2}{(1-\delta )^2}+\frac{2C_S^2C_{\rm rec}^2c_1^{-2\beta }}{(1-\delta )^2} +192MC_Ic_2^\alpha \). </p>
+<p>Step 2. \(C_0\ge 0\): \(c_2\ge 0\) because \(0{\lt}c_1n^{1/(2(2\beta +\alpha ))}\le m\le c_2n^{1/(2(2\beta +\alpha ))}\), and \(C_I\ge 0\) because \(0\le \mathcal I_{\Omega ,m}\le C_Im^\alpha \) with \(m{\gt}0\). </p>
+<p>Step 3. With \(C=16+C_0\), \(r=n^{-\beta /(2\beta +\alpha )}\ge 0\) and \(\sqrt{\log (4/\zeta )/(2n)}\le \sqrt{\log (2/\zeta )/n}\) (Lemma <a href="sect0006.html#lem:no-confidence-term">73</a>): \(C_0r+16M^2\sqrt{\log (4/\zeta )/(2n)}\le C\bigl(r+M^2\sqrt{\log (2/\zeta )/n}\bigr)\). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0006.html" title="Generalization error bounds"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0002.html" title="Generalization error bounds for Picard-type operator learning"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0008.html" title="Long-time prediction by local rollout"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Semilinear equations and the Picard assumption</title>
+<link rel="next" href="sect0010.html" title="The semilinear heat equation on the torus" />
+<link rel="prev" href="sect0008.html" title="Long-time prediction by local rollout" />
+<link rel="up" href="sect0002.html" title="Generalization error bounds for Picard-type operator learning" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Generalization Error Bounds for Neural Operator</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class=" active">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Generalization error bounds for Picard-type operator learning</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Abstract Picard systems</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Risks, samples and Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Picard truncation and reconstruction errors</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Generalization error bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Entropy integrals and the practical scaling</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Long-time prediction by local rollout</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Semilinear equations and the Picard assumption</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">The semilinear heat equation on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">The Picard-type Fourier neural operator on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">The Fourier truncation rate and the choice of parameters</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
+ </li>
+<li class="">
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000010">8 Semilinear equations and the Picard assumption</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="eq:picard-map-omega">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">121</span>
+    <span class="definition_thmtitle">Semilinear Picard map</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#eq:picard-map-omega">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0021.html#def:tm-picard-ball">Definition 459</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.semilinearPicardMap" class="lean_decl">NeuralOperator.semilinearPicardMap</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    For \(\omega =(A,F)\in \Omega _{\rm eq}\) and \(u_0\in U_{0,R}\), define the Picard map \(\mathcal T_{\omega ,u_0}\) by </p>
+<div class="displaymath" id="a0000000155">
+  \[  \mathcal T_{\omega ,u_0}[v](t):=S_A(t)u_0+\int _0^t S_A(t-\tau )F(v(\tau ))\, d\tau ,  \]
+</div>
+<p> where \(S_A(t)\) is the semigroup generated by \(A\) and \(F(v(\tau ))\) is the function \(x\mapsto F(v(\tau )(x))\). </p>
+<p><em>Formalization.</em> \(S_A\) is a family \(S:\mathbb R\to \mathcal L(C(X))\) of bounded operators on \(C(X,\mathbb R)\), \(F:\mathbb R\to \mathbb R\), and the map is defined on the ball \(U_M\) with values in \(U_M\). The definition is total: if the right-hand side is not a continuous function of \(t\) with sup norm at most \(M\), the value is a junk value; under the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">123</a> this does not happen. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-semilinear-class">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">122</span>
+    <span class="definition_thmtitle">Hypotheses of Proposition B.1</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#def:no-semilinear-class">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.IsSemilinearClass" class="lean_decl">NeuralOperator.IsSemilinearClass</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let \(\Omega _{\rm eq}\) be a class of equations \(\omega =(S_\omega ,F_\omega )\), and let \(R\in \mathbb R\), \(M,T\ge 0\), \(C,L\ge 0\) and \(0\le \delta {\lt}1\). The class satisfies the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">123</a> if </p>
+<ul class="itemize">
+  <li><p>for every \(\omega \), \((S_\omega (t))_t\) is a family of bounded operators on \(C(X,\mathbb R)\) with \(\| S_\omega (t)\| \le C\) for \(0\le t\le T\) which is strongly continuous on \([0,T]\) (the paper: the restriction of \(S_A(t)\) to \(C_b(D):=C(D)\cap L^\infty (D)\) is a \(C_0\)-semigroup on \(C_b(D)\), and \(C_{\mathcal A}(T):=\sup _{A\in \mathcal A}\sup _{0{\lt}t\le T} \| S_A(t)\| _{L^\infty (D)\to L^\infty (D)}{\lt}\infty \)); </p>
+</li>
+  <li><p>for every \(\omega \), \(F_\omega :\mathbb R\to \mathbb R\), \(F_\omega (0)=0\) and \({\rm Lip}_{[-M,M]}(F_\omega )\le L\) (the paper: \(L_{\mathcal F}(M):=\sup _{F\in \mathcal F}{\rm Lip}_{[-M,M]}(F){\lt}\infty \)); </p>
+</li>
+  <li><p>\(C R+T\, C\, L\, M\le M\) and \(T\, C\, L\le \delta \). </p>
+</li>
+</ul>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:ass_app">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">123</span>
+    <span class="theorem_thmtitle">A sufficient condition for Assumption 3.1</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#prop:ass_app">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000156"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0021.html#def:tm-picard-map">Definition 458</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-concrete">Definition 15</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0003.html#def:no-point-eval">Definition 13</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-superposition-lipschitz">Theorem 472</a></li>
+          
+          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-picard-self-map">Theorem 465</a></li>
+          
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-superposition-zero">Theorem 471</a></li>
+          
+          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-picard-self-map">Theorem 465</a></li>
+          
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-superposition-zero">Theorem 471</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-superposition-apply">Theorem 470</a></li>
+          
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          
+          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-superposition-zero">Theorem 471</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0021.html#def:tm-picard-ball">Definition 459</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-picard-ball-lipschitz">Theorem 466</a></li>
+          
+          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-superposition-zero">Theorem 471</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-picard-ball-init">Theorem 467</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.IsSemilinearClass.lipschitzOnWith_superposition" class="lean_decl">NeuralOperator.IsSemilinearClass.lipschitzOnWith_superposition</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.semilinearPicardMap_coe" class="lean_decl">NeuralOperator.semilinearPicardMap_coe</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.semilinearPicardMap_apply" class="lean_decl">NeuralOperator.semilinearPicardMap_apply</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.superposition_solutionSpace_apply" class="lean_decl">NeuralOperator.superposition_solutionSpace_apply</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.prop_ass_app_contraction" class="lean_decl">NeuralOperator.prop_ass_app_contraction</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.prop_ass_app_init" class="lean_decl">NeuralOperator.prop_ass_app_init</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.semilinearPicardSystem" class="lean_decl">NeuralOperator.semilinearPicardSystem</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.prop_ass_app" class="lean_decl">NeuralOperator.prop_ass_app</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    (Superposition.) Under the hypotheses of the proposition, \(f\mapsto F_\omega \circ f\) is \(L\)-Lipschitz on the ball \(\{ f\in C(X):\| f\| _\infty \le M\} \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000156">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-carrier-norm-le">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">124</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:no-carrier-norm-le">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000157"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.InitialData.norm_le" class="lean_decl">NeuralOperator.InitialData.norm_le</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.SolutionSpace.norm_le" class="lean_decl">NeuralOperator.SolutionSpace.norm_le</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.SolutionSpace.norm_apply_le" class="lean_decl">NeuralOperator.SolutionSpace.norm_apply_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(u_0\in U_{0,R}\), \(\| u_0\| _{L^\infty }\le R\). For \(u\in U_M\), \(\| u\| _{L^\infty (Q_T)}\le M\) and \(\| u(t)\| _{L^\infty }\le M\) for every \(t\in [0,T]\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000157">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-semilinear-mild">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">125</span>
+    <span class="theorem_thmtitle">The solution operator gives mild solutions</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:no-semilinear-mild">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000158"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0009.html#prop:ass_app">Theorem 123</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0009.html#prop:ass_app">Theorem 123</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0003.html#prop:LWP">Theorem 16</a></li>
+          
+          <li><a href="sect0009.html#prop:ass_app">Theorem 123</a></li>
+          
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#prop:LWP">Theorem 16</a></li>
+          
+          <li><a href="sect0009.html#prop:ass_app">Theorem 123</a></li>
+          
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.semilinear_solution_mild" class="lean_decl">NeuralOperator.semilinear_solution_mild</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.semilinear_solution_unique" class="lean_decl">NeuralOperator.semilinear_solution_unique</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Under the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">123</a>, for every \(\omega \) and \(u_0\in U_{0,R}\) the function \(u:=\mathcal G_\omega (u_0)\in U_M\) satisfies the mild formulation </p>
+<div class="displaymath" id="a0000000159">
+  \[  u(t) = S_\omega (t) u_0 + \int _0^t S_\omega (t-\tau ) F_\omega (u(\tau ))\,  d\tau , \qquad t\in [0,T],  \]
+</div>
+<p> and it is the only element of \(U_M\) with this property. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000158">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> \(\mathcal G_\omega (u_0)\) is the fixed point of \(\mathcal T_{\omega ,u_0}\) (Proposition <a href="sect0003.html#prop:LWP">16</a> (i)); apply the Duhamel form of the Picard map to it. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-semilinear-param">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">126</span>
+    <span class="theorem_thmtitle">Dependence of the Picard map on the nonlinearity</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:no-semilinear-param">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000160"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0009.html#prop:ass_app">Theorem 123</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-picard-ball-nonlin">Theorem 468</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-superposition-sub">Theorem 473</a></li>
+          
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          
+          <li><a href="sect0009.html#prop:ass_app">Theorem 123</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-superposition-zero">Theorem 471</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.dist_semilinearPicardMap_nonlin_le" class="lean_decl">NeuralOperator.dist_semilinearPicardMap_nonlin_le</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.paramEDist_semilinear_le" class="lean_decl">NeuralOperator.paramEDist_semilinear_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Under the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">123</a>, let \(\omega ,\omega '\) have the same linear part \(S_\omega =S_{\omega '}\) and \(|F_\omega (r)-F_{\omega '}(r)|\le \eta \) for \(r\in [-M,M]\). Then for all \(u_0\in U_{0,R}\) and \(u\in U_M\), \(\| \mathcal T_{\omega ,u_0}[u]-\mathcal T_{\omega ',u_0}[u]\| _{L^\infty (Q_T)}\le T\, C\, \eta \): the initial-data terms cancel. Consequently \(d_\Omega (\omega ,\omega ')\le T\, C\, \| F_\omega -F_{\omega '}\| _{L^\infty ([-M,M])}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000160">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The difference is \(\int _0^tS_\omega (t-\tau )\bigl(F_\omega (u(\tau ))-F_{\omega '}(u(\tau ))\bigr)d\tau \), and \(\| F_\omega (f)-F_{\omega '}(f)\| _\infty \le \eta \) for \(\| f\| _\infty \le M\); apply the dependence of the Picard map on the nonlinearity on the ball. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="rem:B:common-local-time">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">127</span>
+    <span class="theorem_thmtitle">Choice of a common local time</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#rem:B:common-local-time">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000161"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.rem_common_local_time" class="lean_decl">NeuralOperator.rem_common_local_time</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Fix \(R,M{\gt}0\) and \(\delta \in (0,1)\). Suppose that </p>
+<div class="displaymath" id="a0000000162">
+  \[  C_{\mathcal A}(T_0)\leq C_S,\quad L_{\mathcal F}(M)\leq L,\quad C_SR{\lt}M  \]
+</div>
+<p> for some \(T_0,C_S,L{\gt}0\). Then the conditions \(C_{\mathcal A}(T)R+TC_{\mathcal A}(T)L_{\mathcal F}(M)M\le M\) and \(TC_{\mathcal A}(T)L_{\mathcal F}(M)\le \delta \) of Proposition <a href="sect0009.html#prop:ass_app">123</a> hold whenever </p>
+<div class="displaymath" id="a0000000163">
+  \[  0{\lt}T\leq \min \left\{ T_0,\, \frac{M-C_SR}{C_SLM},\, \frac{\delta }{C_SL}\right\} .  \]
+</div>
+<p> Thus, these common bounds give a common local time for all equations in the class. If \(L_{\mathcal F}(M)=0\), any \(0{\lt}T\leq T_0\) is allowed. If the semigroups are \(L^\infty \)-contractive, we can take \(C_S=1\), so the condition \(C_SR{\lt}M\) becomes \(R{\lt}M\). </p>
+<p><em>Formalization.</em> For real numbers \(C_S,L,M{\gt}0\), \(\delta {\gt}0\) and \(R\) with \(C_SR{\lt}M\): the minimum of \((M-C_SR)/(C_SLM)\) and \(\delta /(C_SL)\) is positive, and every real \(T\) below it satisfies \(C_SR+TC_SLM\le M\) and \(TC_SL\le \delta \). These are the conditions of the formal Proposition <a href="sect0009.html#prop:ass_app">123</a>, which is stated with upper bounds \(C\), \(L\) in place of \(C_{\mathcal A}(T)\), \(L_{\mathcal F}(M)\); the bound \(T\le T_0\) is used only for \(C_{\mathcal A}(T)\le C_{\mathcal A}(T_0)\) (Corollary <a href="sect0009.html#cor:no-common-local-time-class">129</a>). The positivity of \(C_S\), \(L\) and \(M\) excludes a division by zero; the case \(L=0\) is Lemma <a href="sect0009.html#lem:no-common-local-time-zero">128</a>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000161">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1. Both quotients are positive, because \(M-C_SR{\gt}0\), \(\delta {\gt}0\) and \(C_S,L,M{\gt}0\). </p>
+<p>Step 2. \(T\le (M-C_SR)/(C_SLM)\) gives \(TC_SLM\le M-C_SR\). </p>
+<p>Step 3. \(T\le \delta /(C_SL)\) gives \(TC_SL\le \delta \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-common-local-time-zero">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">128</span>
+    <span class="theorem_thmtitle">Common local time, the case \(L=0\)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:no-common-local-time-zero">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000164"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.rem_common_local_time_zero" class="lean_decl">NeuralOperator.rem_common_local_time_zero</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   If \(L_{\mathcal F}(M)=0\), any \(0{\lt}T\leq T_0\) is allowed. </p>
+<p><em>Formalization.</em> If \(C_SR\le M\) and \(\delta \ge 0\), then for \(L=0\) and every real \(T\), \(C_SR+TC_SLM\le M\) and \(TC_SL\le \delta \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000164">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Both terms with the factor \(L=0\) vanish. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="cor:no-common-local-time-class">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">129</span>
+    <span class="theorem_thmtitle">The equation class of a common local time</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#cor:no-common-local-time-class">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000165"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          
+          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          
+          <li><a href="sect0009.html#rem:B:common-local-time">Theorem 127</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.IsSemilinearClass.of_common_local_time" class="lean_decl">NeuralOperator.IsSemilinearClass.of_common_local_time</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(T_0\in \mathbb R\), \(C,L{\gt}0\), \(M{\gt}0\), \(R\) with \(CR{\lt}M\) and \(0{\lt}\delta {\lt}1\). Assume that every \((S_\omega (t))_t\) is a family of bounded operators on \(C(X,\mathbb R)\) that is bounded by \(C\) and strongly continuous on \([0,T_0]\), and that every \(F_\omega \) satisfies \(F_\omega (0)=0\) and \({\rm Lip}_{[-M,M]}(F_\omega )\le L\). Then for every </p>
+<div class="displaymath" id="a0000000166">
+  \[  0\le T\le \min \left\{ T_0,\, \frac{M-CR}{CLM},\, \frac{\delta }{CL}\right\}   \]
+</div>
+<p> the class satisfies the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">123</a> with the constants \(T\), \(R\), \(M\), \(C\), \(L\), \(\delta \); in particular it is an abstract Picard system with \(C_S=C\). The bound on \(T\) is positive (Remark <a href="sect0009.html#rem:B:common-local-time">127</a>). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000165">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The two conditions on \(T\) are Remark <a href="sect0009.html#rem:B:common-local-time">127</a>; boundedness and strong continuity on \([0,T_0]\) restrict to \([0,T]\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-eval-continuous">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">130</span>
+    <span class="theorem_thmtitle">Joint continuity of the point evaluation</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:no-eval-continuous">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000167"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-point-eval">Definition 13</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.SolutionSpace.continuous_eval" class="lean_decl">NeuralOperator.SolutionSpace.continuous_eval</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    The map \(U_M\times Q_T\to \mathbb R\), \((u,(x,t))\mapsto u(t)(x)\), is continuous (\(U_M\) with the sup norm). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000167">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The evaluation maps \(C([0,T];C(X))\times [0,T]\to C(X)\) and \(C(X)\times X\to \mathbb R\) are continuous because \([0,T]\) and \(X\) are compact (Mathlib: ‘ContinuousEval.continuous_eval‘); compose them. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-picard-model-continuous">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">131</span>
+    <span class="theorem_thmtitle">Joint continuity of the Picard models</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:no-picard-model-continuous">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000168"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-point-eval">Definition 13</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0003.html#def:no-point-eval">Definition 13</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0009.html#lem:no-eval-continuous">Theorem 130</a></li>
+          
+          <li><a href="sect0006.html#lem:no-picard-init-lipschitz">Theorem 58</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0003.html#prop:LWP">Theorem 16</a></li>
+          
+          <li><a href="sect0009.html#lem:no-eval-continuous">Theorem 130</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.continuous_uncurry_b" class="lean_decl">NeuralOperator.continuous_uncurry_b</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.continuous_uncurry_solutionEval" class="lean_decl">NeuralOperator.continuous_uncurry_solutionEval</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(\mathcal T\) be a Picard system on the concrete carrier \((U_{0,R},U_M,Q_T)\) with the point evaluation. Then for every \(\omega \) and \(\ell \) the function \((u_0,z)\mapsto b_{\omega ,\ell }(u_0,z)=(\mathcal T^{[\ell ]}_{\omega ,u_0}[0])(z)\) is continuous on \(U_{0,R}\times Q_T\), and so is \((u_0,z)\mapsto \mathcal G_\omega (u_0)(z)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000168">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> \(u_0\mapsto \mathcal T^{[\ell ]}_{\omega ,u_0}[0]\) is Lipschitz from \(U_{0,R}\) to \(U_M\) (Lemma <a href="sect0006.html#lem:no-picard-init-lipschitz">58</a>), hence continuous; compose with the jointly continuous point evaluation. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-picard-model-measurable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">132</span>
+    <span class="theorem_thmtitle">Joint measurability of the Picard models</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:no-picard-model-measurable">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000169"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-point-eval">Definition 13</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0003.html#def:no-point-eval">Definition 13</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0009.html#lem:no-picard-model-continuous">Theorem 131</a></li>
+          
+          <li><a href="sect0009.html#lem:no-picard-model-continuous">Theorem 131</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.measurable_uncurry_b" class="lean_decl">NeuralOperator.measurable_uncurry_b</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.measurable_uncurry_solutionEval" class="lean_decl">NeuralOperator.measurable_uncurry_solutionEval</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(X\) be a second-countable compact space with its Borel \(\sigma \)-algebra, \(U_{0,R}\subset C(X)\) with the Borel \(\sigma \)-algebra of the sup norm, and \(Q_T=X\times [0,T]\) with the product (Borel) \(\sigma \)-algebra. For a Picard system on \((U_{0,R},U_M,Q_T)\) with the point evaluation, the functions \((u_0,z)\mapsto b_{\omega ,\ell }(u_0,z)\) and \((u_0,z)\mapsto \mathcal G_\omega (u_0)(z)\) are measurable on \(U_{0,R}\times Q_T\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000169">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0008.html" title="Long-time prediction by local rollout"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0002.html" title="Generalization error bounds for Picard-type operator learning"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0010.html" title="The semilinear heat equation on the torus"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Long-time rollout of the Picard-type Fourier neural operator</title>
+<link rel="next" href="sect0014.html" title="Long-time prediction with learned solution operators" />
+<link rel="prev" href="sect0012.html" title="The Fourier truncation rate and the choice of parameters" />
+<link rel="up" href="sect0002.html" title="Generalization error bounds for Picard-type operator learning" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Generalization Error Bounds for Neural Operator</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class=" active">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Generalization error bounds for Picard-type operator learning</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Abstract Picard systems</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Risks, samples and Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Picard truncation and reconstruction errors</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Generalization error bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Entropy integrals and the practical scaling</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Long-time prediction by local rollout</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Semilinear equations and the Picard assumption</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">The semilinear heat equation on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">The Picard-type Fourier neural operator on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">The Fourier truncation rate and the choice of parameters</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
+ </li>
+<li class="">
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000014">12 Long-time rollout of the Picard-type Fourier neural operator</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-torus-rollout-trace">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">237</span>
+    <span class="definition_thmtitle">Terminal trace and clipping on the torus</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#def:no-torus-rollout-trace">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-terminal-trace-concrete">Definition 116</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.torusTrace" class="lean_decl">NeuralOperator.Torus.torusTrace</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.torusTrace_ψ" class="lean_decl">NeuralOperator.Torus.torusTrace_ψ</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.torusTrace_incl" class="lean_decl">NeuralOperator.Torus.torusTrace_incl</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.torusTrace_clip_apply" class="lean_decl">NeuralOperator.Torus.torusTrace_clip_apply</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.torusTrace_Lψ" class="lean_decl">NeuralOperator.Torus.torusTrace_Lψ</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.trueTransition_eq" class="lean_decl">NeuralOperator.Torus.trueTransition_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    The terminal trace map </p>
+<div class="displaymath" id="a0000000341">
+  \[  \psi :U_M\to C(\mathbb T^d),\quad \psi (u):=u(T),  \]
+</div>
+<p> and the pointwise clipping map \(\mathcal P_R:C(\mathbb T^d)\to U_{0,R}\), </p>
+<div class="displaymath" id="a0000000342">
+  \[  (\mathcal P_Rf)(x):=\max \{ -R,\min \{ f(x),R\} \}  .  \]
+</div>
+<p> The exact local time-\(T\) transition is \(\Phi _\ast :=\psi \circ \mathcal G_\ast \), with \(\mathcal G_\ast =\mathcal G_{F_\ast }\), \(F_\ast \in \mathcal F_{M,L}\). </p>
+<p><em>Formalization.</em> Under <a href="sect0010.html#key_para" class="eqref">136</a> (which gives \(T\ge 0\) and \(R\ge 0\)), this is the terminal trace of Section 6 on the carrier \((U_{0,R},U_M)=(\{ u_0\in C(\mathbb T^d):\| u_0\| \le R\} , \{ u\in C([0,T];C(\mathbb T^d)):\| u\| \le M\} )\) with ambient space \(C(\mathbb T^d)\) and \(L_\psi =1\). The objects \(\Phi _\ast \), \(U_0^{[\kappa ]}\), \(v_j\), \(\widehat v_j\), \(L_j^{\rm block}\), \(\mathcal V_\kappa \) and \(\varepsilon _{\rm loc}^{[\kappa ]}\) of the torus are those of Section 6 for the torus Picard system and this terminal trace. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:F:approx-rollout-transition">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">238</span>
+    <span class="theorem_thmtitle">Approximate rollout transition of the Picard-type FNO</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#eq:F:approx-rollout-transition">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000343"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-transition">Definition 109</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.learnedTransition_apply" class="lean_decl">NeuralOperator.Torus.learnedTransition_apply</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    The approximate rollout transition induced by the Picard-type FNO is </p>
+<div class="displaymath" id="a0000000344">
+  \[  \widehat\Phi ^{\rm FNO}_{N,\ell ,\eta } :=\mathcal P_R\circ \psi \circ \widehat\Gamma ^{\rm FNO}_{N,\ell ,\eta },  \]
+</div>
+<p> and the approximate states are \(\widehat v_0:=u_0\), \(\widehat v_{j+1}:=\widehat\Phi ^{\rm FNO}_{N,\ell ,\eta }(\widehat v_j)\). The clipping is used only to keep the next input state inside \(U_{0,R}\). It is not an output clipping layer in the local Picard-type FNO; the local FNO itself is already \(U_M\)-valued by <a href="sect0011.html#eq:F:approx-picard-self-map" class="eqref">176</a>. </p>
+<p><em>Formalization.</em> For every local model \(\widehat\Gamma :U_{0,R}\to U_M\) the approximate transition of Section 6 with the terminal trace of the torus is \(\widehat\Phi (v)(x)=\max \{ -R,\min \{ \widehat\Gamma (v)(T)(x),R\} \} \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000343">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:F:terminal-trace-lipschitz">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">239</span>
+    <span class="theorem_thmtitle">The terminal trace is \(1\)-Lipschitz</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#eq:F:terminal-trace-lipschitz">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000345"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.dist_torusTrace_ψ_le" class="lean_decl">NeuralOperator.Torus.dist_torusTrace_ψ_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    The terminal trace map \(\psi :U_M\to C(\mathbb T^d)\), \(\psi (u):=u(T)\), is \(1\)-Lipschitz with respect to the \(L^\infty \) norms: </p>
+<div class="displaymath" id="a0000000346">
+  \[  \| \psi (u)-\psi (v)\| _{L^\infty (\mathbb T^d)}\le \| u-v\| _{L^\infty (Q_T)} .  \]
+</div>
+<p> Thus, in the notation of Theorem <a href="sect0008.html#thm:blockwise-long-time">120</a>, we have \(L_\psi =1\) and \(C_S=1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000345">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> \(\psi (u)-\psi (v)\) is the value at \(t=T\) of \(u-v\), and the sup norm over \([0,T]\) dominates the norm of each value. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:F:torus-solution-lipschitz-for-rollout">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">240</span>
+    <span class="theorem_thmtitle">Lipschitz continuity of the torus solution operator</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#eq:F:torus-solution-lipschitz-for-rollout">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000347"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0003.html#prop:LWP">Theorem 16</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.dist_solution_le" class="lean_decl">NeuralOperator.Torus.dist_solution_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume <a href="sect0010.html#key_para" class="eqref">136</a>. By <a href="sect0010.html#eq:F:initial-data-lipschitz" class="eqref">143</a>, the local solution operator satisfies </p>
+<div class="displaymath" id="a0000000348">
+  \[  \| \mathcal G_\ast (u_0)-\mathcal G_\ast (v_0)\| _{L^\infty (Q_T)} \le \frac1{1-\delta }\| u_0-v_0\| _{L^\infty (\mathbb T^d)}  \]
+</div>
+<p> for all \(u_0,v_0\in U_{0,R}\). This is the continuous dependence on the initial data of Proposition <a href="sect0003.html#prop:LWP">16</a> with \(C_S=1\). </p>
+<p><em>Formalization.</em> For \(\mathcal G_F\) with any \(F\in \mathcal F_{M,L}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000347">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Proposition <a href="sect0003.html#prop:LWP">16</a> (i) for the torus Picard system, whose constants are \(\delta \) and \(C_S=1\) (Proposition <a href="sect0010.html#prop:torus-contraction">142</a>). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-torus-rollout-factor">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">241</span>
+    <span class="theorem_thmtitle">Stability factor on the torus</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#lem:no-torus-rollout-factor">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000349"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.rolloutFactor_eq" class="lean_decl">NeuralOperator.Torus.rolloutFactor_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    On the torus \(L_\psi =1\) by <a href="sect0013.html#eq:F:terminal-trace-lipschitz" class="eqref">239</a> and \(C_S=1\). Hence the stability factor in Theorem <a href="sect0008.html#thm:blockwise-long-time">120</a> becomes </p>
+<div class="displaymath" id="a0000000350">
+  \[  L_\psi \frac{C_S}{1-\delta }=\frac1{1-\delta }.  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000349">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-torus-rollout-continuous">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">242</span>
+    <span class="theorem_thmtitle">Continuity of the exact rollout</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#lem:no-torus-rollout-continuous">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000351"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0013.html#eq:F:torus-solution-lipschitz-for-rollout">Theorem 240</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.continuous_solution" class="lean_decl">NeuralOperator.Torus.continuous_solution</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.continuous_trueTransition" class="lean_decl">NeuralOperator.Torus.continuous_trueTransition</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.continuous_trueState" class="lean_decl">NeuralOperator.Torus.continuous_trueState</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    (Solution operator.) Assume <a href="sect0010.html#key_para" class="eqref">136</a>. For \(F\in \mathcal F_{M,L}\), \(\mathcal G_F:U_{0,R}\to U_M\) is continuous (sup norms). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000351">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> \(\mathcal G_F\) is \(\frac1{1-\delta }\)-Lipschitz (<a href="sect0013.html#eq:F:torus-solution-lipschitz-for-rollout" class="eqref">240</a>). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-torus-rollout-admissible">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">243</span>
+    <span class="theorem_thmtitle">Measurability of the admissible set</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#lem:no-torus-rollout-admissible">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000352"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0013.html#lem:no-torus-rollout-continuous">Theorem 242</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.mem_admissibleSet_iff" class="lean_decl">NeuralOperator.Torus.mem_admissibleSet_iff</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.isClosed_setOf_norm_trueTransition_le" class="lean_decl">NeuralOperator.Torus.isClosed_setOf_norm_trueTransition_le</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.admissibleSet_eq_inter" class="lean_decl">NeuralOperator.Torus.admissibleSet_eq_inter</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.measurableSet_admissibleSet" class="lean_decl">NeuralOperator.Torus.measurableSet_admissibleSet</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.isClosed_admissibleSet" class="lean_decl">NeuralOperator.Torus.isClosed_admissibleSet</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    (Membership.) For \(U_0\subset U_{0,R}\) and \(\kappa \in \mathbb N\), \(u_0\in U_0^{[\kappa ]}\) if and only if \(u_0\in U_0\) and \(\| \Phi _\ast (v_j(u_0))\| _{L^\infty (\mathbb T^d)}\le R\) for \(j=0,\ldots ,\kappa -1\); that is, \(\Phi _\ast ^j(u_0)\in U_{0,R}\) for \(j=0,\ldots ,\kappa \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000352">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-torus-rollout-local-error">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">244</span>
+    <span class="theorem_thmtitle">The local error is finite on the torus</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#lem:no-torus-rollout-local-error">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000353"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0008.html#local_error">Definition 114</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0008.html#local_error">Definition 114</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0008.html#local_error">Definition 114</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.dist_solutionSpace_le" class="lean_decl">NeuralOperator.Torus.dist_solutionSpace_le</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.localError_le" class="lean_decl">NeuralOperator.Torus.localError_le</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.localError_ne_top" class="lean_decl">NeuralOperator.Torus.localError_ne_top</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.dist_le_localError" class="lean_decl">NeuralOperator.Torus.dist_le_localError</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    (Diameter.) \(\| u-v\| _{L^\infty (Q_T)}\le 2M\) for \(u,v\in U_M\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000353">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-torus-rollout-measurable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">245</span>
+    <span class="theorem_thmtitle">Measurability of the integrand of the block-wise risk</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#lem:no-torus-rollout-measurable">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000354"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-state">Definition 110</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-state">Definition 110</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-cond">Definition 111</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-state">Definition 110</a></li>
+          
+          <li><a href="sect0011.html#PFNO">Definition 160</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0021.html#def:tm-shallow-relu">Definition 378</a></li>
+          
+          <li><a href="sect0011.html#def:no-relu-class">Definition 156</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0003.html#def:no-point-eval">Definition 13</a></li>
+          
+          <li><a href="sect0013.html#lem:no-torus-rollout-continuous">Theorem 242</a></li>
+          
+          <li><a href="sect0009.html#lem:no-eval-continuous">Theorem 130</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0011.html#lem:no-fno-continuous">Theorem 182</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.measurable_learnedState" class="lean_decl">NeuralOperator.Torus.measurable_learnedState</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.measurable_blockIntegrand" class="lean_decl">NeuralOperator.Torus.measurable_blockIntegrand</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.integrable_blockIntegrand" class="lean_decl">NeuralOperator.Torus.integrable_blockIntegrand</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.continuous_fno" class="lean_decl">NeuralOperator.Torus.continuous_fno</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    (Approximate states.) If \(\widehat\Gamma :U_{0,R}\to U_M\) is Borel measurable, then \(u_0\mapsto \widehat v_j(u_0)\) is Borel measurable for every \(j\): \(\widehat\Phi =\mathcal P_R\circ \psi \circ \widehat\Gamma \) with \(\mathcal P_R\circ \psi \) continuous. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000354">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-torus-rollout-pointwise">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">246</span>
+    <span class="theorem_thmtitle">Prediction error on a block, on the torus</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#lem:no-torus-rollout-pointwise">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000355"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-state">Definition 110</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0013.html#lem:no-torus-rollout-factor">Theorem 241</a></li>
+          
+          <li><a href="sect0008.html#lem:no-rollout-pointwise">Theorem 119</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.dist_rollout_torus_le" class="lean_decl">NeuralOperator.Torus.dist_rollout_torus_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume <a href="sect0010.html#key_para" class="eqref">136</a>, let \(F_\ast \in \mathcal F_{M,L}\), \(\widehat\Gamma :U_{0,R}\to U_M\), and let \(\varepsilon \) bound \(\| \widehat\Gamma (v)-\mathcal G_\ast (v)\| _{L^\infty (Q_T)}\) for \(v\in \mathcal V_\kappa (\widehat\Gamma )\). Then for \(u_0\in U_0^{[\kappa ]}\) and \(j=0,\ldots ,\kappa \), </p>
+<div class="displaymath" id="a0000000356">
+  \[  \left\| \widehat\Gamma (\widehat v_j)-\mathcal G_\ast (v_j)\right\| _{L^\infty (Q_T)} \le \varepsilon \sum _{r=0}^{j}\left(\frac1{1-\delta }\right)^r .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000355">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Lemma <a href="sect0008.html#lem:no-rollout-pointwise">119</a> with \(A_G=L_\psi \frac{C_S}{1-\delta } =\frac1{1-\delta }\) (Lemma <a href="sect0013.html#lem:no-torus-rollout-factor">241</a>). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:F:long-time-fno-bound">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">247</span>
+    <span class="theorem_thmtitle">Long-time rollout bound on the torus</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#eq:F:long-time-fno-bound">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000357"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-block-risk">Definition 112</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0008.html#thm:blockwise-long-time">Theorem 120</a></li>
+          
+          <li><a href="sect0013.html#lem:no-torus-rollout-factor">Theorem 241</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0013.html#lem:no-torus-rollout-admissible">Theorem 243</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-learned-state">Definition 110</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-cond">Definition 111</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0013.html#lem:no-torus-rollout-measurable">Theorem 245</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.thm_F_long_time_fno_of_le" class="lean_decl">NeuralOperator.Torus.thm_F_long_time_fno_of_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume <a href="sect0010.html#key_para" class="eqref">136</a>. Let \(F_\ast \in \mathcal F_{M,L}\), \(\mathcal G_\ast =\mathcal G_{F_\ast }\), let \(\Pi \) and \(\mu \) be probability measures on \(U_{0,R}\) and \(Q_T\), \(U_0\subset U_{0,R}\) a Borel set, \(\kappa \in \mathbb N\) with \(\Pi (U_0^{[\kappa ]}){\gt}0\), and \(\widehat\Gamma :U_{0,R}\to U_M\) a Borel measurable local model. If \(\varepsilon \in \mathbb R\) satisfies \(\| \widehat\Gamma (v)-\mathcal G_\ast (v)\| _{L^\infty (Q_T)}\le \varepsilon \) for all \(v\in \mathcal V_\kappa (\widehat\Gamma )\), then for every \(j=0,\ldots ,\kappa -1\), </p>
+<div class="displaymath" id="a0000000358">
+  \[  L_j^{\rm block}\left[\widehat\Gamma \right] \le \left(\sum _{r=0}^j\left(\frac1{1-\delta }\right)^r\right)^2\varepsilon ^2 .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000357">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. This is Theorem <a href="sect0008.html#thm:blockwise-long-time">120</a> applied to the torus Picard system (Assumption <a href="sect0003.html#ass:contraction">1</a> holds by Proposition <a href="sect0010.html#prop:torus-contraction">142</a>) and the terminal trace of the torus. Its hypotheses hold: \(U_0^{[\kappa ]}\) is measurable (Lemma <a href="sect0013.html#lem:no-torus-rollout-admissible">243</a>), and the integrand of \(L_j^{\rm block}\) is measurable (Lemma <a href="sect0013.html#lem:no-torus-rollout-measurable">245</a>). </p>
+<p>Step 2. By <a href="sect0013.html#eq:F:torus-solution-lipschitz-for-rollout" class="eqref">240</a> and <a href="sect0013.html#eq:F:terminal-trace-lipschitz" class="eqref">239</a>, \(C_S=1\) and \(L_\psi =1\), so the stability factor is \(L_\psi \frac{C_S}{1-\delta }=\frac1{1-\delta }\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:F:long-time-fno">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">248</span>
+    <span class="theorem_thmtitle">Long-time rollout of the Picard-type FNO</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#thm:F:long-time-fno">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000359"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0008.html#local_error">Definition 114</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-block-risk">Definition 112</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0011.html#PFNO">Definition 160</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-shallow-relu">Definition 378</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0011.html#def:no-relu-class">Definition 156</a></li>
+          
+          <li><a href="sect0008.html#local_error">Definition 114</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-block-risk">Definition 112</a></li>
+          
+          <li><a href="sect0013.html#eq:F:long-time-fno-bound">Theorem 247</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+          <li><a href="sect0013.html#lem:no-torus-rollout-local-error">Theorem 244</a></li>
+          
+          <li><a href="sect0013.html#lem:no-torus-rollout-measurable">Theorem 245</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.thm_F_long_time_fno" class="lean_decl">NeuralOperator.Torus.thm_F_long_time_fno</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.thm_F_long_time_fno_reluClass" class="lean_decl">NeuralOperator.Torus.thm_F_long_time_fno_reluClass</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Assume the setting of Appendix F.1 (in particular <a href="sect0010.html#key_para" class="eqref">136</a>) and let \(\widehat\Gamma ^{\rm FNO}_{N,\ell ,\eta }:U_{0,R}\to U_M\) be a Picard-type FNO local model. Then, for any \(\kappa \in \mathbb N\) and every \(j=0,\ldots ,\kappa -1\), </p>
+<div class="displaymath" id="a0000000360">
+  \[  L_j^{\rm block}\left[\widehat\Gamma ^{\rm FNO}_{N,\ell ,\eta }\right] \le \left(\sum _{r=0}^j\left(\frac1{1-\delta }\right)^r\right)^2 \left(\varepsilon _{{\rm loc},N,\ell ,\eta }^{[\kappa ]}\right)^2 .  \]
+</div>
+<p> In particular, the rollout step introduces no additional Rademacher complexity term. The block index \(j\) appears only through the deterministic stability factor in <a href="sect0013.html#eq:F:long-time-fno-bound" class="eqref">247</a>. </p>
+<p><em>Formalization.</em> The local model is any Borel measurable map \(\widehat\Gamma :U_{0,R}\to U_M\) (for the Picard-type FNO see the corollary below); \(\mathcal G_\ast =\mathcal G_{F_\ast }\) with \(F_\ast \in \mathcal F_{M,L}\); \(\Pi \) and \(\mu \) are probability measures on \(U_{0,R}\) and \(Q_T\); \(U_0\subset U_{0,R}\) is a Borel set and \(\Pi (U_0^{[\kappa ]}){\gt}0\). The local error \(\varepsilon _{\rm loc}^{[\kappa ]}\) is finite (at most \(2M\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000359">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The local error \(\varepsilon _{\rm loc}^{[\kappa ]}\) is finite on the torus (Lemma <a href="sect0013.html#lem:no-torus-rollout-local-error">244</a>), so it is a real upper bound of \(\| \widehat\Gamma (v)-\mathcal G_\ast (v)\| _{L^\infty (Q_T)}\) on \(\mathcal V_\kappa (\widehat\Gamma )\); apply the bound <a href="sect0013.html#eq:F:long-time-fno-bound" class="eqref">247</a> with \(\varepsilon =\varepsilon _{\rm loc}^{[\kappa ]}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-torus-rollout-zero">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">249</span>
+    <span class="theorem_thmtitle">The zero initial datum is admissible</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#lem:no-torus-rollout-zero">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000361"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-nonlin-extend">Definition 135</a></li>
+          
+          <li><a href="sect0010.html#lem:no-torus-mild">Theorem 148</a></li>
+          
+          <li><a href="sect0021.html#def:tm-heat-semigroup">Definition 497</a></li>
+          
+          <li><a href="sect0021.html#lem:tm-superposition-zero">Theorem 471</a></li>
+          
+          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-transition">Definition 106</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-true-state">Definition 107</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0008.html#def:no-terminal-trace">Definition 105</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.solution_zero" class="lean_decl">NeuralOperator.Torus.solution_zero</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.trueState_zero_datum" class="lean_decl">NeuralOperator.Torus.trueState_zero_datum</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.zero_mem_admissibleSet" class="lean_decl">NeuralOperator.Torus.zero_mem_admissibleSet</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    (Zero solution.) Assume <a href="sect0010.html#key_para" class="eqref">136</a>. For \(F\in \mathcal F_{M,L}\), \(\mathcal G_F(0)=0\), because \(F(0)=0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000361">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The zero function satisfies the mild formulation with \(u_0=0\): \(e^{t\Delta }0+\int _0^te^{(t-\tau )\Delta }F(0)\, d\tau =0\); conclude by uniqueness (Lemma <a href="sect0010.html#lem:no-torus-mild">148</a>). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="rem:F:oracle-long-time-local-error">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">250</span>
+    <span class="theorem_thmtitle">Oracle local-error specialization</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0013.html#rem:F:oracle-long-time-local-error">#</a>
+    
+    <a class="icon proof" href="sect0013.html#a0000000362"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#eq:F:a-N-ell-definition">Definition 166</a></li>
+          
+          <li><a href="sect0011.html#PFNO">Definition 160</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0021.html#def:tm-shallow-relu">Definition 378</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0011.html#eq:F:rho-F-approx">Definition 163</a></li>
+          
+          <li><a href="sect0011.html#PFNO">Definition 160</a></li>
+          
+          <li><a href="sect0011.html#eq:F:a-N-ell-definition">Definition 166</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-shallow-relu">Definition 378</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0011.html#eq:F:rho-F-approx">Definition 163</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0008.html#local_error">Definition 114</a></li>
+          
+          <li><a href="sect0011.html#PFNO">Definition 160</a></li>
+          
+          <li><a href="sect0011.html#eq:F:a-N-ell-definition">Definition 166</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-shallow-relu">Definition 378</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0011.html#eq:F:rho-F-approx">Definition 163</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-block-risk">Definition 112</a></li>
+          
+          <li><a href="sect0011.html#PFNO">Definition 160</a></li>
+          
+          <li><a href="sect0010.html#key_para">Definition 136</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-states">Definition 113</a></li>
+          
+          <li><a href="sect0013.html#def:no-torus-rollout-trace">Definition 237</a></li>
+          
+          <li><a href="sect0021.html#def:tm-shallow-relu">Definition 378</a></li>
+          
+          <li><a href="sect0021.html#def:tm-lipschitz-entropy-class">Definition 424</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+          <li><a href="sect0011.html#eq:F:rho-F-approx">Definition 163</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-admissible">Definition 108</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0010.html#def:no-torus-picard-system">Definition 138</a></li>
+          
+          <li><a href="sect0008.html#def:no-rollout-block-risk">Definition 112</a></li>
+          
+          <li><a href="sect0011.html#eq:F:implementation-sup-error">Theorem 187</a></li>
+          
+          <li><a href="sect0010.html#eq:F:picard-truncation-error">Theorem 147</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0021.html#def:tm-shallow-relu-eval">Definition 379</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0011.html#lem:no-fourier-error-basic">Theorem 185</a></li>
+          
+          <li><a href="sect0013.html#eq:F:long-time-fno-bound">Theorem 247</a></li>
+          
+          <li><a href="sect0011.html#def:no-relu-class">Definition 156</a></li>
+          
+          <li><a href="sect0013.html#lem:no-torus-rollout-measurable">Theorem 245</a></li>
+          
+          <li><a href="sect0011.html#eq:F:a-N-ell-definition">Definition 166</a></li>
+          
+          <li><a href="sect0011.html#eq:F:fourier-error-recursion">Theorem 191</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.dist_fno_solution_le" class="lean_decl">NeuralOperator.Torus.dist_fno_solution_le</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.localError_fno_oracle_le" class="lean_decl">NeuralOperator.Torus.localError_fno_oracle_le</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.blockRisk_fno_oracle_le" class="lean_decl">NeuralOperator.Torus.blockRisk_fno_oracle_le</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.Torus.rem_F_oracle_long_time_local_error" class="lean_decl">NeuralOperator.Torus.rem_F_oracle_long_time_local_error</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    (The sup bound.) Assume <a href="sect0010.html#key_para" class="eqref">136</a>. Let \(F\in \mathcal F_{M,L}\), let the ReLU network \(\rho _F\) satisfy <a href="sect0011.html#eq:F:rho-F-approx" class="eqref">163</a> with \(\eta \), and let \(K\subset U_{0,R}\). Then for all \(\ell \), \(N\) and \(v\in K\), </p>
+<div class="displaymath" id="a0000000363">
+  \[  \left\| \Gamma ^{\rm FNO}_{N,\ell ,\rho _F}(v)-\mathcal G_F(v)\right\| _{L^\infty (Q_T)} \le \frac{M\delta ^\ell }{1-\delta }+\frac{1-\delta ^\ell }{1-\delta }\, T\eta +a_{N,K}(\ell ),  \]
+</div>
+<p> where \(a_{N,K}(\ell )\) is the Fourier truncation error <a href="sect0011.html#eq:F:a-N-ell-definition" class="eqref">166</a> with \(U_0\) replaced by \(K\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000362">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Triangle inequality through the exact Picard iterate \(u^{(\ell )}_{F,v}\): the first term is at most \(\frac{1-\delta ^\ell }{1-\delta }T\eta +a_{N,K}(\ell )\) by <a href="sect0011.html#eq:F:implementation-sup-error" class="eqref">187</a> with \(U_0\) replaced by \(K\), and the second one is the Picard truncation error \(\| u^{(\ell )}_{F,v}-\mathcal G_F(v)\| \le \frac{M\delta ^\ell }{1-\delta }\) (<a href="sect0010.html#eq:F:picard-truncation-error" class="eqref">147</a>, Lemma <a href="sect0005.html#lem:picard_error1">52</a>). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0012.html" title="The Fourier truncation rate and the choice of parameters"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0002.html" title="Generalization error bounds for Picard-type operator learning"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0014.html" title="Long-time prediction with learned solution operators"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

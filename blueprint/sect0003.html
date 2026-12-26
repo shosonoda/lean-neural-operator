@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Abstract Picard systems</title>
+<link rel="next" href="sect0004.html" title="Risks, samples and Rademacher complexity" />
+<link rel="prev" href="sect0002.html" title="Generalization error bounds for Picard-type operator learning" />
+<link rel="up" href="sect0002.html" title="Generalization error bounds for Picard-type operator learning" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Generalization Error Bounds for Neural Operator</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class=" active">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Generalization error bounds for Picard-type operator learning</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class=" active current">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Abstract Picard systems</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Risks, samples and Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Picard truncation and reconstruction errors</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Generalization error bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Entropy integrals and the practical scaling</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Long-time prediction by local rollout</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Semilinear equations and the Picard assumption</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">The semilinear heat equation on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">The Picard-type Fourier neural operator on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">The Fourier truncation rate and the choice of parameters</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
+ </li>
+<li class="">
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000004">2 Abstract Picard systems</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="ass:contraction">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1</span>
+    <span class="definition_thmtitle">Uniform Picard contraction</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#ass:contraction">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem" class="lean_decl">NeuralOperator.PicardSystem</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \(U_{0,R}:=\{ u_0\in C(D):\| u_0\| _{L^\infty (D)}\le R\} \) and \(U_M:=\{ u\in C([0,T]; C(D)):\| u\| _{L^\infty (Q_T)}\le M\} \), and for \(\omega =(A,F)\in \Omega _{\rm eq}\) and \(u_0\in U_{0,R}\) let </p>
+<div class="displaymath" id="a0000000024">
+  \[  \mathcal T_{\omega ,u_0}[v](t):=S_A(t)u_0+\int _0^t S_A(t-\tau )F(v(\tau ))\, d\tau  \]
+</div>
+<p> be the Picard map. There exist \(R,M,T,C_S{\gt}0\) and \(\delta \in (0,1)\) such that, for any \(\omega =(A,F)\in \Omega _{\rm eq}\) and \(u_0\in U_{0,R}\), the conditions (a) and (b) hold: </p>
+<ol class="enumerate">
+  <li><p>The map \(\mathcal T_{\omega ,u_0} : U_M \to U_M\) is \(\delta \)-contractive, i.e., </p>
+<div class="displaymath" id="a0000000025">
+  \[  \| \mathcal T_{\omega ,u_0} [u] - \mathcal T_{\omega ,u_0}[v]\| _{L^\infty (Q_T)} \le \delta \| u-v\| _{L^\infty (Q_T)}  \]
+</div>
+<p> for any \(u,v \in U_M\). </p>
+</li>
+  <li><p>The map \(\mathcal T_{\omega ,u_0}\) is Lipschitz continuous with respect to \(u_0\), i.e., </p>
+<div class="displaymath" id="a0000000026">
+  \[  \| \mathcal T_{\omega ,u_0} [u] - \mathcal T_{\omega ,v_0}[u]\| _{L^\infty (Q_T)} \le C_S \| u_0-v_0\| _{L^\infty (D)}  \]
+</div>
+<p> for any \(u_0,v_0 \in U_{0,R}\) and \(u \in U_M\). </p>
+</li>
+</ol>
+<p><em>Formalization.</em> The assumption is a structure over abstract spaces: an index type \(\Omega \) for \(\Omega _{\rm eq}\), a pseudo-metric space \(V\) for \(U_{0,R}\), a metric space \(U\) for \(U_M\) with a base point (the function \(0\)), a set \(Z\) of query points for \(Q_T\), and an evaluation \(U\times Z\to \mathbb R\), \((u,z)\mapsto u(z)\), which is \(1\)-Lipschitz in \(u\) and bounded by \(M\). The fields used by the proofs are the conditions (a) and (b), \(\delta {\lt}1\), \(\| \mathcal T_{\omega ,u_0}[0]\| \le M\) and \(|u(z)|\le M\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-picard-iterate">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-picard-iterate">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.iterate" class="lean_decl">NeuralOperator.PicardSystem.iterate</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   For \(\omega \in \Omega _{\rm eq}\) and \(u_0\in U_{0,R}\), the Picard iteration is \(u^{(\ell )} := \mathcal T_{\omega ,u_0}^{[\ell ]}[0] = (\mathcal T_{\omega ,u_0} \circ \cdots \circ \mathcal T_{\omega ,u_0})[0]\) (\(\ell = 0,1,2,\cdots \)). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-solution-operator">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-solution-operator">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.solution" class="lean_decl">NeuralOperator.PicardSystem.solution</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   For \(\omega \in \Omega _{\rm eq}\) and \(u_0\in U_{0,R}\), the solution \(\mathcal G_\omega (u_0)\in U_M\) of the mild formulation \(u(t) = S_A(t) u_0 + \int _0^t S_A(t-\tau ) F(u(\tau ))\,  d\tau \) is the unique fixed point of the Picard map \(\mathcal T_{\omega ,u_0}\) in \(U_M\) (Banach’s fixed point theorem). The unknown target operator is \(\mathcal G_\ast = \mathcal G_{\omega _\ast }\) for some \(\omega _\ast \in \Omega _{\rm eq}\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-solution-eval">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">4</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-solution-eval">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.solutionEval" class="lean_decl">NeuralOperator.PicardSystem.solutionEval</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The values of the solution operator at the query points: \((u_0,z)\mapsto \mathcal G_\omega (u_0)(z)\), \(u_0\in U_{0,R}\), \(z\in Q_T\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-picard-class">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5</span>
+    <span class="definition_thmtitle">Abstract Picard class</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-picard-class">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.b" class="lean_decl">NeuralOperator.PicardSystem.b</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Define the state space \(X:=U_{0,R}\times Q_T\times U_M\). For \((v,z,u)\in X\), where \(z=(t,x)\in Q_T\), define \(f_{\omega }(v,z,u):=(v,z,\mathcal T_{\omega ,v}[u])\), \(J(v,z):=(v,z,0)\), and \(h(v,z,u):=u(z)\), where \(f_{\omega }\) is the transition, \(J\) is the initial embedding, and \(h\) is the readout. Then the \(\ell \)-step Picard transition model is </p>
+<div class="displaymath" id="a0000000027">
+  \[ b_{\omega , \ell }(v,z):=h\circ f_{\omega }^{[\ell ]}\circ J(v,z) =(\mathcal T_{\omega ,v}^{[\ell ]}[0])(z). \]
+</div>
+<p> We define the abstract Picard class by \(\mathcal B^{\Omega _{\rm eq}}_{\ell }:=\{ b_{\omega ,\ell } : \omega \in \Omega _{\rm eq}\} \). </p>
+<p><em>Formalization.</em> The class is the family \(\omega \mapsto b_{\omega ,\ell }\) indexed by the parameter (the map \(\omega \mapsto b_{\omega ,\ell }\) is not injective). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-fo-picard-class">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">6</span>
+    <span class="definition_thmtitle">Abstract finite-observation Picard class</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-fo-picard-class">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.bObs" class="lean_decl">NeuralOperator.PicardSystem.bObs</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    We consider the case where the learner observes only \(P_m u_0\). Let \(\mathcal E_m\subset \{ E:\mathbb R^m\to U_{0}\} \) be a class of reconstruction maps. For \(E\in \mathcal E_m\), define the state space \(X_m:=\mathbb R^m\times Q_T\times U_M\). For \((a,z,u) \in X_m\), define \(f_{\omega ,E}(a,z,u):=(a,z,\mathcal T_{\omega ,E(a)}[u])\), \(J_m(a,z):=(a,z,0)\), and \(h_m(a,z,u):=u(z)\). Hence, the \(\ell \)-step finite-observation Picard transition model is </p>
+<div class="displaymath" id="a0000000028">
+  \[ b_{\omega ,E,\ell }(a,z):=h_m\circ f_{\omega ,E}^{[\ell ]}\circ J_m(a,z) =(\mathcal T_{\omega , E(a)}^{[\ell ]}[0])(z). \]
+</div>
+<p> We define the abstract finite-observation Picard class by \(\mathcal B^{\Omega _{\rm eq}}_{m,\ell } :=\{ b_{\omega ,E,\ell }:\omega \in \Omega _{\rm eq}, E\in \mathcal E_m\} \). </p>
+<p><em>Formalization.</em> The observation space is an arbitrary type (the paper’s \(\mathbb R^m\)), a reconstruction map is any map into \(U_{0,R}\), and the class is the family indexed by the pairs \((\omega ,E)\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-param-dist">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">7</span>
+    <span class="definition_thmtitle">Parameter distance</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-param-dist">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.paramEDist" class="lean_decl">NeuralOperator.PicardSystem.paramEDist</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let \(d_\Omega (\omega ,\omega '):=\sup _{u_0\in U_{0,R}}\sup _{u\in U_M} \| \mathcal T_{\omega ,u_0}[u]-\mathcal T_{\omega ',u_0}[u]\| _{L^\infty (Q_T)}\). </p>
+<p><em>Formalization.</em> The supremum is taken in \([0,\infty ]\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-param-space">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">8</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-param-space">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.Param" class="lean_decl">NeuralOperator.PicardSystem.Param</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The parameter space \((\Omega _{\rm eq}, d_\Omega )\): the set \(\Omega _{\rm eq}\) with the pseudo-metric \(d_\Omega \) (with values in \([0,\infty ]\)). Its covering numbers are \(N(\Omega _{\rm eq},d_\Omega ,\varepsilon )\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-param-covering">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">9</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-param-covering">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
+          
+          <li><a href="sect0003.html#def:no-param-space">Definition 8</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.paramCoveringNumber" class="lean_decl">NeuralOperator.PicardSystem.paramCoveringNumber</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   \(N(\Omega _{\rm eq},d_\Omega ,\varepsilon )\) is the smallest cardinality of a subset \(C\subset \Omega _{\rm eq}\) such that every \(\omega \in \Omega _{\rm eq}\) satisfies \(d_\Omega (\omega ,\omega ')\le \varepsilon \) for some \(\omega '\in C\) (possibly \(\infty \)). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-initial-data">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">10</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-initial-data">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.InitialData" class="lean_decl">NeuralOperator.InitialData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  The initial-data space is \(U_{0,R}:=\{ u_0\in C(D):\| u_0\| _{L^\infty (D)}\le R\} \). </p>
+<p><em>Formalization.</em> \(D\) is replaced by a compact space \(X\) (the closure of \(D\), or the torus), and \(U_{0,R}\) is the closed ball of radius \(R\) of \(C(X,\mathbb R)\) with the sup norm. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-solution-space">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">11</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-solution-space">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.SolutionSpace" class="lean_decl">NeuralOperator.SolutionSpace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  The solution space is \(U_M:=\{ u\in C([0,T]; C(D)):\| u\| _{L^\infty (Q_T)}\le M\} \). </p>
+<p><em>Formalization.</em> \(U_M\) is the closed ball of radius \(M\) of \(C([0,T]; C(X,\mathbb R))\) with the sup norm; it is a complete metric space. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-query-space">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">12</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-query-space">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.QuerySpace" class="lean_decl">NeuralOperator.QuerySpace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  The set of query points is \(Q_T := (0,T)\times D\). </p>
+<p><em>Formalization.</em> \(X\times [0,T]\) with the compact space \(X\) and the closed interval; the query points are the pairs \((x,t)\) (the paper writes \(z=(t,x)\)). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-point-eval">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">13</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-point-eval">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.SolutionSpace.eval" class="lean_decl">NeuralOperator.SolutionSpace.eval</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   For \(u\in U_M\) and \(z=(t,x)\in Q_T\), the point evaluation is \(u(z):=u(t)(x)\). It satisfies \(|u(z)-v(z)|\le \| u-v\| _{L^\infty (Q_T)}\) and \(|u(z)|\le M\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="obser_map">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">14</span>
+    <span class="definition_thmtitle">Observation map</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#obser_map">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.sensorMap" class="lean_decl">NeuralOperator.sensorMap</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Given sensor locations \(\Xi _m:=\{ \xi _1,\dots ,\xi _m\} \subset D\), we define the observation map \(P_m : H^{s_0}(D) \to \mathbb R^m\) by </p>
+<div class="displaymath" id="a0000000029">
+  \[  P_m u_0:=(u_0(\xi _1),\cdots ,u_0(\xi _m))\in \mathbb R^m.  \]
+</div>
+<p><em>Formalization.</em> \(P_m\) is defined on \(U_{0,R}\subset C(X,\mathbb R)\), which contains the support \(U_0\) of the data distribution. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:no-picard-concrete">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">15</span>
+    <span class="definition_thmtitle">Assumption 3.1 on the concrete carrier</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:no-picard-concrete">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-point-eval">Definition 13</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.ofConcrete" class="lean_decl">NeuralOperator.PicardSystem.ofConcrete</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let \(X\) be a compact space, \(M\ge 0\), and let \(\mathcal T_{\omega ,u_0} : U_M \to U_M\) (\(\omega \in \Omega _{\rm eq}\), \(u_0\in U_{0,R}\)) be maps with \(\| \mathcal T_{\omega ,u_0} [u] - \mathcal T_{\omega ,u_0}[v]\| _{L^\infty (Q_T)} \le \delta \| u-v\| _{L^\infty (Q_T)}\) and \(\| \mathcal T_{\omega ,u_0} [u] - \mathcal T_{\omega ,v_0}[u]\| _{L^\infty (Q_T)} \le C_S \| u_0-v_0\| _{L^\infty (D)}\), where \(\delta {\lt}1\). Then \((U_{0,R},U_M,Q_T)\) with the base point \(0\) and the point evaluation \(u\mapsto u(t)(x)\) is an abstract Picard system: the abstract form of Assumption 3.1 is satisfied by exactly the data of the paper. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:LWP">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">16</span>
+    <span class="theorem_thmtitle">Local well-posedness</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#prop:LWP">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000030"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.prop_LWP_i" class="lean_decl">NeuralOperator.prop_LWP_i</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.prop_LWP_ii" class="lean_decl">NeuralOperator.prop_LWP_ii</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose Assumption <a href="sect0003.html#ass:contraction">1</a> holds. Then the following statements hold: </p>
+<ol class="enumerate">
+  <li><p>For any \(\omega =(A,F)\in \Omega _{\rm eq}\), there exists a unique solution operator \(\mathcal G_{\omega } : U_{0,R} \to U_M\) to the mild formulation such that </p>
+<div class="displaymath" id="a0000000031">
+  \[  \| \mathcal G_{\omega } (u_0) - \mathcal G_{\omega }(v_0)\| _{L^\infty (Q_T)} \le \frac{C_S}{1-\delta } \| u_0 - v_0\| _{L^\infty (D)}  \]
+</div>
+<p> for any \(u_0, v_0 \in U_{0,R}\). </p>
+</li>
+  <li><p>For each \(\omega =(A,F)\in \Omega _{\rm eq}\) and \(u_0 \in U_{0,R}\), the Picard iteration </p>
+<div class="displaymath" id="a0000000032">
+  \[  u^{(\ell )} := \mathcal T_{\omega ,u_0}^{[\ell ]}[0] = (\underbrace{\mathcal T_{\omega ,u_0}\circ \cdots \circ \mathcal T_{\omega ,u_0}}_{ \ell \text{ times}})[0],\quad \ell =1,2,\cdots ,  \]
+</div>
+<p> converges to the solution \(u := \mathcal G_{\omega } (u_0)\) in \(L^\infty (Q_T)\) as \(\ell \to \infty \) with </p>
+<div class="displaymath" id="a0000000033">
+  \[  \mathrm{d}(u^{(\ell )}, u) \le \frac{\delta ^\ell }{1-\delta } \mathrm{d}(u^{(1)}, 0), \quad \ell = 1,2,\cdots .  \]
+</div>
+</li>
+</ol>
+<p><em>Formalization.</em> In (i), \(\mathcal G_\omega (u_0)\) is a fixed point of \(\mathcal T_{\omega ,u_0}\) and every fixed point of \(\mathcal T_{\omega ,u_0}\) in \(U_M\) equals \(\mathcal G_\omega (u_0)\). In (ii) the rate is stated for all \(\ell \ge 0\). The state space \(U_M\) is complete. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000030">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1 (existence and uniqueness). For fixed \(\omega \) and \(u_0\), the map \(\mathcal T_{\omega ,u_0}\) is a \(\delta \)-contraction of the complete metric space \(U_M\) with \(\delta {\lt}1\); by Banach’s fixed point theorem it has exactly one fixed point, which is \(\mathcal G_\omega (u_0)\). </p>
+<p>Step 2 (continuous dependence). The maps \(\mathcal T_{\omega ,u_0}\) and \(\mathcal T_{\omega ,v_0}\) are \(\delta \)-contractions at uniform distance \(\le C_S\| u_0-v_0\| \), so their fixed points are at distance \(\le C_S\| u_0-v_0\| /(1-\delta )\): for \(u=\mathcal G_\omega (u_0)\), \(v=\mathcal G_\omega (v_0)\), \(d(u,v)\le d(\mathcal T_{\omega ,u_0}u,\mathcal T_{\omega ,u_0}v) +d(\mathcal T_{\omega ,u_0}v,\mathcal T_{\omega ,v_0}v)\le \delta d(u,v)+C_S\| u_0-v_0\| \). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0002.html" title="Generalization error bounds for Picard-type operator learning"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0002.html" title="Generalization error bounds for Picard-type operator learning"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0004.html" title="Risks, samples and Rademacher complexity"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>
