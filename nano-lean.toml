@@ -1,0 +1,19 @@
+# Settings of nano-lean (https://github.com/sdiehl/nano-lean), the checker of the fast
+# development loop: read by `nl-fast` and `nl-watch` when they run in this directory, which
+# is how ./script/fast.sh calls them. An "accepts" of the fast loop is not a verification
+# (./script/verify.sh is); these settings make it mean as much as it can.
+#
+# Paths are relative to this file. ./script/fast.sh creates the prelude; the cache is
+# written by nl-fast alone and must not be edited (it is trusted input).
+
+# The primitives that the checker reduces by name (Nat.add, String operations, ...) must
+# equal those of this export of `Init`, made from the toolchain's own .olean files.
+prelude = ".lake/nano-lean.prelude.blean"
+
+# The checked modules and their imports may declare these axioms only. `sorryAx` is in
+# the list because `Init` declares it: a `sorry` is therefore not rejected by the fast
+# loop, an `axiom` of the project is.
+axioms = ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
+
+# Declarations accepted by an earlier run are skipped.
+cache = ".lake/nano-lean.accepted"

@@ -1,0 +1,140 @@
+% In this file you should put the actual content of the blueprint.
+% It will be used both by the web and the print version.
+% It should *not* include the \begin{document}
+%
+% If you want to split the blueprint content into several files then
+% the current file can be a simple sequence of \input. Otherwise It
+% can start with a \section or \chapter for instance.
+
+% Load the nodes extracted by LeanArchitect (`lake build :blueprint`).
+% This makes `\inputleanmodule` and `\inputleannode` available.
+\input{../../.lake/build/blueprint/library/NeuralOperator}
+\input{../../.lake/build/blueprint/library/LongTime}
+
+\chapter{Introduction}
+
+This blueprint is generated from the \texttt{@[blueprint]} annotations in the
+Lean sources. Edit the Lean files, then run \texttt{./script/generate.sh}.
+
+Part I (the library \texttt{NeuralOperator}) follows the camera-ready version of
+``Generalization Error Bounds for Picard-Type Operator Learning in Nonlinear Parabolic PDEs''
+(NeurIPS 2026; arXiv:2605.10277). Part II (the library \texttt{LongTime}) follows a draft on
+long-time prediction with learned solution operators. Labels are the labels of the
+manuscripts; labels starting with \texttt{def:no-}, \texttt{lem:no-}, \texttt{def:tm-},
+\texttt{lem:tm-}, \texttt{lem:tf-}, \texttt{def:torus-}, \texttt{lem:torus-},
+\texttt{lem:fejer-}, \texttt{def:lt-} and \texttt{claim:lt-} were introduced by the
+formalization.
+
+% One chapter per section of the paper; each chapter inputs the nodes of its modules, in
+% the order they are defined in Lean, with \inputleanmodule{<Library>.<Module>}.
+
+\part{Generalization error bounds for Picard-type operator learning}
+
+\chapter{Abstract Picard systems}
+
+\inputleanmodule{NeuralOperator.Setting.Picard}
+\inputleanmodule{NeuralOperator.Picard.WellPosed}
+
+\chapter{Risks, samples and Rademacher complexity}
+
+\inputleanmodule{NeuralOperator.Setting.Risk}
+\inputleanmodule{NeuralOperator.Setting.Rademacher}
+\inputleanmodule{NeuralOperator.Setting.Entropy}
+
+\chapter{Picard truncation and reconstruction errors}
+
+\inputleanmodule{NeuralOperator.Picard.Truncation}
+
+\chapter{Generalization error bounds}
+
+\inputleanmodule{NeuralOperator.Picard.Covering}
+\inputleanmodule{NeuralOperator.Generalization.UniformDeviation}
+\inputleanmodule{NeuralOperator.Generalization.Main}
+
+\chapter{Entropy integrals and the practical scaling}
+
+\inputleanmodule{NeuralOperator.Generalization.Entropy}
+\inputleanmodule{NeuralOperator.Generalization.Scaling}
+
+\chapter{Long-time prediction by local rollout}
+
+\inputleanmodule{NeuralOperator.Setting.Rollout}
+\inputleanmodule{NeuralOperator.Rollout.Blockwise}
+
+\chapter{Semilinear equations and the Picard assumption}
+
+\inputleanmodule{NeuralOperator.Picard.Semilinear}
+
+\chapter{The semilinear heat equation on the torus}
+
+\inputleanmodule{NeuralOperator.Torus.Defs}
+\inputleanmodule{NeuralOperator.Torus.Contraction}
+
+\chapter{The Picard-type Fourier neural operator on the torus}
+
+\inputleanmodule{NeuralOperator.Torus.FNO}
+\inputleanmodule{NeuralOperator.Torus.Implementation}
+\inputleanmodule{NeuralOperator.Torus.Rademacher}
+\inputleanmodule{NeuralOperator.Torus.Generalization}
+
+\chapter{The Fourier truncation rate and the choice of parameters}
+
+\inputleanmodule{NeuralOperator.Torus.SobolevData}
+\inputleanmodule{NeuralOperator.Torus.FourierRate}
+\inputleanmodule{NeuralOperator.Torus.ParameterScaling}
+
+\chapter{Long-time rollout of the Picard-type Fourier neural operator}
+
+\inputleanmodule{NeuralOperator.Torus.RolloutDefs}
+\inputleanmodule{NeuralOperator.Torus.Rollout}
+
+\part{Long-time prediction with learned solution operators}
+
+\chapter{Rollout errors and assumptions}
+
+\inputleanmodule{LongTime.Setting.Rollout}
+
+\chapter{Deterministic error propagation}
+
+\inputleanmodule{LongTime.Deterministic.Propagation}
+\inputleanmodule{LongTime.Deterministic.Local}
+
+\chapter{Statistical generalization bounds}
+
+\inputleanmodule{LongTime.Stat.LocalBound}
+\inputleanmodule{LongTime.Stat.Late}
+\inputleanmodule{LongTime.Stat.Direct}
+
+\chapter{Order and the limiting error}
+
+\inputleanmodule{LongTime.Order.Limit}
+
+\chapter{Picard-type and ETD-type models on a grid}
+
+\inputleanmodule{LongTime.PicardGrid.Defs}
+\inputleanmodule{LongTime.PicardGrid.Equivalence}
+\inputleanmodule{LongTime.PicardGrid.Order}
+
+\part{General-purpose lemmas}
+
+\chapter{Lemmas for Mathlib}
+
+\inputleanmodule{NeuralOperator.ToMathlib.ContractingIterate}
+\inputleanmodule{NeuralOperator.ToMathlib.BallContraction}
+\inputleanmodule{NeuralOperator.ToMathlib.MonotoneIterate}
+\inputleanmodule{NeuralOperator.ToMathlib.BernoulliTail}
+\inputleanmodule{NeuralOperator.ToMathlib.Khintchine}
+\inputleanmodule{NeuralOperator.ToMathlib.PiecewiseAffine}
+\inputleanmodule{NeuralOperator.ToMathlib.LipschitzEntropy}
+\inputleanmodule{NeuralOperator.ToMathlib.DuhamelOperator}
+\inputleanmodule{NeuralOperator.ToMathlib.TorusHeatKernel}
+\inputleanmodule{NeuralOperator.ToMathlib.FejerKernel}
+\inputleanmodule{NeuralOperator.ToMathlib.TorusHolder}
+\inputleanmodule{NeuralOperator.ToMathlib.FejerHolder}
+\inputleanmodule{NeuralOperator.ToMathlib.TorusHeatSmoothing}
+\inputleanmodule{NeuralOperator.ToMathlib.TorusSobolev}
+
+\chapter{Lemmas for FoML}
+
+\inputleanmodule{NeuralOperator.ToFoML.VectorContraction}
+\inputleanmodule{NeuralOperator.ToFoML.BlockRademacher}

@@ -1,0 +1,57 @@
+name = "neural-operator"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["NeuralOperator", "LongTime"]
+# Mathlib (v4.37.0) uses the module system and asks its importers to do the same. The files
+# of this project are plain `import` files; without this option Lake warns about every
+# Mathlib import of every file, repeated along the import graph.
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+weak.linter.style.header = false # no copyright header required
+
+[[require]]
+name = "LeanArchitect"
+git = "https://github.com/hanwenzhu/LeanArchitect.git"
+rev = "v4.37.0"
+
+[[require]]
+name = "checkdecls"
+git = "https://github.com/PatrickMassot/checkdecls.git"
+rev = "master"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+# FoML (lean-rademacher): Rademacher complexity, uniform deviation, Dudley, McDiarmid.
+# Pinned to a commit of its `v4.37.0` branch (same Mathlib as this project).
+[[require]]
+name = "FoML"
+git = "https://github.com/auto-res/lean-rademacher.git"
+rev = "96c6d232ff55bffd9a234f81597c8c96600d2402"
+
+[[lean_lib]]
+name = "NeuralOperator"
+
+# The second manuscript (long-time prediction). Its sources are published together with
+# `NeuralOperator`; the draft itself is not.
+[[lean_lib]]
+name = "LongTime"
+
+# `lake comparator` (Lean >= 4.35): the challenge states the paper's theorems with
+# `sorry`, the solution proves them from the library; comparator.json names the
+# theorems and the permitted axioms. Build with `lake build Challenge Solution`;
+# judge with ./script/comparator.sh or ./script/verify.sh.
+[[lean_lib]]
+name = "Challenge"
+srcDir = "comparator"
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "comparator"
