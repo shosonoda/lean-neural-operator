@@ -17,7 +17,15 @@ import NeuralOperator.ToMathlib.FejerHolder
 import NeuralOperator.ToMathlib.TorusHeatSmoothing
 import NeuralOperator.ToMathlib.TorusSobolev
 import NeuralOperator.ToMathlib.FejerKernel
+import NeuralOperator.ToMathlib.TorusHolderCompact
+import NeuralOperator.ToMathlib.SqrtIntegralSq
+import NeuralOperator.ToMathlib.SampleCount
+import NeuralOperator.ToMathlib.SchurTest
+import NeuralOperator.ToMathlib.MatrixExpNonneg
+import NeuralOperator.ToMathlib.CooperativeODE
+import NeuralOperator.ToMathlib.BoundedLipschitzNet
 import NeuralOperator.ToFoML.VectorContraction
+import NeuralOperator.ToFoML.BlockRademacher
 import NeuralOperator.Picard.WellPosed
 import NeuralOperator.Picard.Truncation
 import NeuralOperator.Picard.Covering
@@ -33,11 +41,20 @@ import NeuralOperator.Torus.FourierRate
 import NeuralOperator.Torus.ParameterScaling
 import NeuralOperator.Torus.RolloutDefs
 import NeuralOperator.Torus.Rollout
+import NeuralOperator.Torus.HolderData
+import NeuralOperator.Torus.RolloutHolder
 import NeuralOperator.Rollout.Blockwise
 import NeuralOperator.Generalization.UniformDeviation
 import NeuralOperator.Generalization.Main
 import NeuralOperator.Generalization.Entropy
 import NeuralOperator.Generalization.Scaling
+import NeuralOperator.Generalization.ERM
+import NeuralOperator.Extensions.TruncationOptimality
+import NeuralOperator.Extensions.Agnostic
+import NeuralOperator.Extensions.TightSupport
+import NeuralOperator.Extensions.SemilinearRademacher
+import NeuralOperator.Extensions.SemilinearTruncation
+import NeuralOperator.Extensions.RolloutCompact
 
 /-!
 # NeuralOperator

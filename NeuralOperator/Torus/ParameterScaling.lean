@@ -10,7 +10,7 @@ Sobolev ball of initial data `U₀ = sobolevData d R s₀ R₀` and a fixed
 at most `ε` with probability at least `1 - ζ`, with
 
   `η ≍ ε`,  `H = O(ε⁻¹)`,  `ℓ = O(1 + log ε⁻¹)`,  `N = O(ε^{-1/γ})`,
-  `n = O(ε⁻² (1 + log (1/ζ)))`,  `|Λ_N| = (2N + 1)^d = O(ε^{-d/γ})`,
+  `n = O(ε⁻² log (2/ζ))`,  `|Λ_N| = (2N + 1)^d = O(ε^{-d/γ})`,
 
 where the constants depend on `R, M, L, T, δ, R₀, d, s₀, γ` only.
 
@@ -21,28 +21,30 @@ It is the argument of the paper.
 * `torus_fno_risk_le_const_mul`: by Theorem 7.4 (`torus_fno_generalization_of_family`) and the
   explicit Fourier truncation rate (`fourierError_sobolevData_le_const_mul_rpow`) there is a
   constant `C ≥ 1`, depending on the fixed parameters only, such that with probability at
-  least `1 - ζ`
+  least `1 - ζ`, simultaneously for all `N ≥ 1`, all `η` and all choices of the networks,
 
-    `L[Γ̂] ≤ C (η + N^{-γ} + δ^{2ℓ} + √((1 + log (1/ζ)) / n)) + η_erm`.
+    `L[Γ̂] ≤ C (η + N^{-γ} + δ^{2ℓ} + √(log (2/ζ) / n)) + η_erm`.
 
   One can take
-  `C = 1 + 4MT/(1-δ) + 4M C_a + M²/(1-δ)² + 16 C₀ M² √(LT/(1-δ)) + 16 M²` with
-  `C_a = C_{γ,d,s₀} (max R₀ 0 + L M T^{1-γ/2}) / (1 - δ)` and `C₀ = 24 √(12 log 3)`.
+  `C = 1 + 4MT/(1-δ) + 4M C_a + M² + 16 C₀ M² √(2LT/(1-δ)) + 16 M²` with
+  `C_a = C_{γ,d,s₀} (max R₀ 0 + L M T^{1-γ/2}) / (1 - δ)` and `C₀ = 24 √(12 log 3)`. The
+  Rademacher term, which does not contain `ζ`, is absorbed into `√(log (2/ζ) / n)` by
+  `1 ≤ 2 log 2 ≤ 2 log (2/ζ)`; this is the factor `2` under the square root.
 * `cor_F_parameter_scaling`: choose the parameters so that each of the four terms is at most
   `ε / (4C)`: `η = ε / (4C)`; `N = ⌈(4C/ε)^{1/γ}⌉` (`exists_cutoff_rpow_le`);
   `ℓ = ⌈log (4C/ε) / (2 (1 - δ))⌉` (`exists_depth_pow_le`, which uses `δ ≤ e^{-(1-δ)}` and
-  therefore needs no lower bound on `δ`: `δ = 0` is allowed); `n ≥ 16 C² (1 + log (1/ζ)) / ε²`.
+  therefore needs no lower bound on `δ`: `δ = 0` is allowed); `n ≥ 16 C² log (2/ζ) / ε²`.
   The width is `H ≤ 3 (1 + M L / η) ≤ (3 + 12 C M L) / ε`.
 
 ## Deviations from the paper
 
 * **The constants are quantified first**: there are `c_η, C_H, C_ℓ, C_N, C_n, C_Λ > 0` such that
   for every `ε ∈ (0, 1)` there are `H`, the networks `ρ_F`, `ℓ` and `N` (depending on `ε` only)
-  with the stated bounds, such that for every `ζ ∈ (0, 1)`, every `n ≥ C_n (1 + log (1/ζ)) / ε²`
+  with the stated bounds, such that for every `ζ ∈ (0, 1)`, every `n ≥ C_n log (2/ζ) / ε²`
   and every `q ≥ 1` the risk bound holds with probability at least `1 - ζ`. The constants do
   not depend on `ε`, `ζ`, `q`, `n`, the laws `ν`, `μ` or the target `F_*`.
 * **`n = O(…)`** is stated as "every `n` above the threshold works" (so the smallest such `n`
-  is `O(ε⁻² (1 + log (1/ζ)))`).
+  is `O(ε⁻² log (2/ζ))`; the threshold is positive because `log (2/ζ) ≥ log 2 > 0`).
 * **The estimator** is any `η_erm`-approximate empirical risk minimizer `F̂` over the Picard
   class, embedded by `embed_{N,η}`, and the bound is `L[Γ̂] ≤ ε + η_erm` (`≤ ε` for exact
   minimizers), uniformly over all of them on one event.
@@ -196,8 +198,9 @@ variable (d : ℕ) {R M : ℝ} {L : ℝ≥0} {T : ℝ} {δ : ℝ≥0}
 /-! ### The risk bound with one constant -/
 
 /-- **The risk bound of the proof of Corollary F.10**: there is a constant `C ≥ 1`, depending on
-the fixed parameters only, such that with probability at least `1 - ζ`
-`L[Γ̂] ≤ C (η + N^{-γ} + δ^{2ℓ} + √((1 + log (1/ζ)) / n)) + η_erm`. -/
+the fixed parameters only, such that with probability at least `1 - ζ`, simultaneously for all
+`N ≥ 1`, all `η` and all choices of the networks,
+`L[Γ̂] ≤ C (η + N^{-γ} + δ^{2ℓ} + √(log (2/ζ) / n)) + η_erm`. -/
 @[blueprint "lem:torus-parameter-scaling-risk-bound"
   (title := /-- Risk bound with one constant -/)
   (statement := /-- Assume the setting of Theorem \ref{thm:torus-fno-generalization} and fix
@@ -206,7 +209,7 @@ the fixed parameters only, such that with probability at least `1 - ζ`
     on the fixed parameters, such that
     \[
       L\!\left[\widehat\Gamma^{\rm FNO}_{N,\ell,\eta}\right]
-      \le C\left(\eta+N^{-\gamma}+\delta^{2\ell}+\sqrt{\frac{1+\log(1/\zeta)}{n}}\right)
+      \le C\left(\eta+N^{-\gamma}+\delta^{2\ell}+\sqrt{\frac{\log(2/\zeta)}{n}}\right)
     \]
     with probability at least $1-\zeta$.
 
@@ -214,40 +217,42 @@ the fixed parameters only, such that with probability at least `1 - ζ`
     $U_0$ be the Sobolev ball of initial data of radius $R_0\in\mathbb R$. There is $C\ge1$,
     depending on $d,R,M,L,T,\delta,s_0,\gamma,R_0$ only, such that for all probability measures
     $\nu$ on $U_{0,R}$ with $\nu(U_{0,R}\setminus U_0)=0$ and $\mu$ on $Q_T$, every
-    $F_\ast\in\mathcal F_{M,L}$, all $\ell$, $N\ge1$, $n\ge1$, $q\ge1$, every $\eta$ and every
-    family $F\mapsto\rho_F$ of ReLU networks with \eqref{eq:F:rho-F-approx}, and every
-    $0<\zeta<1$, there is a measurable event of probability at least $1-\zeta$ on which every
-    $\eta_{\rm erm}$-approximate empirical risk minimizer $\widehat F$ over the Picard class
-    satisfies
+    $F_\ast\in\mathcal F_{M,L}$, all $\ell$, $n\ge1$, $q\ge1$ and every $0<\zeta<1$, there is
+    a measurable event of probability at least $1-\zeta$ on which, simultaneously for all
+    $N\ge1$, all $\eta$, all families $F\mapsto\rho_F$ of ReLU networks (of any width) with
+    \eqref{eq:F:rho-F-approx}, and all $\eta_{\rm erm}$-approximate empirical risk minimizers
+    $\widehat F$ over the Picard class,
     \[
       L\left[\Gamma^{\rm FNO}_{N,\ell,\rho_{\widehat F}}\right]
-      \le C\left(\eta+N^{-\gamma}+\delta^{2\ell}+\sqrt{\frac{1+\log(1/\zeta)}{n}}\right)
+      \le C\left(\eta+N^{-\gamma}+\delta^{2\ell}+\sqrt{\frac{\log(2/\zeta)}{n}}\right)
         +\eta_{\rm erm} .
     \]
     One can take
-    $C=1+\frac{4MT}{1-\delta}+4MC_a+\frac{M^2}{(1-\delta)^2}
-      +16C_0M^2\sqrt{\frac{LT}{1-\delta}}+16M^2$ with
+    $C=1+\frac{4MT}{1-\delta}+4MC_a+M^2
+      +16C_0M^2\sqrt{\frac{2LT}{1-\delta}}+16M^2$ with
     $C_a=C_{\gamma,d,s_0}(\max\{R_0,0\}+LMT^{1-\gamma/2})/(1-\delta)$ and
-    $C_0=24\sqrt{12\log3}$. -/)]
+    $C_0=24\sqrt{12\log3}$; the factor $2$ under the square root comes from
+    $1\le2\log2\le2\log(2/\zeta)$, which absorbs the Rademacher term into
+    $\sqrt{\log(2/\zeta)/n}$. -/)]
 theorem torus_fno_risk_le_const_mul (h : KeyPara R M L T δ) {s₀ γ : ℝ} (hγ0 : 0 < γ)
     (hγ1 : γ < 1) (hγs : γ < s₀ - (d : ℝ) / 2) (R₀ : ℝ) :
     ∃ C : ℝ, 1 ≤ C ∧
       ∀ (ν : Measure (InitialData (UnitAddTorus (Fin d)) R)) [IsProbabilityMeasure ν]
         (μ : Measure (QuerySpace (UnitAddTorus (Fin d)) T)) [IsProbabilityMeasure μ],
-        ν (sobolevData d R s₀ R₀)ᶜ = 0 → ∀ (Fstar : lipClass M L) (ℓ N n q : ℕ),
-        1 ≤ N → 0 < n → 0 < q →
-        ∀ (H : ℕ) (η : ℝ) (ρF : lipClass M L → ShallowReLU H),
-        (∀ F : lipClass M L, IsReLUApprox L η F.val (ρF F)) → ∀ ζ : ℝ, 0 < ζ → ζ < 1 →
+        ν (sobolevData d R s₀ R₀)ᶜ = 0 → ∀ (Fstar : lipClass M L) (ℓ n q : ℕ),
+        0 < n → 0 < q → ∀ ζ : ℝ, 0 < ζ → ζ < 1 →
           ∃ G : Set (BlockSample n q (InitialData (UnitAddTorus (Fin d)) R)
               (QuerySpace (UnitAddTorus (Fin d)) T)),
             MeasurableSet G ∧ 1 - ζ ≤ (blockMeasure ν μ n q).real G ∧
-            ∀ S ∈ G, ∀ (ηerm : ℝ) (Fhat : lipClass M L),
+            ∀ S ∈ G, ∀ (N H : ℕ) (η : ℝ) (ρF : lipClass M L → ShallowReLU H), 1 ≤ N →
+              (∀ F : lipClass M L, IsReLUApprox L η F.val (ρF F)) →
+              ∀ (ηerm : ℝ) (Fhat : lipClass M L),
               IsApproxERM ((picardSystem d h).solutionEval Fstar)
                 (fun F : lipClass M L => (picardSystem d h).b F ℓ) S ηerm Fhat →
               risk ν μ ((picardSystem d h).solutionEval Fstar)
                   (fnoEmbed d N ℓ h.M_nonneg ρF Fhat) ≤
                 C * (η + (N : ℝ) ^ (-γ) + (δ : ℝ) ^ (2 * ℓ) +
-                  √((1 + Real.log (1 / ζ)) / n)) + ηerm := by
+                  √(Real.log (2 / ζ) / n)) + ηerm := by
   have hM := h.M_nonneg
   have hT := h.T_nonneg
   have hL : (0 : ℝ) ≤ L := L.coe_nonneg
@@ -260,41 +265,47 @@ theorem torus_fno_risk_le_const_mul (h : KeyPara R M L T δ) {s₀ γ : ℝ} (h�
       (add_nonneg (le_max_right _ _) (mul_nonneg (mul_nonneg hL hM) (Real.rpow_nonneg hT _)))
   have hC₀ : 0 ≤ 24 * √(12 * Real.log 3) := by positivity
   have hA : 0 ≤ (L : ℝ) * T / (1 - (δ : ℝ)) := div_nonneg (mul_nonneg hL hT) h1δ.le
+  have hA2 : 0 ≤ 2 * (L : ℝ) * T / (1 - (δ : ℝ)) :=
+    div_nonneg (mul_nonneg (mul_nonneg zero_le_two hL) hT) h1δ.le
   /-- Step 1 (the constant). Put
-  $c_1:=4MT/(1-\delta)$, $c_2:=4MC_a$, $c_3:=M^2/(1-\delta)^2$,
-  $c_4:=16C_0M^2\sqrt{LT/(1-\delta)}+16M^2$ and $C:=c_1+c_2+c_3+c_4+1$; all $c_i\ge0$. -/
+  $c_1:=4MT/(1-\delta)$, $c_2:=4MC_a$, $c_3:=M^2$,
+  $c_4:=16C_0M^2\sqrt{2LT/(1-\delta)}+16M^2$ and $C:=c_1+c_2+c_3+c_4+1$; all $c_i\ge0$. -/
   have hc1 : 0 ≤ 4 * M * T / (1 - (δ : ℝ)) := div_nonneg (by positivity) h1δ.le
   have hc2 : 0 ≤ 4 * M * (fourierRateConst d s₀ γ / (1 - (δ : ℝ)) *
       (max R₀ 0 + L * M * T ^ (1 - γ / 2))) := mul_nonneg (by positivity) hCa
-  have hc3 : 0 ≤ M ^ 2 / (1 - (δ : ℝ)) ^ 2 := by positivity
-  have hc4 : 0 ≤ 16 * (24 * √(12 * Real.log 3)) * M ^ 2 * √(L * T / (1 - (δ : ℝ))) +
+  have hc3 : 0 ≤ M ^ 2 := sq_nonneg M
+  have hc4 : 0 ≤ 16 * (24 * √(12 * Real.log 3)) * M ^ 2 * √(2 * L * T / (1 - (δ : ℝ))) +
       16 * M ^ 2 := by positivity
   refine ⟨4 * M * T / (1 - (δ : ℝ)) +
       4 * M * (fourierRateConst d s₀ γ / (1 - (δ : ℝ)) * (max R₀ 0 + L * M * T ^ (1 - γ / 2))) +
-      M ^ 2 / (1 - (δ : ℝ)) ^ 2 +
-      (16 * (24 * √(12 * Real.log 3)) * M ^ 2 * √(L * T / (1 - (δ : ℝ))) + 16 * M ^ 2) + 1,
+      M ^ 2 +
+      (16 * (24 * √(12 * Real.log 3)) * M ^ 2 * √(2 * L * T / (1 - (δ : ℝ))) + 16 * M ^ 2) + 1,
     by linarith, ?_⟩
-  intro ν _ μ _ hν Fstar ℓ N n q hN hn hq H η ρF hρF ζ hζ hζ1
-  /-- Step 2. Apply the generalization bound for a family of networks
-  (\eqref{eq:F:torus-fno-generalization-bound-corrected}): on an event of probability at
-  least $1-\zeta$,
+  intro ν _ μ _ hν Fstar ℓ n q hn hq ζ hζ hζ1
+  /-- Step 2. Take the event of the generalization bound
+  (\eqref{eq:F:torus-fno-generalization-bound-corrected}), which has probability at least
+  $1-\zeta$ and does not depend on $N$, $\eta$ or the networks: on it,
   $L[\Gamma^{\rm FNO}_{N,\ell,\rho_{\widehat F}}]\le4M\{\frac{1-\delta^\ell}{1-\delta}T\eta
-    +a_N(\ell)\}+\frac{M^2\delta^{2\ell}}{(1-\delta)^2}
+    +a_N(\ell)\}+M^2\delta^{2\ell}
     +16C_0M^2\sqrt{\frac{LT(1-\delta^\ell)}{(1-\delta)n}}
     +16M^2\sqrt{\frac{\log(4/\zeta)}{2n}}+\eta_{\rm erm}$. -/
   obtain ⟨G, hG, hGprob, hGbound⟩ :=
-    torus_fno_generalization_of_family d h ν μ hν Fstar ℓ N hn hq hρF hζ hζ1
-  refine ⟨G, hG, hGprob, fun S hS ηerm Fhat hFhat => (hGbound S hS ηerm Fhat hFhat).trans ?_⟩
+    torus_fno_generalization_of_family d h ν μ hν Fstar ℓ hn hq hζ hζ1
+  refine ⟨G, hG, hGprob, fun S hS N H η ρF hN hρF ηerm Fhat hFhat =>
+    (hGbound S hS N H η ρF hρF ηerm Fhat hFhat).trans ?_⟩
   have hη : 0 ≤ η := by
     have h0 : (0 : ℝ) ∈ Icc (-M) M := ⟨by linarith, hM⟩
     exact (abs_nonneg _).trans ((hρF default).approx ⟨0, h0⟩)
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-  have hlogζ : 0 ≤ Real.log (1 / ζ) := Real.log_nonneg (by
-    rw [le_div_iff₀ hζ]
-    linarith)
+  have hlogζ : 1 ≤ 2 * Real.log (2 / ζ) := by
+    have h1 : Real.log 2 ≤ Real.log (2 / ζ) := Real.log_le_log (by norm_num) (by
+      rw [le_div_iff₀ hζ]
+      linarith)
+    have h2 := Real.log_two_gt_d9
+    linarith
   have hP : 0 ≤ (N : ℝ) ^ (-γ) := Real.rpow_nonneg (Nat.cast_nonneg N) _
   have hD : 0 ≤ (δ : ℝ) ^ (2 * ℓ) := pow_nonneg hδ0 _
-  have hX : 0 ≤ √((1 + Real.log (1 / ζ)) / n) := Real.sqrt_nonneg _
+  have hX : 0 ≤ √(Real.log (2 / ζ) / n) := Real.sqrt_nonneg _
   have hpow : 0 ≤ (δ : ℝ) ^ ℓ := pow_nonneg hδ0 ℓ
   /-- Step 3 (the term with $\eta$). $\frac{1-\delta^\ell}{1-\delta}\le\frac1{1-\delta}$, so
   $4M\frac{1-\delta^\ell}{1-\delta}T\eta\le c_1\eta$. -/
@@ -318,54 +329,43 @@ theorem torus_fno_risk_le_const_mul (h : KeyPara R M L T δ) {s₀ γ : ℝ} (h�
     have h2 := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 4 * M)
     refine h2.trans (le_of_eq ?_)
     ring
-  /-- Step 5 (the Picard truncation term) is $c_3\delta^{2\ell}$. -/
-  have t3 : M ^ 2 * (δ : ℝ) ^ (2 * ℓ) / (1 - (δ : ℝ)) ^ 2 =
-      M ^ 2 / (1 - (δ : ℝ)) ^ 2 * (δ : ℝ) ^ (2 * ℓ) := by ring
-  /-- Step 6 (the Rademacher term). Since $1-\delta^\ell\le1\le1+\log(1/\zeta)$,
-  $\frac{LT(1-\delta^\ell)}{(1-\delta)n}\le\frac{LT}{1-\delta}\cdot\frac{1+\log(1/\zeta)}n$;
+  /-- Step 5 (the Picard truncation term) is $c_3\delta^{2\ell}=M^2\delta^{2\ell}$.
+
+  Step 6 (the Rademacher term). Since $1-\delta^\ell\le1\le2\log2\le2\log(2/\zeta)$,
+  $\frac{LT(1-\delta^\ell)}{(1-\delta)n}\le\frac{2LT}{1-\delta}\cdot\frac{\log(2/\zeta)}n$;
   take square roots. -/
   have t4 : 16 * (24 * √(12 * Real.log 3)) * M ^ 2 *
         √(L * T * (1 - (δ : ℝ) ^ ℓ) / ((1 - (δ : ℝ)) * n)) ≤
-      16 * (24 * √(12 * Real.log 3)) * M ^ 2 * √(L * T / (1 - (δ : ℝ))) *
-        √((1 + Real.log (1 / ζ)) / n) := by
+      16 * (24 * √(12 * Real.log 3)) * M ^ 2 * √(2 * L * T / (1 - (δ : ℝ))) *
+        √(Real.log (2 / ζ) / n) := by
     have e : (L : ℝ) * T * (1 - (δ : ℝ) ^ ℓ) / ((1 - (δ : ℝ)) * n) =
         L * T / (1 - (δ : ℝ)) * ((1 - (δ : ℝ) ^ ℓ) / n) := by
       field_simp
+    have e' : 2 * (L : ℝ) * T / (1 - (δ : ℝ)) * (Real.log (2 / ζ) / n) =
+        L * T / (1 - (δ : ℝ)) * (2 * Real.log (2 / ζ) / n) := by
+      field_simp
     have hle : (L : ℝ) * T * (1 - (δ : ℝ) ^ ℓ) / ((1 - (δ : ℝ)) * n) ≤
-        L * T / (1 - (δ : ℝ)) * ((1 + Real.log (1 / ζ)) / n) := by
-      rw [e]
+        2 * L * T / (1 - (δ : ℝ)) * (Real.log (2 / ζ) / n) := by
+      rw [e, e']
       exact mul_le_mul_of_nonneg_left
         (div_le_div_of_nonneg_right (by linarith) hn'.le) hA
     have h1 := mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hle)
       (by positivity : (0 : ℝ) ≤ 16 * (24 * √(12 * Real.log 3)) * M ^ 2)
-    rw [Real.sqrt_mul hA] at h1
+    rw [Real.sqrt_mul hA2] at h1
     refine h1.trans (le_of_eq ?_)
     ring
-  /-- Step 7 (the confidence term). $\log(4/\zeta)=\log4+\log(1/\zeta)\le2(1+\log(1/\zeta))$
-  because $\log4=2\log2\le2$, so $\frac{\log(4/\zeta)}{2n}\le\frac{1+\log(1/\zeta)}n$. -/
+  /-- Step 7 (the confidence term). For $0<\zeta\le1$,
+  $\frac{\log(4/\zeta)}{2n}\le\frac{\log(2/\zeta)}n$ (Lemma \ref{lem:no-confidence-term}). -/
   have t5 : 16 * M ^ 2 * √(Real.log (4 / ζ) / (2 * n)) ≤
-      16 * M ^ 2 * √((1 + Real.log (1 / ζ)) / n) := by
-    have hlog2 : Real.log 2 ≤ 1 := by
-      have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
-      linarith
-    have hlog4 : Real.log 4 = 2 * Real.log 2 := by
-      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
-      norm_num
-    have e4 : Real.log (4 / ζ) = Real.log 4 + Real.log (1 / ζ) := by
-      rw [Real.log_div (by norm_num) hζ.ne', Real.log_div one_ne_zero hζ.ne', Real.log_one]
-      ring
-    have hle : Real.log (4 / ζ) / (2 * n) ≤ (1 + Real.log (1 / ζ)) / n := by
-      rw [div_le_div_iff₀ (by positivity) hn']
-      nlinarith
-    exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hle) (by positivity)
+      16 * M ^ 2 * √(Real.log (2 / ζ) / n) :=
+    mul_le_mul_of_nonneg_left (sqrt_log_four_div_le hζ hζ1.le n) (by positivity)
   /-- Step 8. Add the five bounds; each coefficient $c_i$ is at most $C$ and the four
-  quantities $\eta$, $N^{-\gamma}$, $\delta^{2\ell}$, $\sqrt{(1+\log(1/\zeta))/n}$ are
+  quantities $\eta$, $N^{-\gamma}$, $\delta^{2\ell}$, $\sqrt{\log(2/\zeta)/n}$ are
   nonnegative. -/
   have s1 := mul_nonneg (add_nonneg (add_nonneg (add_nonneg hc2 hc3) hc4) zero_le_one) hη
   have s2 := mul_nonneg (add_nonneg (add_nonneg (add_nonneg hc1 hc3) hc4) zero_le_one) hP
   have s3 := mul_nonneg (add_nonneg (add_nonneg (add_nonneg hc1 hc2) hc4) zero_le_one) hD
   have s4 := mul_nonneg (add_nonneg (add_nonneg (add_nonneg hc1 hc2) hc3) zero_le_one) hX
-  rw [t3]
   linarith
 
 /-! ### Corollary F.10 -/
@@ -375,7 +375,7 @@ For the fixed parameters there are constants `c_η, C_H, C_ℓ, C_N, C_n, C_Λ >
 every `ε ∈ (0, 1)`, with `η = c_η ε`, there are networks `ρ_F` of width `H ≤ C_H / ε`, a depth
 `ℓ ≤ C_ℓ (1 + log (1/ε))` and a cutoff `1 ≤ N ≤ C_N ε^{-1/γ}` with
 `|Λ_N| ≤ C_Λ ε^{-d/γ}`, such that for every `ζ ∈ (0, 1)`, every
-`n ≥ C_n (1 + log (1/ζ)) / ε²` and every `q ≥ 1`, with probability at least `1 - ζ` every
+`n ≥ C_n log (2/ζ) / ε²` and every `q ≥ 1`, with probability at least `1 - ζ` every
 `η_erm`-approximate empirical risk minimizer has risk at most `ε + η_erm`. -/
 @[blueprint "cor:F:parameter-scaling"
   (title := /-- Parameter choices for a prescribed risk -/)
@@ -390,7 +390,7 @@ every `ε ∈ (0, 1)`, with `η = c_η ε`, there are networks `ρ_F` of width `
       \eta\asymp\varepsilon,\quad H=O(\varepsilon^{-1}),\quad
       \ell=O\!\left(1+\log\varepsilon^{-1}\right),\quad
       N=O(\varepsilon^{-1/\gamma}),\quad
-      n=O\!\left(\varepsilon^{-2}(1+\log(1/\zeta))\right).
+      n=O\!\left(\varepsilon^{-2}\log(2/\zeta)\right).
     \]
     The implied constants may depend on $R,M,L,T,\delta,R_0,d,s_0,\gamma$, but not on
     $\varepsilon,\zeta$, or $q$. The number of retained Fourier modes satisfies
@@ -408,7 +408,7 @@ every `ε ∈ (0, 1)`, with `η = c_η ε`, there are networks `ρ_F` of width `
     $\ell\le C_\ell(1+\log\varepsilon^{-1})$ and a cutoff $N\ge1$ with
     $N\le C_N\varepsilon^{-1/\gamma}$ and
     $|\Lambda_N|\le C_\Lambda\varepsilon^{-d/\gamma}$, for which: for every $\zeta\in(0,1)$,
-    every $n\ge C_n\varepsilon^{-2}(1+\log(1/\zeta))$, every $q\ge1$, all probability measures
+    every $n\ge C_n\varepsilon^{-2}\log(2/\zeta)$, every $q\ge1$, all probability measures
     $\nu$ on $U_{0,R}$ with $\nu(U_{0,R}\setminus U_0)=0$ and $\mu$ on $Q_T$, and every target
     $\mathcal G_{F_\ast}$, $F_\ast\in\mathcal F_{M,L}$, there is a measurable event of
     probability at least $1-\zeta$ over the trajectory-level sample on which every
@@ -436,7 +436,7 @@ theorem cor_F_parameter_scaling (h : KeyPara R M L T δ) {s₀ γ : ℝ} (hγ0 :
           1 ≤ N ∧ (N : ℝ) ≤ CN * ε ^ (-1 / γ) ∧
           ((UnitAddTorus.fejerBox (Fin d) N).card : ℝ) ≤ CΛ * ε ^ (-(d : ℝ) / γ) ∧
           ∀ ζ : ℝ, 0 < ζ → ζ < 1 → ∀ n q : ℕ,
-            Cn * (1 + Real.log (1 / ζ)) / ε ^ 2 ≤ n → 0 < q →
+            Cn * Real.log (2 / ζ) / ε ^ 2 ≤ n → 0 < q →
             ∀ (ν : Measure (InitialData (UnitAddTorus (Fin d)) R)) [IsProbabilityMeasure ν]
               (μ : Measure (QuerySpace (UnitAddTorus (Fin d)) T)) [IsProbabilityMeasure μ],
               ν (sobolevData d R s₀ R₀)ᶜ = 0 → ∀ Fstar : lipClass M L,
@@ -501,16 +501,17 @@ theorem cor_F_parameter_scaling (h : KeyPara R M L T δ) {s₀ γ : ℝ} (hγ0 :
     rw [card_fejerBox, Fintype.card_fin, Nat.cast_pow]
     rw [mul_pow, e] at h2
     exact h2
-  · /-- Step 5 (the sample size). If $n\ge16C^2(1+\log(1/\zeta))\varepsilon^{-2}$ then
-    $n\ge1$ and $\sqrt{(1+\log(1/\zeta))/n}\le\varepsilon/(4C)$. -/
+  · /-- Step 5 (the sample size). $\log(2/\zeta)>0$, so if
+    $n\ge16C^2\log(2/\zeta)\varepsilon^{-2}$ then $n\ge1$ and
+    $\sqrt{\log(2/\zeta)/n}\le\varepsilon/(4C)$. -/
     intro ζ hζ hζ1 n q hn hq ν _ μ _ hν Fstar
-    have hlogζ : 0 ≤ Real.log (1 / ζ) := Real.log_nonneg (by
-      rw [le_div_iff₀ hζ]
+    have hlogζ : 0 < Real.log (2 / ζ) := Real.log_pos (by
+      rw [lt_div_iff₀ hζ]
       linarith)
-    have hthr : 0 < 16 * C ^ 2 * (1 + Real.log (1 / ζ)) / ε ^ 2 := by positivity
+    have hthr : 0 < 16 * C ^ 2 * Real.log (2 / ζ) / ε ^ 2 := by positivity
     have hn' : (0 : ℝ) < n := hthr.trans_le hn
     have hn0 : 0 < n := by exact_mod_cast hn'
-    have hX : √((1 + Real.log (1 / ζ)) / n) ≤ ε / (4 * C) := by
+    have hX : √(Real.log (2 / ζ) / n) ≤ ε / (4 * C) := by
       rw [Real.sqrt_le_iff]
       refine ⟨by positivity, ?_⟩
       rw [div_le_iff₀ hn']
@@ -520,15 +521,15 @@ theorem cor_F_parameter_scaling (h : KeyPara R M L T δ) {s₀ γ : ℝ} (hγ0 :
         ring
       rw [e, le_div_iff₀ (by positivity)]
       linarith
-    /-- Step 6. Apply Lemma \ref{lem:torus-parameter-scaling-risk-bound}: each of the four
-    terms is at most $\varepsilon/(4C)$, so the risk is at most
-    $C\cdot4\cdot\frac\varepsilon{4C}+\eta_{\rm erm}=\varepsilon+\eta_{\rm erm}$. -/
-    obtain ⟨G, hG, hGprob, hGbound⟩ :=
-      hbound ν μ hν Fstar ℓ N n q hN1 hn0 hq H _ ρF hρF ζ hζ hζ1
-    refine ⟨G, hG, hGprob, fun S hS ηerm Fhat hFhat => (hGbound S hS ηerm Fhat hFhat).trans ?_⟩
+    /-- Step 6. Apply Lemma \ref{lem:torus-parameter-scaling-risk-bound} to the chosen $N$,
+    $\eta$ and networks: each of the four terms is at most $\varepsilon/(4C)$, so the risk is
+    at most $C\cdot4\cdot\frac\varepsilon{4C}+\eta_{\rm erm}=\varepsilon+\eta_{\rm erm}$. -/
+    obtain ⟨G, hG, hGprob, hGbound⟩ := hbound ν μ hν Fstar ℓ n q hn0 hq ζ hζ hζ1
+    refine ⟨G, hG, hGprob, fun S hS ηerm Fhat hFhat =>
+      (hGbound S hS N H _ ρF hN1 hρF ηerm Fhat hFhat).trans ?_⟩
     have e1 : 1 / (4 * C) * ε = ε / (4 * C) := by ring
     have h1 : 1 / (4 * C) * ε + (N : ℝ) ^ (-γ) + (δ : ℝ) ^ (2 * ℓ) +
-        √((1 + Real.log (1 / ζ)) / n) ≤ 4 * (ε / (4 * C)) := by
+        √(Real.log (2 / ζ) / n) ≤ 4 * (ε / (4 * C)) := by
       rw [e1]
       linarith
     have h2 := mul_le_mul_of_nonneg_left h1 hC0.le

@@ -17,8 +17,8 @@ times and on forecasts with an estimated equilibrium (`eq:ac-finite-gap`, and
   `Φstar` is an abstract map with `OrderScalarMap Φstar Y a b` (order preserving on the box,
   constants are mapped to constants through a continuous scalar map `Y : [a, b] → [a, b]`)
   such that `z_*` is the only fixed point of `Y` in `[a, b]`. For the scalar flow `Y = Y_T`
-  of `y' = F(y)` under `ass:rd` these properties are part of `prop:rd-true` (to be proved for
-  the grid later); `eq_rd_envelope` then recovers
+  of `y' = F(y)` under `ass:rd` these properties are part of `prop:rd-true` (proved for
+  the grid in `LongTime/Grid/Flow.lean`); `eq_rd_envelope` then recovers
   `R_C(JT) = max_{c ∈ {a, b}} |Y_{JT}(c) - z_*| → 0` from them.
 * **State space.** Grid functions `ι → ℝ` with `ι` finite and nonempty, the maximum norm
   (the `Pi` metric) and the pointwise order; the class is the order interval
@@ -47,8 +47,9 @@ times and on forecasts with an estimated equilibrium (`eq:ac-finite-gap`, and
   the strict comparison the hypothesis `j < J` of the draft is dropped (it is not needed).
 * **The interval `[1/2, 2]`.** The sentence "for `[a, b] = [1/2, 2]` the gap is at most
   `3 e^{-2JT}`" uses the explicit scalar Allen–Cahn flow (`eq:ac-entry`:
-  `R_C(JT) ≤ (3/2) e^{-2JT}`), which is not formalized yet. `cor_ac_tail` contains the
-  abstract step: if `R_C(JT) ≤ r`, the gap is at most `2 r`.
+  `R_C(JT) ≤ (3/2) e^{-2JT}`). `cor_ac_tail` contains the abstract step: if `R_C(JT) ≤ r`, the
+  gap is at most `2 r`; the sentence itself is `cor_ac_tail_gap` in
+  `LongTime/AllenCahn/Scalar.lean`.
 * **Finite times and estimated equilibria.** `order_finite_gap` is `eq:ac-finite-gap` for
   arbitrary reals `z` (the true constant) and `c` (the learned constant): the inequality needs
   neither uniqueness nor a fixed point. `order_finite_gap_apply` is the same bound at each
@@ -790,9 +791,10 @@ theorem ac_tail_lower (hstar : OrderScalarMap Φstar Y a b) (hhat : OrderScalarM
   is taken in $[0,\infty]$; the first assertion is $\sup_{k\ge J}E_k\le B_J$, so that it is
   finite and the difference in the display is a difference of real numbers. The sentence on
   $[a,b]=[1/2,2]$ needs the explicit scalar Allen--Cahn flow, which gives
-  $R_{\mathcal C_\sigma}(JT)\le\frac32e^{-2JT}$ and is not formalized; the statement
-  contains the step that does not depend on it: if $R_{\mathcal C}(JT)\le r$, the gap is
-  at most $2r$. In the last assertion $j$ is arbitrary ($j<J$ is not needed). -/)]
+  $R_{\mathcal C_\sigma}(JT)\le\frac32e^{-2JT}$; it is proved separately
+  (\texttt{claim:lt-ac-tail-half-two}). This statement contains the step that does not
+  depend on the flow: if $R_{\mathcal C}(JT)\le r$, the gap is at most $2r$. In the last
+  assertion $j$ is arbitrary ($j<J$ is not needed). -/)]
 theorem cor_ac_tail (hstar : OrderScalarMap Φstar Y a b) (hhat : OrderScalarMap Φhat Yhat a b)
     (hab : a ≤ b) (z : ℝ) (J : ℕ) :
     (⨆ k ≥ J, supRolloutError Φhat Φstar (Icc (fun _ => a) (fun _ => b)) k) ≤

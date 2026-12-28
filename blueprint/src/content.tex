@@ -22,8 +22,9 @@ Part I (the library \texttt{NeuralOperator}) follows the camera-ready version of
 long-time prediction with learned solution operators. Labels are the labels of the
 manuscripts; labels starting with \texttt{def:no-}, \texttt{lem:no-}, \texttt{def:tm-},
 \texttt{lem:tm-}, \texttt{lem:tf-}, \texttt{def:torus-}, \texttt{lem:torus-},
-\texttt{lem:fejer-}, \texttt{def:lt-} and \texttt{claim:lt-} were introduced by the
-formalization.
+\texttt{lem:fejer-}, \texttt{def:lt-}, \texttt{lem:lt-} and \texttt{claim:lt-}, and the
+labels of the chapter ``Extensions beyond the paper'' (\texttt{def:ext-}, \texttt{lem:ext-},
+\texttt{thm:ext-}), were introduced by the formalization.
 
 % One chapter per section of the paper; each chapter inputs the nodes of its modules, in
 % the order they are defined in Lean, with \inputleanmodule{<Library>.<Module>}.
@@ -55,6 +56,7 @@ formalization.
 
 \inputleanmodule{NeuralOperator.Generalization.Entropy}
 \inputleanmodule{NeuralOperator.Generalization.Scaling}
+\inputleanmodule{NeuralOperator.Generalization.ERM}
 
 \chapter{Long-time prediction by local rollout}
 
@@ -87,6 +89,25 @@ formalization.
 
 \inputleanmodule{NeuralOperator.Torus.RolloutDefs}
 \inputleanmodule{NeuralOperator.Torus.Rollout}
+\inputleanmodule{NeuralOperator.Torus.HolderData}
+\inputleanmodule{NeuralOperator.Torus.RolloutHolder}
+
+\chapter{Extensions beyond the paper}
+
+This chapter collects statements that go beyond the paper: they drop a hypothesis, strengthen
+a conclusion, or show by an example that a bound cannot be improved. None of them is used in
+the chapters above. Where an extension contains a statement of the paper as a special case
+(Theorems \ref{thm:generalization} and \ref{thm:torus-fno-generalization},
+Lemma \ref{lem:rademacher-torus}, Theorem \ref{thm:F:implementation-error-restated}), the
+module derives that statement again from the extension. The labels of this chapter contain
+\texttt{ext-}.
+
+\inputleanmodule{NeuralOperator.Extensions.TruncationOptimality}
+\inputleanmodule{NeuralOperator.Extensions.Agnostic}
+\inputleanmodule{NeuralOperator.Extensions.TightSupport}
+\inputleanmodule{NeuralOperator.Extensions.SemilinearRademacher}
+\inputleanmodule{NeuralOperator.Extensions.SemilinearTruncation}
+\inputleanmodule{NeuralOperator.Extensions.RolloutCompact}
 
 \part{Long-time prediction with learned solution operators}
 
@@ -104,16 +125,50 @@ formalization.
 \inputleanmodule{LongTime.Stat.LocalBound}
 \inputleanmodule{LongTime.Stat.Late}
 \inputleanmodule{LongTime.Stat.Direct}
+\inputleanmodule{LongTime.Stat.Uniform}
+
+\chapter{Finite horizons, entry into the local region and transfer between laws}
+
+\inputleanmodule{LongTime.Setting.FiniteHorizon}
+\inputleanmodule{LongTime.Stat.FiniteHorizon}
+\inputleanmodule{LongTime.Stat.Transfer}
+
+\chapter{A finite-sample bound from uniform covers}
+
+\inputleanmodule{LongTime.Setting.Dyadic}
+\inputleanmodule{LongTime.Stat.Dyadic}
 
 \chapter{Order and the limiting error}
 
 \inputleanmodule{LongTime.Order.Limit}
+\inputleanmodule{LongTime.Setting.OrderRisk}
+\inputleanmodule{LongTime.Order.Risk}
 
 \chapter{Picard-type and ETD-type models on a grid}
 
 \inputleanmodule{LongTime.PicardGrid.Defs}
 \inputleanmodule{LongTime.PicardGrid.Equivalence}
 \inputleanmodule{LongTime.PicardGrid.Order}
+\inputleanmodule{LongTime.PicardGrid.Norms}
+\inputleanmodule{LongTime.PicardGrid.Contract}
+\inputleanmodule{LongTime.PicardGrid.Stability}
+\inputleanmodule{LongTime.PicardGrid.Cover}
+
+\chapter{The heat semigroup and the true flow on a grid}
+
+\inputleanmodule{LongTime.Grid.Defs}
+\inputleanmodule{LongTime.Grid.Heat}
+\inputleanmodule{LongTime.Grid.Flow}
+
+\chapter{The Allen--Cahn equation}
+
+\inputleanmodule{LongTime.AllenCahn.Defs}
+\inputleanmodule{LongTime.AllenCahn.Scalar}
+\inputleanmodule{LongTime.Setting.AllenCahn}
+\inputleanmodule{LongTime.AllenCahn.Main}
+\inputleanmodule{LongTime.AllenCahn.GridFlow}
+\inputleanmodule{LongTime.Setting.AllenCahnTime}
+\inputleanmodule{LongTime.AllenCahn.Time}
 
 \part{General-purpose lemmas}
 
@@ -133,6 +188,13 @@ formalization.
 \inputleanmodule{NeuralOperator.ToMathlib.FejerHolder}
 \inputleanmodule{NeuralOperator.ToMathlib.TorusHeatSmoothing}
 \inputleanmodule{NeuralOperator.ToMathlib.TorusSobolev}
+\inputleanmodule{NeuralOperator.ToMathlib.TorusHolderCompact}
+\inputleanmodule{NeuralOperator.ToMathlib.SqrtIntegralSq}
+\inputleanmodule{NeuralOperator.ToMathlib.SampleCount}
+\inputleanmodule{NeuralOperator.ToMathlib.SchurTest}
+\inputleanmodule{NeuralOperator.ToMathlib.MatrixExpNonneg}
+\inputleanmodule{NeuralOperator.ToMathlib.CooperativeODE}
+\inputleanmodule{NeuralOperator.ToMathlib.BoundedLipschitzNet}
 
 \chapter{Lemmas for FoML}
 

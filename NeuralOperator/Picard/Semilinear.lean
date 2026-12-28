@@ -34,6 +34,10 @@ Theorem module for Appendix B of the paper: a sufficient condition on the equati
   with `δ`, `C_S = C`, `M` as stated (`rfl` lemmas). `prop_ass_app` collects everything.
 * `semilinear_solution_mild`: the solution operator `𝒢_ω` of this system solves the mild
   formulation (P').
+* `dist_semilinear_base_le`: every state of `U_M` lies within `M` of the base point `0`, so the
+  solutions satisfy the hypothesis `d(𝒢_ω(u₀), 0) ≤ M` of Lemmas 4.1 and 4.2 (the truncation
+  error `M δ^ℓ` for semilinear classes is `semilinear_truncation_error` in
+  `NeuralOperator/Torus/Contraction.lean`, which imports both this module and the lemmas).
 * `dist_semilinearPicardMap_nonlin_le`, `paramEDist_semilinear_le`: two equations with the same
   linear part and nonlinearities at uniform distance `η` on `[-M, M]` satisfy
   `d_Ω(ω, ω') ≤ T C η`.
@@ -406,6 +410,28 @@ theorem semilinear_solution_unique (h : IsSemilinearClass S F T R M C L δ) (ω 
   rw [semilinearPicardSystem_T]
   refine Subtype.ext (ContinuousMap.ext fun t => ?_)
   rw [semilinearPicardMap_apply h ω u₀ u t, ← hu t]
+
+/-! ### The state space is the ball around the base point -/
+
+/-- For a semilinear class, every state `u ∈ U_M` lies within `M` of the base point `0` of the
+Picard system. In particular `d(𝒢_ω(u₀), 0) ≤ M` for all `ω` and `u₀`: the hypothesis on the
+solution in Lemmas 4.1 and 4.2 (`lem_picard_error1`, `lem_picard_error2`) and in Theorem 5.1
+holds for every semilinear class. -/
+@[blueprint "lem:no-semilinear-ball"
+  (title := /-- The solutions of a semilinear class lie in the ball around the base point -/)
+  (statement := /-- Under the hypotheses of Proposition \ref{prop:ass_app}, the base point of
+    the semilinear Picard system is the zero function and every state $u\in U_M$ satisfies
+    $\|u-0\|_{L^\infty(Q_T)}\le M$. In particular
+    $\|\mathcal G_\omega(u_0)\|_{L^\infty(Q_T)}\le M$ for all $\omega$ and $u_0\in U_{0,R}$:
+    the hypothesis $d(\mathcal G_\omega[v],0)\le M$ of the formal
+    Lemmas \ref{lem:picard_error1} and \ref{lem:picard_error2} holds for every semilinear
+    class. -/)]
+theorem dist_semilinear_base_le (h : IsSemilinearClass S F T R M C L δ)
+    (u : SolutionSpace X T M) :
+    dist u (semilinearPicardSystem h).base ≤ (semilinearPicardSystem h).M := by
+  /-- $U_M$ is by definition the closed ball of radius $M$ around $0$ in
+  $C([0,T];C(X))$. -/
+  exact Metric.mem_closedBall.1 u.property
 
 /-! ### Dependence on the nonlinearity -/
 

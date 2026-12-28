@@ -18,8 +18,10 @@
 # Steps:
 #   1. lake build        All default targets, elaborated with the kernel on, in .lake/build
 #                        (never shared with the kernel-less builds of ./script/fast.sh).
-#   2. leanchecker       Replay the library's modules through Lean's kernel in a fresh
-#                        process, independently of the elaborator.
+#   2. leanchecker       Replay the modules of every default-target library through Lean's
+#                        kernel in a fresh process, independently of the elaborator. The build
+#                        products of modules whose source file no longer exists are removed
+#                        first (leanchecker replays every .olean under a library's name).
 #   3. lake check        Export the library with everything it imports and replay it through
 #                        the kernel; fails on `sorry` and on any non-standard axiom.
 #                        With `import Mathlib` this replays all of Mathlib: a long run.
@@ -63,6 +65,30 @@ build_step() {
   return "$status"
 }
 
+# The libraries that are default targets: what `lake build` builds and `lake check` exports.
+default_targets() {
+  sed -n -E 's/^defaultTargets[[:space:]]*=[[:space:]]*\[(.*)\].*/\1/p' lakefile.toml |
+    head -n 1 | tr -d '" ' | tr ',' ' '
+}
+
+# prune_stale_products <library>: Lake keeps the build products of a module whose source file
+# was deleted or renamed, and leanchecker replays every .olean it finds under the library's
+# name. Such a module is not part of the library any more, and its replay fails as soon as one
+# of its declarations has moved to another module. Remove its products (libraries whose
+# sources are not at the top of the repository are left alone).
+prune_stale_products() {
+  local lib="$1" olean mod
+  [ -d ".lake/build/lib/lean/$lib" ] && [ -d "$lib" ] || return 0
+  while IFS= read -r olean; do
+    mod="${olean#.lake/build/lib/lean/}"; mod="${mod%.olean}"
+    [ -f "$mod.lean" ] && continue
+    echo "  removing the build products of $mod (it has no source file)"
+    rm -f ".lake/build/lib/lean/$mod".olean* ".lake/build/lib/lean/$mod".ilean* \
+          ".lake/build/lib/lean/$mod".trace ".lake/build/ir/$mod".c* \
+          ".lake/build/ir/$mod".setup.json
+  done < <(find ".lake/build/lib/lean/$lib" -name '*.olean' | sort)
+}
+
 # run_step <variable> <command...>: run the command and record ok / FAILED with its duration.
 run_step() {
   local var="$1" t=$SECONDS; shift
@@ -94,17 +120,20 @@ summary() {
 main() {
   require_cmd lake "Install elan: https://github.com/leanprover/elan"
   require_lean_minor 35
-  local lib failed=0 extra=()
-  lib="$(project_lib_name)"
-  [ -n "$lib" ] || die "could not read the library name from lakefile.toml"
+  local lib libs failed=0 extra=()
+  libs="$(default_targets)"
+  [ -n "${libs// /}" ] || libs="$(project_lib_name)"
+  [ -n "${libs// /}" ] || die "could not read the library names from lakefile.toml"
   [ "$PARANOID" = 1 ] && extra+=(--paranoid)
   if [ "$LOCAL" = 1 ]; then SANDBOX="not needed (--local)"; else SANDBOX="not reached"; fi
 
   info "1/4 lake build (Lean's kernel on)"
   if ! run_step R_BUILD build_step; then summary; return 1; fi
 
-  info "2/4 leanchecker $lib (kernel replay of the library's modules)"
-  run_step R_REPLAY lake env leanchecker "$lib" || failed=1
+  info "2/4 leanchecker $libs (kernel replay of the libraries' modules)"
+  for lib in $libs; do prune_stale_products "$lib"; done
+  # shellcheck disable=SC2086  # one argument per library
+  run_step R_REPLAY lake env leanchecker $libs || failed=1
 
   if [ "$LOCAL" = 1 ]; then
     R_CHECK="skipped (--local)"; R_COMPARATOR="skipped (--local)"

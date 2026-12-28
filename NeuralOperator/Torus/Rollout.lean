@@ -5,9 +5,10 @@ import NeuralOperator.Rollout.Blockwise
 /-!
 # Long-time rollout of the Picard-type FNO (Appendix F.6)
 
-Theorem module for `thm:F:long-time-fno` and Remark `rem:F:oracle-long-time-local-error`: the
-specialization of the block-wise long-time error propagation (`thm_blockwise_long_time`,
-Theorem 6.1) to the torus Picard system and a Picard-type FNO local model.
+Theorem module for `thm:F:long-time-fno` and for the local error of the oracle implementation
+on a set of initial data (`lem:F:oracle-local-error-on-compact`): the specialization of the
+block-wise long-time error propagation (`thm_blockwise_long_time`, Theorem 6.1) to the torus
+Picard system and a Picard-type FNO local model.
 
 ## Statements
 
@@ -28,12 +29,15 @@ Theorem 6.1) to the torus Picard system and a Picard-type FNO local model.
 * `zero_mem_admissibleSet` and an `example`: the hypotheses are satisfiable for every `κ`
   (the zero initial datum is admissible because `F_*(0) = 0`).
 * `dist_fno_solution_le`, `localError_fno_oracle_le`, `blockRisk_fno_oracle_le`,
-  `rem_F_oracle_long_time_local_error` (`rem:F:oracle-long-time-local-error`): for a network
+  `rem_F_oracle_long_time_local_error` (`lem:F:oracle-local-error-on-compact`): for a network
   `ρ` that approximates `F_*` within `η` and a set `K` of initial data,
-  `‖Γ^FNO_{N,ℓ,ρ}(v) - 𝒢_*(v)‖ ≤ M δ^ℓ/(1-δ) + (1-δ^ℓ)/(1-δ) T η + a_{N,K}(ℓ)` for `v ∈ K`,
+  `‖Γ^FNO_{N,ℓ,ρ}(v) - 𝒢_*(v)‖ ≤ M δ^ℓ + (1-δ^ℓ)/(1-δ) T η + a_{N,K}(ℓ)` for `v ∈ K`,
   with `a_{N,K}(ℓ) = fourierError d h K ℓ N → 0` if `K` is compact; if the rollout-relevant
   states lie in `K`, the block-wise risk is at most
-  `(∑_{r=0}^{j} (1/(1-δ))^r)² (M δ^ℓ/(1-δ) + (1-δ^ℓ)/(1-δ) T η + a_{N,K}(ℓ))²`.
+  `(∑_{r=0}^{j} (1/(1-δ))^r)² (M δ^ℓ + (1-δ^ℓ)/(1-δ) T η + a_{N,K}(ℓ))²`. These are the two
+  displays of the remark on the oracle local error (Remark F.13), with the set `K` that
+  contains the rollout-relevant states as a hypothesis; the remark itself constructs such a
+  compact set, a ball of Hölder functions.
 
 ## Encoding and deviations
 
@@ -52,12 +56,14 @@ Theorem 6.1) to the torus Picard system and a Picard-type FNO local model.
 * **The local error** is finite on the torus (`≤ 2M`), so `ε_loc^{[κ]}` enters as a real number
   (`ENNReal.toReal`) without a finiteness hypothesis.
 * **Realizability**: `𝒢_* = 𝒢_{F_*}` with `F_* ∈ 𝓕_{M,L}` is explicit.
-* **The remark.** The network is any `ρ` with `IsReLUApprox L η F_* ρ`. The Fourier error is
-  `a_{N,K}(ℓ) = fourierError d h K ℓ N`, the supremum over `G ∈ 𝓕_{M,L}` and `u₀ ∈ K` of
-  `‖u^{(ℓ)}_{N,G,u₀} - u^{(ℓ)}_{G,u₀}‖`; it depends on `K` and `ℓ` only (not on `η`, `ρ`,
-  `F_*`). `K` is any subset of `U_{0,R}` for the inequalities and compact for `a_{N,K}(ℓ) → 0`.
-  The hypothesis "the rollout-relevant states are contained in `K`" is
-  `𝒱_κ(Γ^FNO_{N,ℓ,ρ}) ⊆ K`, for the `N` under consideration.
+* **The oracle local error.** The network is any `ρ` with `IsReLUApprox L η F_* ρ`. The
+  Fourier error is `a_{N,K}(ℓ) = fourierError d h K ℓ N`, the supremum over `G ∈ 𝓕_{M,L}` and
+  `u₀ ∈ K` of `‖u^{(ℓ)}_{N,G,u₀} - u^{(ℓ)}_{G,u₀}‖`; it depends on `K` and `ℓ` only (not on
+  `η`, `ρ`, `F_*`). `K` is any subset of `U_{0,R}` for the inequalities and compact for
+  `a_{N,K}(ℓ) → 0`. The hypothesis "the rollout-relevant states are contained in `K`" is
+  `𝒱_κ(Γ^FNO_{N,ℓ,ρ}) ⊆ K`, for the `N` under consideration. The Picard truncation term is
+  `M δ^ℓ`: the Picard iterate is compared directly with the fixed point, which lies within `M`
+  of the base point `0`.
 -/
 
 open Set Metric MeasureTheory Filter
@@ -492,7 +498,8 @@ measurable local model `Γ̂ : U_{0,R} → U_M` on the torus and `j < κ`,
     \eqref{eq:F:long-time-fno-bound}.
 
     \emph{Formalization.} The local model is any Borel measurable map
-    $\widehat\Gamma:U_{0,R}\to U_M$ (for the Picard-type FNO see the corollary below);
+    $\widehat\Gamma:U_{0,R}\to U_M$ (for the Picard-type FNO see
+    Lemma \ref{lem:no-torus-long-time-fno-relu});
     $\mathcal G_\ast=\mathcal G_{F_\ast}$ with $F_\ast\in\mathcal F_{M,L}$; $\Pi$ and $\mu$
     are probability measures on $U_{0,R}$ and $Q_T$; $U_0\subset U_{0,R}$ is a Borel set and
     $\Pi(U_0^{[\kappa]})>0$. The local error $\varepsilon_{\rm loc}^{[\kappa]}$ is finite
@@ -518,8 +525,10 @@ theorem thm_F_long_time_fno (h : KeyPara R M L T δ) (Fstar : lipClass M L)
 
 /-- **Theorem `thm:F:long-time-fno` for the Picard-type FNO** `Γ^FNO_{N,ℓ,ρ}`,
 `ρ ∈ 𝒩^ReLU_{H,M,L}`: the hypothesis on the local model is discharged. -/
-@[blueprint "thm:F:long-time-fno"
-  (statement := /-- (The Picard-type FNO.) Assume \eqref{key_para}. Let
+@[blueprint "lem:no-torus-long-time-fno-relu"
+  (title := /-- Long-time rollout of the Picard-type FNO of a ReLU network -/)
+  (statement := /-- (Theorem \ref{thm:F:long-time-fno} for the Picard-type FNO.) Assume
+    \eqref{key_para}. Let
     $\rho\in\mathcal N^{\rm ReLU}_{H,M,L}$, $N,\ell\in\mathbb N$,
     $F_\ast\in\mathcal F_{M,L}$, let $\Pi$ and $\mu$ be probability measures on $U_{0,R}$ and
     $Q_T$, $U_0\subset U_{0,R}$ a Borel set and $\kappa\in\mathbb N$ with
@@ -546,7 +555,8 @@ theorem thm_F_long_time_fno_reluClass (h : KeyPara R M L T δ) (Fstar : lipClass
         ((picardSystem d h).localError (torusTrace d h) Fstar U₀ κ
           (fno d N ℓ h.M_nonneg ρ)).toReal ^ 2 := by
   /-- $\Gamma^{\rm FNO}_{N,\ell,\rho}:U_{0,R}\to U_M$ is continuous
-  (Lemma \ref{lem:no-fno-continuous}), hence Borel measurable; apply the theorem. -/
+  (Lemma \ref{lem:no-fno-continuous}), hence Borel measurable; apply
+  Theorem \ref{thm:F:long-time-fno}. -/
   exact thm_F_long_time_fno d h Fstar ν μ hU₀ κ (continuous_fno d N ℓ h hρ).measurable hpos hj
 
 /-! ### Non-vacuity: the zero initial datum is admissible -/
@@ -615,18 +625,22 @@ example (h : KeyPara R M L T δ) (Fstar : lipClass M L) (κ : ℕ) :
   rw [Measure.dirac_apply_of_mem (zero_mem_admissibleSet d h Fstar (mem_univ _) κ)]
   exact one_ne_zero
 
-/-! ### Remark `rem:F:oracle-long-time-local-error` -/
+/-! ### The local error of the oracle implementation on a set of initial data
 
-/-- **Remark `rem:F:oracle-long-time-local-error`, the sup bound**: if the network `ρ`
-approximates `F ∈ 𝓕_{M,L}` within `η`, then for every `v ∈ K`
-`‖Γ^FNO_{N,ℓ,ρ}(v) - 𝒢_F(v)‖ ≤ M δ^ℓ/(1-δ) + (1-δ^ℓ)/(1-δ) T η + a_{N,K}(ℓ)`. -/
-@[blueprint "rem:F:oracle-long-time-local-error"
-  (statement := /-- (The sup bound.) Assume \eqref{key_para}. Let $F\in\mathcal F_{M,L}$, let
-    the ReLU network $\rho_F$ satisfy \eqref{eq:F:rho-F-approx} with $\eta$, and let
+The two displays of the remark on the oracle local error (Remark F.13), for a set `K` of initial
+data that contains the rollout-relevant states. -/
+
+/-- **The sup bound of the oracle implementation**: if the network `ρ` approximates
+`F ∈ 𝓕_{M,L}` within `η`, then for every `v ∈ K`
+`‖Γ^FNO_{N,ℓ,ρ}(v) - 𝒢_F(v)‖ ≤ M δ^ℓ + (1-δ^ℓ)/(1-δ) T η + a_{N,K}(ℓ)`. -/
+@[blueprint "lem:no-torus-oracle-sup-bound"
+  (title := /-- Sup bound of the oracle implementation on a set of initial data -/)
+  (statement := /-- Assume \eqref{key_para}. Let $F\in\mathcal F_{M,L}$, let the ReLU
+    network $\rho_F$ satisfy \eqref{eq:F:rho-F-approx} with $\eta$, and let
     $K\subset U_{0,R}$. Then for all $\ell$, $N$ and $v\in K$,
     \[
       \left\|\Gamma^{\rm FNO}_{N,\ell,\rho_F}(v)-\mathcal G_F(v)\right\|_{L^\infty(Q_T)}
-      \le\frac{M\delta^\ell}{1-\delta}+\frac{1-\delta^\ell}{1-\delta}\,T\eta
+      \le M\delta^\ell+\frac{1-\delta^\ell}{1-\delta}\,T\eta
         +a_{N,K}(\ell),
     \]
     where $a_{N,K}(\ell)$ is the Fourier truncation error
@@ -636,13 +650,13 @@ theorem dist_fno_solution_le (h : KeyPara R M L T δ)
     {F : lipClass M L} {ρ : ShallowReLU H} (hρ : IsReLUApprox L η F.val ρ)
     {v : InitialData (UnitAddTorus (Fin d)) R} (hv : v ∈ K) :
     dist (fno d N ℓ h.M_nonneg ρ v) ((picardSystem d h).solution F v) ≤
-      M * (δ : ℝ) ^ ℓ / (1 - (δ : ℝ)) + (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η +
+      M * (δ : ℝ) ^ ℓ + (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η +
         fourierError d h K ℓ N := by
   /-- Triangle inequality through the exact Picard iterate $u^{(\ell)}_{F,v}$: the first
   term is at most $\frac{1-\delta^\ell}{1-\delta}T\eta+a_{N,K}(\ell)$ by
   \eqref{eq:F:implementation-sup-error} with $U_0$ replaced by $K$, and the second
   one is the Picard truncation error
-  $\|u^{(\ell)}_{F,v}-\mathcal G_F(v)\|\le\frac{M\delta^\ell}{1-\delta}$
+  $\|u^{(\ell)}_{F,v}-\mathcal G_F(v)\|\le M\delta^\ell$
   (\eqref{eq:F:picard-truncation-error}, Lemma \ref{lem:picard_error1}). -/
   have h1 := dist_fno_iterate_le d h ℓ N hρ hv
   have h2 := picard_truncation_error d h F ℓ v
@@ -652,15 +666,16 @@ theorem dist_fno_solution_le (h : KeyPara R M L T δ)
 
 /-- The rollout-relevant local error of the oracle Picard-type FNO: if the rollout-relevant
 states lie in `K`, then
-`ε_loc^{[κ]} ≤ M δ^ℓ/(1-δ) + (1-δ^ℓ)/(1-δ) T η + a_{N,K}(ℓ)`. -/
-@[blueprint "rem:F:oracle-long-time-local-error"
-  (statement := /-- (The local error.) Assume \eqref{key_para}. Let
+`ε_loc^{[κ]} ≤ M δ^ℓ + (1-δ^ℓ)/(1-δ) T η + a_{N,K}(ℓ)`. -/
+@[blueprint "lem:no-torus-oracle-local-error"
+  (title := /-- Rollout-relevant local error of the oracle implementation -/)
+  (statement := /-- Assume \eqref{key_para}. Let
     $F_\ast\in\mathcal F_{M,L}$, let $\rho_{F_\ast}$ satisfy \eqref{eq:F:rho-F-approx} for
     $F_\ast$ with $\eta$, and assume
     $\mathcal V_\kappa(\Gamma^{\rm FNO}_{N,\ell,\rho_{F_\ast}})\subset K$. Then
     \[
       \varepsilon_{{\rm loc},N,\ell,\eta}^{[\kappa]}
-      \le\frac{M\delta^\ell}{1-\delta}+\frac{1-\delta^\ell}{1-\delta}\,T\eta
+      \le M\delta^\ell+\frac{1-\delta^\ell}{1-\delta}\,T\eta
         +a_{N,K}(\ell) .
     \] -/)]
 theorem localError_fno_oracle_le (h : KeyPara R M L T δ) (Fstar : lipClass M L)
@@ -671,18 +686,20 @@ theorem localError_fno_oracle_le (h : KeyPara R M L T δ) (Fstar : lipClass M L)
       (fno d N ℓ h.M_nonneg ρ) ⊆ K) :
     ((picardSystem d h).localError (torusTrace d h) Fstar U₀ κ
         (fno d N ℓ h.M_nonneg ρ)).toReal ≤
-      M * (δ : ℝ) ^ ℓ / (1 - (δ : ℝ)) + (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η +
+      M * (δ : ℝ) ^ ℓ + (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η +
         fourierError d h K ℓ N := by
+  /-- The right-hand side is a nonnegative real number that bounds
+  $\|\Gamma^{\rm FNO}_{N,\ell,\rho_{F_\ast}}(v)-\mathcal G_\ast(v)\|_{L^\infty(Q_T)}$ for
+  every $v\in K$ (Lemma \ref{lem:no-torus-oracle-sup-bound}), hence for every
+  rollout-relevant state; take the supremum. -/
   have hM := h.M_nonneg
-  have hδ : (0 : ℝ) < 1 - (δ : ℝ) := sub_pos.2 (by exact_mod_cast h.δ_lt_one)
   have h0 : (0 : ℝ) ∈ Icc (-M) M := ⟨by linarith, hM⟩
   have hη : 0 ≤ η := (abs_nonneg _).trans (hρ.approx ⟨0, h0⟩)
   have hc : 0 ≤ (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) := (picardSystem d h).geomFactor_nonneg ℓ
   have ha := fourierError_nonneg d h K ℓ N
-  have hnn : 0 ≤ M * (δ : ℝ) ^ ℓ / (1 - (δ : ℝ)) + (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η +
+  have hnn : 0 ≤ M * (δ : ℝ) ^ ℓ + (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η +
       fourierError d h K ℓ N := by
-    have h1 : 0 ≤ M * (δ : ℝ) ^ ℓ / (1 - (δ : ℝ)) :=
-      div_nonneg (mul_nonneg hM (pow_nonneg δ.coe_nonneg ℓ)) hδ.le
+    have h1 : 0 ≤ M * (δ : ℝ) ^ ℓ := mul_nonneg hM (pow_nonneg δ.coe_nonneg ℓ)
     have h2 : 0 ≤ (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η :=
       mul_nonneg (mul_nonneg hc h.T_nonneg) hη
     linarith
@@ -690,12 +707,13 @@ theorem localError_fno_oracle_le (h : KeyPara R M L T δ) (Fstar : lipClass M L)
   rw [edist_dist]
   exact ENNReal.ofReal_le_ofReal (dist_fno_solution_le d h ℓ N hρ (hK hv))
 
-/-- **Remark `rem:F:oracle-long-time-local-error`, the block-wise risk**: if the network `ρ`
-approximates `F_*` within `η` and the rollout-relevant states lie in `K`, then
+/-- **The block-wise risk of the oracle implementation**: if the network `ρ` approximates
+`F_*` within `η` and the rollout-relevant states lie in `K`, then
 `L_j^block[Γ^FNO_{N,ℓ,ρ}] ≤
-  (∑_{r=0}^{j} (1/(1-δ))^r)² (M δ^ℓ/(1-δ) + (1-δ^ℓ)/(1-δ) T η + a_{N,K}(ℓ))²`. -/
-@[blueprint "rem:F:oracle-long-time-local-error"
-  (statement := /-- (The block-wise risk.) Assume \eqref{key_para}. Let
+  (∑_{r=0}^{j} (1/(1-δ))^r)² (M δ^ℓ + (1-δ^ℓ)/(1-δ) T η + a_{N,K}(ℓ))²`. -/
+@[blueprint "lem:no-torus-oracle-block-risk"
+  (title := /-- Block-wise risk of the oracle implementation -/)
+  (statement := /-- Assume \eqref{key_para}. Let
     $F_\ast\in\mathcal F_{M,L}$, let $\rho_{F_\ast}$ satisfy \eqref{eq:F:rho-F-approx} for
     $F_\ast$ with $\eta$, let $\Pi$, $\mu$ be probability measures on $U_{0,R}$ and $Q_T$,
     $U_0\subset U_{0,R}$ a Borel set and $\Pi(U_0^{[\kappa]})>0$. If
@@ -704,7 +722,7 @@ approximates `F_*` within `η` and the rollout-relevant states lie in `K`, then
     \[
       L_j^{\rm block}\left[\Gamma^{\rm FNO}_{N,\ell,\rho_{F_\ast}}\right]
       \le\left(\sum_{r=0}^j\left(\frac1{1-\delta}\right)^r\right)^2
-      \left(\frac{M\delta^\ell}{1-\delta}+\frac{1-\delta^\ell}{1-\delta}\,T\eta
+      \left(M\delta^\ell+\frac{1-\delta^\ell}{1-\delta}\,T\eta
         +a_{N,K}(\ell)\right)^2 .
     \] -/)]
 theorem blockRisk_fno_oracle_le (h : KeyPara R M L T δ) (Fstar : lipClass M L)
@@ -720,62 +738,61 @@ theorem blockRisk_fno_oracle_le (h : KeyPara R M L T δ) (Fstar : lipClass M L)
     (picardSystem d h).blockRisk (torusTrace d h) Fstar ν μ U₀ κ
         (fno d N ℓ h.M_nonneg ρ) j ≤
       (∑ r ∈ Finset.range (j + 1), (1 / (1 - (δ : ℝ))) ^ r) ^ 2 *
-        (M * (δ : ℝ) ^ ℓ / (1 - (δ : ℝ)) + (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η +
+        (M * (δ : ℝ) ^ ℓ + (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η +
           fourierError d h K ℓ N) ^ 2 := by
-  /-- By the sup bound, $\varepsilon:=\frac{M\delta^\ell}{1-\delta}
-  +\frac{1-\delta^\ell}{1-\delta}T\eta+a_{N,K}(\ell)$ bounds
+  /-- By the sup bound (Lemma \ref{lem:no-torus-oracle-sup-bound}),
+  $\varepsilon:=M\delta^\ell+\frac{1-\delta^\ell}{1-\delta}T\eta+a_{N,K}(\ell)$ bounds
   $\|\Gamma^{\rm FNO}_{N,\ell,\rho_{F_\ast}}(v)-\mathcal G_\ast(v)\|_{L^\infty(Q_T)}$ on
   $K\supset\mathcal V_\kappa$; apply \eqref{eq:F:long-time-fno-bound} to the
   continuous local model $\Gamma^{\rm FNO}_{N,\ell,\rho_{F_\ast}}$. -/
   exact thm_F_long_time_fno_of_le d h Fstar ν μ hU₀ κ (continuous_fno d N ℓ h hρ.mem).measurable
     hpos (fun v hv => dist_fno_solution_le d h ℓ N hρ (hK hv)) hj
 
-/-- **Remark `rem:F:oracle-long-time-local-error` (oracle local-error specialization)**. Let
-`K ⊂ U_{0,R}` be compact and `ℓ` fixed. There is a sequence `a_{N,K}(ℓ) → 0` such that for
-every `N`, every `η` and every network `ρ` that approximates `F_*` within `η`: (a) the sup
-bound over `K` holds, and (b) whenever the rollout-relevant states of `Γ^FNO_{N,ℓ,ρ}` lie in
-`K`, the block-wise risks satisfy the long-time bound. -/
-@[blueprint "rem:F:oracle-long-time-local-error"
-  (title := /-- Oracle local-error specialization -/)
-  (statement := /-- If one considers the target-specific oracle implementation
-    $\Gamma^{\rm FNO}_{N,\ell,\rho_{F_\ast}}$ and if the rollout-relevant states are
-    contained in a fixed compact set
-    $K_\kappa\Subset C(\mathbb T^d)\cap U_{0,R}$, then the compactness argument in
-    the proof of Theorem \ref{thm:F:implementation-error-restated}, with $U_0$ replaced by
-    $K_\kappa$, yields a Fourier error $a_{N,K_\kappa}(\ell)\to0$ such that
+/-- **The oracle local error on a compact set of initial data**
+(`lem:F:oracle-local-error-on-compact`; the two displays of the remark on the oracle local
+error, Remark F.13). Let `K ⊂ U_{0,R}` be compact and `ℓ` fixed. There is a sequence
+`a_{N,K}(ℓ) → 0` such that for every `N`, every `η` and every network `ρ` that approximates
+`F_*` within `η`: (a) the sup bound over `K` holds, and (b) whenever the rollout-relevant states
+of `Γ^FNO_{N,ℓ,ρ}` lie in `K`, the block-wise risks satisfy the long-time bound. -/
+@[blueprint "lem:F:oracle-local-error-on-compact"
+  (title := /-- Oracle local error on a compact set of initial data -/)
+  (statement := /-- Assume \eqref{key_para}. Consider the oracle implementation
+    $\Gamma^{\rm FNO}_{N,\ell,\rho_{F_\ast}}$ of
+    Theorem \ref{thm:F:implementation-error-restated} and let $K\subset U_{0,R}$ be compact.
+    Define $a_{N,K}(\ell)$ as $a_N(\ell)$ with $U_0$ replaced by $K$; then
+    $a_{N,K}(\ell)\to0$ as $N\to\infty$. Combining the implementation and Picard truncation
+    bounds gives
     \[
-      \sup_{v\inK_\kappa}
+      \sup_{v\in K}
       \left\|\Gamma^{\rm FNO}_{N,\ell,\rho_{F_\ast}}(v)-\mathcal G_\ast(v)
       \right\|_{L^\infty(Q_T)}
-      \le\frac{M\delta^\ell}{1-\delta}+\frac{1-\delta^\ell}{1-\delta}\,T\eta
-        +a_{N,K_\kappa}(\ell).
+      \le M\delta^\ell+\frac{1-\delta^\ell}{1-\delta}\,T\eta
+        +a_{N,K}(\ell).
     \]
-    Consequently, for this oracle Picard-type FNO,
+    Consequently, if all rollout states of this oracle Picard-type FNO, including the exact
+    states, lie in $K$, then
     \[
       L_j^{\rm block}\left[\Gamma^{\rm FNO}_{N,\ell,\rho_{F_\ast}}\right]
       \le\left(\sum_{r=0}^j\left(\frac1{1-\delta}\right)^r\right)^2
-      \left(\frac{M\delta^\ell}{1-\delta}+\frac{1-\delta^\ell}{1-\delta}\,T\eta
-        +a_{N,K_\kappa}(\ell)\right)^2 .
+      \left(M\delta^\ell+\frac{1-\delta^\ell}{1-\delta}\,T\eta
+        +a_{N,K}(\ell)\right)^2 .
     \]
-    This illustrates how the local Picard truncation error, scalar-network approximation
-    error, and Fourier implementation error propagate over long time horizons. The Fourier
-    rank still appears only through the local implementation error, and the rollout itself
-    introduces no new statistical complexity term.
+    These are the two displays of Remark \ref{rem:F:oracle-long-time-local-error}, in which
+    $K$ is a ball of H\"older functions that is shown to contain all rollout states.
 
-    \emph{Formalization.} Assume \eqref{key_para}; $K_\kappa$ is a compact subset of
-    $U_{0,R}$, $\rho_{F_\ast}$ is any network with \eqref{eq:F:rho-F-approx} for $F_\ast$ and
-    $\eta$, and $a_{N,K_\kappa}(\ell)$ is the supremum
-    \eqref{eq:F:a-N-ell-definition} over $K_\kappa$, which depends on
-    $K_\kappa$ and $\ell$ only. The second bound holds for every $N$, every
-    probability measures $\Pi$, $\mu$, every Borel set $U_0$ and every $\kappa$, $j<\kappa$
-    with $\Pi(U_0^{[\kappa]})>0$ and
-    $\mathcal V_\kappa(\Gamma^{\rm FNO}_{N,\ell,\rho_{F_\ast}})\subsetK_\kappa$. -/)]
+    \emph{Formalization.} $\rho_{F_\ast}$ is any one-hidden-layer network with
+    \eqref{eq:F:rho-F-approx} for $F_\ast$ and $\eta$, and $a_{N,K}(\ell)$ is the supremum
+    \eqref{eq:F:a-N-ell-definition} over $K$, which depends on $K$ and $\ell$ only. The
+    second bound holds for every $N$, every probability measures $\Pi$, $\mu$, every Borel
+    set $U_0$ and every $\kappa$, $j<\kappa$ with $\Pi(U_0^{[\kappa]})>0$ and
+    $\mathcal V_\kappa(\Gamma^{\rm FNO}_{N,\ell,\rho_{F_\ast}})\subset K$; that the
+    rollout-relevant states lie in $K$ is a hypothesis here. -/)]
 theorem rem_F_oracle_long_time_local_error (h : KeyPara R M L T δ) (Fstar : lipClass M L)
     {K : Set (InitialData (UnitAddTorus (Fin d)) R)} (hK : IsCompact K) (ℓ : ℕ) :
     ∃ a : ℕ → ℝ, Tendsto a atTop (𝓝 0) ∧
       ∀ (N H : ℕ) (η : ℝ) (ρ : ShallowReLU H), IsReLUApprox L η Fstar.val ρ →
         (∀ v ∈ K, dist (fno d N ℓ h.M_nonneg ρ v) ((picardSystem d h).solution Fstar v) ≤
-          M * (δ : ℝ) ^ ℓ / (1 - (δ : ℝ)) + (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η + a N) ∧
+          M * (δ : ℝ) ^ ℓ + (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η + a N) ∧
         ∀ (ν : Measure (InitialData (UnitAddTorus (Fin d)) R)) [IsProbabilityMeasure ν]
           (μ : Measure (QuerySpace (UnitAddTorus (Fin d)) T)) [IsProbabilityMeasure μ]
           (U₀ : Set (InitialData (UnitAddTorus (Fin d)) R)) (κ j : ℕ),
@@ -786,8 +803,7 @@ theorem rem_F_oracle_long_time_local_error (h : KeyPara R M L T δ) (Fstar : lip
           (picardSystem d h).blockRisk (torusTrace d h) Fstar ν μ U₀ κ
               (fno d N ℓ h.M_nonneg ρ) j ≤
             (∑ r ∈ Finset.range (j + 1), (1 / (1 - (δ : ℝ))) ^ r) ^ 2 *
-              (M * (δ : ℝ) ^ ℓ / (1 - (δ : ℝ)) +
-                (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η + a N) ^ 2 := by
+              (M * (δ : ℝ) ^ ℓ + (1 - (δ : ℝ) ^ ℓ) / (1 - (δ : ℝ)) * T * η + a N) ^ 2 := by
   /-- Step 1. Take $a_{N,K}(\ell)$ as in \eqref{eq:F:a-N-ell-definition} with $U_0$
   replaced by $K$; it tends to $0$ because $K$ is compact
   (\eqref{eq:F:fourier-error-recursion}). -/

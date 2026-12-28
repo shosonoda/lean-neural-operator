@@ -46,9 +46,9 @@
     <div class="result">
       <p class="ok">All four steps passed: lake build, leanchecker, lake check, lake comparator</p>
       <dl>
-        <dt>Date</dt><dd>2026-12-26</dd>
-        <dt>Commit</dt><dd><code>dcfd1fe</code> of the development repository (branch <code>main</code>, clean checkout); the Lean sources (the two libraries, <code>comparator/Challenge.lean</code>, <code>comparator/Solution.lean</code>), <code>comparator.json</code>, <code>lakefile.toml</code>, <code>lake-manifest.json</code> and <code>lean-toolchain</code> of this repository are the ones of that commit</dd>
-        <dt>Theorems checked</dt><dd>60 (all of <code>comparator.json</code>: 45 of the first paper, 15 of the second manuscript)</dd>
+        <dt>Date</dt><dd>2026-12-28</dd>
+        <dt>Commit</dt><dd><code>98590a8</code> of the development repository (clean checkout); the Lean sources (the two libraries, <code>comparator/Challenge.lean</code>, <code>comparator/Solution.lean</code>), <code>comparator.json</code>, <code>lakefile.toml</code>, <code>lake-manifest.json</code> and <code>lean-toolchain</code> of this repository are the ones of that commit</dd>
+        <dt>Theorems checked</dt><dd>107 (all of <code>comparator.json</code>: 53 of the first paper, 54 of the second manuscript)</dd>
         <dt>Permitted axioms</dt><dd><code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code></dd>
         <dt>Toolchain</dt><dd>Lean <code>v4.37.0</code>, Mathlib <code>v4.37.0</code>; sandbox: bubblewrap (Linux, aarch64, Ubuntu 24.04)</dd>
         <dt>Not run</dt><dd><code>--paranoid</code> (the additional external checkers)</dd>
@@ -56,14 +56,14 @@
     </div>
     <p>Summary printed by <code>./script/verify.sh</code> at the end of the run:</p>
 <pre>==> Verification summary
-  date                2026-12-26
-  commit              dcfd1fe
+  date                2026-12-28
+  commit              98590a8
   toolchain           Lean v4.37.0
   sandbox             bwrap
-  1. lake build       ok (3 s); declarations using `sorry`: 0
-  2. leanchecker      ok (20 s)
-  3. lake check       ok (2602 s)
-  4. lake comparator  ok (114 s)
+  1. lake build       ok (2 s); declarations using `sorry`: 0
+  2. leanchecker      ok (30 s)
+  3. lake check       ok (2615 s)
+  4. lake comparator  ok (133 s)
 ==> Every requested step passed.</pre>
 
     <h2>What Comparator certifies</h2>
@@ -96,7 +96,11 @@
     <code>NeuralOperator.Setting.Picard</code>, <code>.Risk</code>, <code>.Rademacher</code>,
     <code>.Rollout</code>, <code>.Entropy</code>, <code>NeuralOperator.Torus.Defs</code>,
     <code>NeuralOperator.Torus.FNO</code>, <code>NeuralOperator.Torus.RolloutDefs</code>,
-    <code>LongTime.Setting.Rollout</code>, <code>LongTime.PicardGrid.Defs</code>,
+    <code>NeuralOperator.Torus.HolderData</code>,
+    <code>LongTime.Setting.Rollout</code>, <code>.FiniteHorizon</code>, <code>.Dyadic</code>,
+    <code>.OrderRisk</code>, <code>.AllenCahn</code>, <code>.AllenCahnTime</code>,
+    <code>LongTime.PicardGrid.Defs</code>, <code>.Norms</code>, <code>LongTime.Grid.Defs</code>,
+    <code>LongTime.AllenCahn.Defs</code>,
     <code>NeuralOperator.Picard.Semilinear</code> (which defines the hypothesis of
     <code>prop:ass_app</code>) and <code>NeuralOperator.Torus.SobolevData</code> (which defines the
     Sobolev ball of initial data and the constant of <code>prop:F:fourier-rate</code>); the
@@ -107,7 +111,7 @@
     assumptions (<code>picardMap_apply</code>, <code>picardSystem_T</code>,
     <code>approxPicardMap_apply</code>, <code>superposition_extend_apply</code>,
     <code>superposition_nonlin_apply</code>).
-    The statements are the paper's theorems (camera-ready version) in their Lean form,
+    The statements are the paper's theorems (final camera-ready version) in their Lean form,
     that is, with the corrections and generalizations described in the
     <a href="https://github.com/shosonoda/lean-neural-operator#deviations-from-the-printed-manuscript">README</a>.</p>
 
@@ -120,7 +124,8 @@
     <code>open</code> lines of each section reproduce the context of the source module so that both files
     elaborate to identical kernel terms.</p>
     <p>Not included: further parts and special cases of the listed statements that carry the same paper label,
-    the displays (<code>eq:</code> labels) and the helper lemmas of the two libraries; see
+    the displays (<code>eq:</code> labels) that are not rows of the tables below, the helper lemmas of the two
+    libraries, and the statements of <code>NeuralOperator/Extensions/</code>, which go beyond the paper; see
     <code>comparator/README.md</code>. They are covered by <code>lake check</code> (kernel replay of the whole
     library, standard axioms only), not by the statement comparison.</p>
 
@@ -131,60 +136,68 @@
     first and the form of the paper) has one row per theorem. A statement of the manuscripts that is not in the
     tables is not certified by this challenge.</p>
     <!-- MAPPING:BEGIN -->
-    <h3>First paper (library <code>NeuralOperator</code>): 45 theorems</h3>
+    <h3>First paper (library <code>NeuralOperator</code>): 53 theorems</h3>
     <div class="scroll">
     <table>
       <thead><tr><th>Paper label</th><th><code>NeuralOperator.Challenge.</code></th><th>Library theorem (<code>NeuralOperator.</code>)</th><th>Source file (<code>NeuralOperator/</code>)</th></tr></thead>
       <tbody>
-      <tr><td><code>prop:LWP</code> (i)</td><td><code>prop_LWP_i</code></td><td><code>prop_LWP_i</code></td><td><code>Picard/WellPosed.lean</code></td></tr>
-      <tr><td><code>prop:LWP</code> (ii)</td><td><code>prop_LWP_ii</code></td><td><code>prop_LWP_ii</code></td><td><code>Picard/WellPosed.lean</code></td></tr>
-      <tr><td><code>lem:picard_error1</code>, pointwise part (state space)</td><td><code>lem_picard_error1</code></td><td><code>lem_picard_error1</code></td><td><code>Picard/Truncation.lean</code></td></tr>
-      <tr><td><code>lem:picard_error1</code>, pointwise part (query points)</td><td><code>lem_picard_error1_eval</code></td><td><code>lem_picard_error1_eval</code></td><td><code>Picard/Truncation.lean</code></td></tr>
-      <tr><td><code>lem:picard_error1</code>, oracle part (true parameter)</td><td><code>lem_picard_error1_risk</code></td><td><code>lem_picard_error1_risk</code></td><td><code>Picard/Truncation.lean</code></td></tr>
-      <tr><td><code>lem:picard_error1</code>, oracle part (infimum)</td><td><code>lem_picard_error1_oracle</code></td><td><code>lem_picard_error1_oracle</code></td><td><code>Picard/Truncation.lean</code></td></tr>
-      <tr><td><code>lem:picard_error2</code>, pointwise part (state space)</td><td><code>lem_picard_error2</code></td><td><code>lem_picard_error2</code></td><td><code>Picard/Truncation.lean</code></td></tr>
-      <tr><td><code>lem:picard_error2</code>, pointwise part (query points)</td><td><code>lem_picard_error2_eval</code></td><td><code>lem_picard_error2_eval</code></td><td><code>Picard/Truncation.lean</code></td></tr>
-      <tr><td><code>lem:picard_error2</code>, oracle part (fixed reconstruction map)</td><td><code>lem_picard_error2_risk</code></td><td><code>lem_picard_error2_risk</code></td><td><code>Picard/Truncation.lean</code></td></tr>
-      <tr><td><code>lem:picard_error2</code>, oracle part (infimum, <code>ε_rec²(m)</code>)</td><td><code>lem_picard_error2_oracle</code></td><td><code>lem_picard_error2_oracle</code></td><td><code>Picard/Truncation.lean</code></td></tr>
-      <tr><td><code>rem:uniform-deviation</code>, explicit constants</td><td><code>rem_uniform_deviation</code></td><td><code>rem_uniform_deviation</code></td><td><code>Generalization/UniformDeviation.lean</code></td></tr>
-      <tr><td><code>rem:uniform-deviation</code>, form of the paper (<code>C = 16</code>, <code>√(log(2/ζ)/n)</code>)</td><td><code>rem_uniform_deviation_paper</code></td><td><code>rem_uniform_deviation_paper</code></td><td><code>Generalization/UniformDeviation.lean</code></td></tr>
-      <tr><td><code>thm:generalization</code> (i), explicit constants</td><td><code>thm_generalization_i</code></td><td><code>thm_generalization_i</code></td><td><code>Generalization/Main.lean</code></td></tr>
-      <tr><td><code>thm:generalization</code> (ii), fixed reconstruction map</td><td><code>thm_generalization_ii</code></td><td><code>thm_generalization_ii</code></td><td><code>Generalization/Main.lean</code></td></tr>
-      <tr><td><code>thm:generalization</code> (ii), with <code>ε_rec²(m)</code></td><td><code>thm_generalization_ii_rec</code></td><td><code>thm_generalization_ii_rec</code></td><td><code>Generalization/Main.lean</code></td></tr>
-      <tr><td><code>thm:generalization</code> (i), form of the paper (<code>C = 16</code>, <code>√(log(2/ζ)/n)</code>)</td><td><code>thm_generalization_i_paper</code></td><td><code>thm_generalization_i_paper</code></td><td><code>Generalization/Main.lean</code></td></tr>
-      <tr><td><code>thm:generalization</code> (ii), fixed reconstruction map, form of the paper</td><td><code>thm_generalization_ii_paper</code></td><td><code>thm_generalization_ii_paper</code></td><td><code>Generalization/Main.lean</code></td></tr>
-      <tr><td><code>thm:generalization</code> (ii), with <code>ε_rec²(m)</code>, form of the paper</td><td><code>thm_generalization_ii_rec_paper</code></td><td><code>thm_generalization_ii_rec_paper</code></td><td><code>Generalization/Main.lean</code></td></tr>
-      <tr><td><code>thm:generalization</code> (i), entropy form</td><td><code>thm_generalization_i_entropy</code></td><td><code>thm_generalization_i_entropy</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
-      <tr><td><code>thm:generalization</code> (ii), entropy form</td><td><code>thm_generalization_ii_entropy</code></td><td><code>thm_generalization_ii_entropy</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
-      <tr><td><code>cor:practical-scaling</code>, full information</td><td><code>cor_practical_scaling_i</code></td><td><code>cor_practical_scaling_i</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
-      <tr><td><code>cor:practical-scaling</code>, finite observations</td><td><code>cor_practical_scaling_ii</code></td><td><code>cor_practical_scaling_ii</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
-      <tr><td><code>cor:practical-scaling</code>, full information, form of the paper</td><td><code>cor_practical_scaling_i_paper</code></td><td><code>cor_practical_scaling_i_paper</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
-      <tr><td><code>cor:practical-scaling</code>, finite observations, form of the paper</td><td><code>cor_practical_scaling_ii_paper</code></td><td><code>cor_practical_scaling_ii_paper</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
-      <tr><td><code>thm:blockwise-long-time</code>, any bound <code>ε</code> of the local errors</td><td><code>thm_blockwise_long_time</code></td><td><code>thm_blockwise_long_time</code></td><td><code>Rollout/Blockwise.lean</code></td></tr>
-      <tr><td><code>thm:blockwise-long-time</code>, with <code>ε_loc^{[κ]}</code></td><td><code>thm_blockwise_long_time_localError</code></td><td><code>thm_blockwise_long_time_localError</code></td><td><code>Rollout/Blockwise.lean</code></td></tr>
-      <tr><td><code>prop:ass_app</code></td><td><code>prop_ass_app</code></td><td><code>prop_ass_app</code></td><td><code>Picard/Semilinear.lean</code></td></tr>
-      <tr><td>Remark B.2 (choice of a common local time)</td><td><code>rem_common_local_time</code></td><td><code>rem_common_local_time</code></td><td><code>Picard/Semilinear.lean</code></td></tr>
+      <tr><td><code>prop:LWP</code> (Proposition 3.2) (i)</td><td><code>prop_LWP_i</code></td><td><code>prop_LWP_i</code></td><td><code>Picard/WellPosed.lean</code></td></tr>
+      <tr><td><code>prop:LWP</code> (Proposition 3.2) (ii)</td><td><code>prop_LWP_ii</code></td><td><code>prop_LWP_ii</code></td><td><code>Picard/WellPosed.lean</code></td></tr>
+      <tr><td><code>lem:picard_error1</code> (Lemma 4.1), pointwise part (state space)</td><td><code>lem_picard_error1</code></td><td><code>lem_picard_error1</code></td><td><code>Picard/Truncation.lean</code></td></tr>
+      <tr><td><code>lem:picard_error1</code> (Lemma 4.1), pointwise part (query points)</td><td><code>lem_picard_error1_eval</code></td><td><code>lem_picard_error1_eval</code></td><td><code>Picard/Truncation.lean</code></td></tr>
+      <tr><td><code>lem:picard_error1</code> (Lemma 4.1), oracle part (true parameter)</td><td><code>lem_picard_error1_risk</code></td><td><code>lem_picard_error1_risk</code></td><td><code>Picard/Truncation.lean</code></td></tr>
+      <tr><td><code>lem:picard_error1</code> (Lemma 4.1), oracle part (infimum)</td><td><code>lem_picard_error1_oracle</code></td><td><code>lem_picard_error1_oracle</code></td><td><code>Picard/Truncation.lean</code></td></tr>
+      <tr><td><code>lem:picard_error2</code> (Lemma 4.2), pointwise part (state space)</td><td><code>lem_picard_error2</code></td><td><code>lem_picard_error2</code></td><td><code>Picard/Truncation.lean</code></td></tr>
+      <tr><td><code>lem:picard_error2</code> (Lemma 4.2), pointwise part (query points)</td><td><code>lem_picard_error2_eval</code></td><td><code>lem_picard_error2_eval</code></td><td><code>Picard/Truncation.lean</code></td></tr>
+      <tr><td><code>lem:picard_error2</code> (Lemma 4.2), oracle part (fixed reconstruction map)</td><td><code>lem_picard_error2_risk</code></td><td><code>lem_picard_error2_risk</code></td><td><code>Picard/Truncation.lean</code></td></tr>
+      <tr><td><code>lem:picard_error2</code> (Lemma 4.2), oracle part (infimum, <code>ε_rec²(m)</code>)</td><td><code>lem_picard_error2_oracle</code></td><td><code>lem_picard_error2_oracle</code></td><td><code>Picard/Truncation.lean</code></td></tr>
+      <tr><td><code>rem:uniform-deviation</code> (Remark D.1), explicit constants</td><td><code>rem_uniform_deviation</code></td><td><code>rem_uniform_deviation</code></td><td><code>Generalization/UniformDeviation.lean</code></td></tr>
+      <tr><td><code>rem:uniform-deviation</code> (Remark D.1), form of the paper (<code>C = 16</code>, <code>√(log(2/ζ)/n)</code>)</td><td><code>rem_uniform_deviation_paper</code></td><td><code>rem_uniform_deviation_paper</code></td><td><code>Generalization/UniformDeviation.lean</code></td></tr>
+      <tr><td><code>thm:generalization</code> (Theorem 5.1), part (i) alone, explicit constants</td><td><code>thm_generalization_i</code></td><td><code>thm_generalization_i</code></td><td><code>Generalization/Main.lean</code></td></tr>
+      <tr><td><code>thm:generalization</code> (Theorem 5.1), part (ii) alone, fixed reconstruction map, explicit constants</td><td><code>thm_generalization_ii</code></td><td><code>thm_generalization_ii</code></td><td><code>Generalization/Main.lean</code></td></tr>
+      <tr><td><code>thm:generalization</code> (Theorem 5.1), part (ii) alone, with <code>ε_rec²(m)</code>, explicit constants</td><td><code>thm_generalization_ii_rec</code></td><td><code>thm_generalization_ii_rec</code></td><td><code>Generalization/Main.lean</code></td></tr>
+      <tr><td><code>thm:generalization</code> (Theorem 5.1), part (i) alone, <code>C = 16</code>, <code>√(log(2/ζ)/n)</code></td><td><code>thm_generalization_i_paper</code></td><td><code>thm_generalization_i_paper</code></td><td><code>Generalization/Main.lean</code></td></tr>
+      <tr><td><code>thm:generalization</code> (Theorem 5.1), part (ii) alone, fixed reconstruction map, <code>C = 16</code>, <code>√(log(2/ζ)/n)</code></td><td><code>thm_generalization_ii_paper</code></td><td><code>thm_generalization_ii_paper</code></td><td><code>Generalization/Main.lean</code></td></tr>
+      <tr><td><code>thm:generalization</code> (Theorem 5.1), part (ii) alone, with <code>ε_rec²(m)</code>, <code>C = 16</code>, <code>√(log(2/ζ)/n)</code></td><td><code>thm_generalization_ii_rec_paper</code></td><td><code>thm_generalization_ii_rec_paper</code></td><td><code>Generalization/Main.lean</code></td></tr>
+      <tr><td><code>thm:generalization</code> (Theorem 5.1), the statement of the paper: (i) and (ii) on one event, <code>C = 20</code>, <code>√(log(2/ζ)/n)</code></td><td><code>thm_generalization</code></td><td><code>thm_generalization</code></td><td><code>Generalization/Main.lean</code></td></tr>
+      <tr><td><code>thm:generalization</code> (Theorem 5.1), part (i), entropy form</td><td><code>thm_generalization_i_entropy</code></td><td><code>thm_generalization_i_entropy</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
+      <tr><td><code>cor:practical-scaling</code> (Corollary 5.3), full-information bound alone, any depth <code>ℓ ≥ ℓ_n</code>, explicit constants</td><td><code>cor_practical_scaling_i</code></td><td><code>cor_practical_scaling_i</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
+      <tr><td><code>thm:generalization</code> (Theorem 5.1), part (ii), entropy form</td><td><code>thm_generalization_ii_entropy</code></td><td><code>thm_generalization_ii_entropy</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
+      <tr><td><code>cor:practical-scaling</code> (Corollary 5.3), finite-observation bound alone, any depth <code>ℓ ≥ ℓ_n</code>, explicit constants</td><td><code>cor_practical_scaling_ii</code></td><td><code>cor_practical_scaling_ii</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
+      <tr><td><code>cor:practical-scaling</code> (Corollary 5.3), full-information bound alone, depth <code>ℓ_n</code>, <code>C = 192</code>, <code>√(log(2/ζ)/n)</code></td><td><code>cor_practical_scaling_i_paper</code></td><td><code>cor_practical_scaling_i_paper</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
+      <tr><td><code>cor:practical-scaling</code> (Corollary 5.3), finite-observation bound alone, depth <code>ℓ_n</code>, one constant, <code>√(log(2/ζ)/n)</code></td><td><code>cor_practical_scaling_ii_paper</code></td><td><code>cor_practical_scaling_ii_paper</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
+      <tr><td><code>cor:practical-scaling</code> (Corollary 5.3), the statement of the paper: both bounds on one event, depth <code>ℓ_n</code></td><td><code>cor_practical_scaling</code></td><td><code>cor_practical_scaling</code></td><td><code>Generalization/Scaling.lean</code></td></tr>
+      <tr><td><code>thm:blockwise-long-time</code> (Theorem 6.1), any bound <code>ε</code> of the local errors</td><td><code>thm_blockwise_long_time</code></td><td><code>thm_blockwise_long_time</code></td><td><code>Rollout/Blockwise.lean</code></td></tr>
+      <tr><td><code>thm:blockwise-long-time</code> (Theorem 6.1), with <code>ε_loc^{[κ]}</code></td><td><code>thm_blockwise_long_time_localError</code></td><td><code>thm_blockwise_long_time_localError</code></td><td><code>Rollout/Blockwise.lean</code></td></tr>
+      <tr><td><code>prop:ass_app</code> (Proposition B.1)</td><td><code>prop_ass_app</code></td><td><code>prop_ass_app</code></td><td><code>Picard/Semilinear.lean</code></td></tr>
+      <tr><td><code>rem:B:common-time</code> (Remark B.2)</td><td><code>rem_common_local_time</code></td><td><code>rem_common_local_time</code></td><td><code>Picard/Semilinear.lean</code></td></tr>
       <tr><td>equation <code>picard-torus</code>: the nonlinear term is the pointwise composition</td><td><code>superposition_extend_apply</code></td><td><code>Torus.superposition_extend_apply</code></td><td><code>Torus/Contraction.lean</code></td></tr>
       <tr><td>equation <code>picard-torus</code>: Duhamel form of the torus Picard map</td><td><code>picardMap_apply</code></td><td><code>Torus.picardMap_apply</code></td><td><code>Torus/Contraction.lean</code></td></tr>
-      <tr><td><code>prop:torus-contraction</code></td><td><code>prop_torus_contraction</code></td><td><code>Torus.prop_torus_contraction</code></td><td><code>Torus/Contraction.lean</code></td></tr>
+      <tr><td>Assumption 3.1 on the torus with <code>C_S = 1</code> (Appendix F.1, the displays after <code>eq:F:small-time-conditions</code>; blueprint label <code>prop:torus-contraction</code>)</td><td><code>prop_torus_contraction</code></td><td><code>Torus.prop_torus_contraction</code></td><td><code>Torus/Contraction.lean</code></td></tr>
       <tr><td>torus Picard system: its maps are the torus Picard maps</td><td><code>picardSystem_T</code></td><td><code>Torus.picardSystem_T</code></td><td><code>Torus/Contraction.lean</code></td></tr>
-      <tr><td><code>lem:d-omega-torus</code></td><td><code>lem_d_omega_torus</code></td><td><code>Torus.lem_d_omega_torus</code></td><td><code>Torus/Contraction.lean</code></td></tr>
+      <tr><td>equation <code>eq:F:picard-truncation-error</code> (Appendix F.1)</td><td><code>picard_truncation_error</code></td><td><code>Torus.picard_truncation_error</code></td><td><code>Torus/Contraction.lean</code></td></tr>
+      <tr><td>the equation metric on the torus, <code>d_Ω(F, G) ≤ T ‖F - G‖_∞</code> (display of Appendix F.1; blueprint label <code>lem:d-omega-torus</code>)</td><td><code>lem_d_omega_torus</code></td><td><code>Torus.lem_d_omega_torus</code></td><td><code>Torus/Contraction.lean</code></td></tr>
+      <tr><td>the oracle bound <code>inf_b L[b] ≤ M² δ^{2ℓ}</code> on the torus (display of Appendix F.1; blueprint label <code>lem:no-torus-truncation-oracle</code>)</td><td><code>iInf_risk_b_le</code></td><td><code>Torus.iInf_risk_b_le</code></td><td><code>Torus/Contraction.lean</code></td></tr>
       <tr><td>equation <code>eq:F:approx-picard-map</code>: the nonlinear term is the pointwise composition</td><td><code>superposition_nonlin_apply</code></td><td><code>Torus.superposition_nonlin_apply</code></td><td><code>Torus/Implementation.lean</code></td></tr>
       <tr><td>equation <code>eq:F:approx-picard-map</code>: form of the approximate Picard map</td><td><code>approxPicardMap_apply</code></td><td><code>Torus.approxPicardMap_apply</code></td><td><code>Torus/Implementation.lean</code></td></tr>
-      <tr><td><code>thm:F:implementation-error-restated</code> (<code>thm:torus-implementation-error</code> without the rate, any compact <code>U₀</code>)</td><td><code>thm_torus_implementation_error</code></td><td><code>Torus.thm_torus_implementation_error</code></td><td><code>Torus/Implementation.lean</code></td></tr>
-      <tr><td><code>prop:F:fourier-rate</code>, with <code>(N+1)^{-γ}</code>, all <code>N</code></td><td><code>prop_F_fourier_rate</code></td><td><code>Torus.prop_F_fourier_rate</code></td><td><code>Torus/FourierRate.lean</code></td></tr>
-      <tr><td><code>prop:F:fourier-rate</code>, with <code>N^{-γ}</code>, <code>N ≥ 1</code></td><td><code>prop_F_fourier_rate_of_pos</code></td><td><code>Torus.prop_F_fourier_rate_of_pos</code></td><td><code>Torus/FourierRate.lean</code></td></tr>
-      <tr><td><code>thm:torus-implementation-error</code> (with the rate, <code>U₀</code> a Sobolev ball)</td><td><code>thm_torus_implementation_error_sobolev</code></td><td><code>Torus.thm_torus_implementation_error_sobolev</code></td><td><code>Torus/FourierRate.lean</code></td></tr>
-      <tr><td><code>lem:rademacher-torus</code></td><td><code>lem_rademacher_torus</code></td><td><code>Torus.lem_rademacher_torus</code></td><td><code>Torus/Rademacher.lean</code></td></tr>
-      <tr><td><code>thm:torus-fno-generalization</code>, explicit constants</td><td><code>thm_torus_fno_generalization</code></td><td><code>Torus.thm_torus_fno_generalization</code></td><td><code>Torus/Generalization.lean</code></td></tr>
-      <tr><td><code>thm:torus-fno-generalization</code>, form of the paper (<code>C = 1408</code>, <code>√(log(2/ζ)/n)</code>)</td><td><code>thm_torus_fno_generalization_paper</code></td><td><code>Torus.thm_torus_fno_generalization_paper</code></td><td><code>Torus/Generalization.lean</code></td></tr>
-      <tr><td><code>cor:F:parameter-scaling</code></td><td><code>cor_F_parameter_scaling</code></td><td><code>Torus.cor_F_parameter_scaling</code></td><td><code>Torus/ParameterScaling.lean</code></td></tr>
-      <tr><td><code>thm:F:long-time-fno</code></td><td><code>thm_F_long_time_fno</code></td><td><code>Torus.thm_F_long_time_fno</code></td><td><code>Torus/Rollout.lean</code></td></tr>
-      <tr><td><code>rem:F:oracle-long-time-local-error</code></td><td><code>rem_F_oracle_long_time_local_error</code></td><td><code>Torus.rem_F_oracle_long_time_local_error</code></td><td><code>Torus/Rollout.lean</code></td></tr>
+      <tr><td><code>thm:F:implementation-error-restated</code> (Theorem F.5; <code>thm:torus-implementation-error</code> without the rate, any compact <code>U₀</code>)</td><td><code>thm_torus_implementation_error</code></td><td><code>Torus.thm_torus_implementation_error</code></td><td><code>Torus/Implementation.lean</code></td></tr>
+      <tr><td><code>prop:F:fourier-rate</code> (Proposition F.6), with <code>(N+1)^{-γ}</code>, all <code>N</code></td><td><code>prop_F_fourier_rate</code></td><td><code>Torus.prop_F_fourier_rate</code></td><td><code>Torus/FourierRate.lean</code></td></tr>
+      <tr><td><code>prop:F:fourier-rate</code> (Proposition F.6), with <code>N^{-γ}</code>, <code>N ≥ 1</code></td><td><code>prop_F_fourier_rate_of_pos</code></td><td><code>Torus.prop_F_fourier_rate_of_pos</code></td><td><code>Torus/FourierRate.lean</code></td></tr>
+      <tr><td><code>thm:torus-implementation-error</code> (Theorem 7.2; with the rate, <code>U₀</code> a Sobolev ball)</td><td><code>thm_torus_implementation_error_sobolev</code></td><td><code>Torus.thm_torus_implementation_error_sobolev</code></td><td><code>Torus/FourierRate.lean</code></td></tr>
+      <tr><td><code>lem:rademacher-torus</code> (Lemma 7.3; restated as <code>lem:F:rademacher-torus-restated</code>, Lemma F.8)</td><td><code>lem_rademacher_torus</code></td><td><code>Torus.lem_rademacher_torus</code></td><td><code>Torus/Rademacher.lean</code></td></tr>
+      <tr><td>existence of the empirical risk minimizer of <code>thm:torus-fno-generalization</code> (first paragraph of the proof of Theorem F.9; blueprint label <code>lem:F:torus-erm-exists</code>)</td><td><code>exists_isERM</code></td><td><code>Torus.exists_isERM</code></td><td><code>Torus/Generalization.lean</code></td></tr>
+      <tr><td><code>thm:torus-fno-generalization</code> (Theorem 7.4; restated as <code>thm:F:torus-fno-generalization-restated</code>, Theorem F.9), approximate minimizers, explicit constants</td><td><code>thm_torus_fno_generalization</code></td><td><code>Torus.thm_torus_fno_generalization</code></td><td><code>Torus/Generalization.lean</code></td></tr>
+      <tr><td><code>thm:torus-fno-generalization</code> (Theorem 7.4; Theorem F.9), approximate minimizers, <code>C = 1408</code>, <code>√(log(2/ζ)/n)</code></td><td><code>thm_torus_fno_generalization_paper</code></td><td><code>Torus.thm_torus_fno_generalization_paper</code></td><td><code>Torus/Generalization.lean</code></td></tr>
+      <tr><td><code>thm:torus-fno-generalization</code> (Theorem 7.4; Theorem F.9), existence of the minimizer and the bound for exact minimizers, explicit constants</td><td><code>thm_torus_fno_generalization_argmin</code></td><td><code>Torus.thm_torus_fno_generalization_argmin</code></td><td><code>Torus/Generalization.lean</code></td></tr>
+      <tr><td><code>thm:torus-fno-generalization</code> (Theorem 7.4; Theorem F.9), the statement of the paper: existence of the minimizer, one event for all <code>N</code>, <code>η</code> and networks, <code>C = 1408</code>, <code>√(log(2/ζ)/n)</code></td><td><code>thm_torus_fno_generalization_argmin_paper</code></td><td><code>Torus.thm_torus_fno_generalization_argmin_paper</code></td><td><code>Torus/Generalization.lean</code></td></tr>
+      <tr><td><code>cor:F:parameter-scaling</code> (Corollary F.10)</td><td><code>cor_F_parameter_scaling</code></td><td><code>Torus.cor_F_parameter_scaling</code></td><td><code>Torus/ParameterScaling.lean</code></td></tr>
+      <tr><td><code>thm:F:long-time-fno</code> (Theorem F.12)</td><td><code>thm_F_long_time_fno</code></td><td><code>Torus.thm_F_long_time_fno</code></td><td><code>Torus/Rollout.lean</code></td></tr>
+      <tr><td><code>rem:F:oracle-long-time-local-error</code> (Remark F.13), the two bounds on an arbitrary compact set <code>K</code> (blueprint label <code>lem:F:oracle-local-error-on-compact</code>)</td><td><code>rem_F_oracle_long_time_local_error</code></td><td><code>Torus.rem_F_oracle_long_time_local_error</code></td><td><code>Torus/Rollout.lean</code></td></tr>
+      <tr><td><code>rem:F:oracle-long-time-local-error</code> (Remark F.13), with the Hölder ball as the common compact set</td><td><code>rem_F_oracle_long_time_local_error_holder</code></td><td><code>Torus.rem_F_oracle_long_time_local_error_holder</code></td><td><code>Torus/RolloutHolder.lean</code></td></tr>
       </tbody>
     </table>
     </div>
-    <h3>Second manuscript, a draft (library <code>LongTime</code>): 15 theorems</h3>
+    <h3>Second manuscript, a draft (library <code>LongTime</code>): 54 theorems</h3>
     <div class="scroll">
     <table>
       <thead><tr><th>Label of the draft</th><th><code>LongTime.Challenge.</code></th><th>Library theorem (<code>LongTime.</code>)</th><th>Source file (<code>LongTime/</code>)</th></tr></thead>
@@ -194,16 +207,55 @@
       <tr><td><code>rem:known</code>, worst-case error</td><td><code>rem_known</code></td><td><code>rem_known</code></td><td><code>Deterministic/Local.lean</code></td></tr>
       <tr><td><code>prop:refined</code></td><td><code>prop_refined</code></td><td><code>prop_refined</code></td><td><code>Deterministic/Local.lean</code></td></tr>
       <tr><td><code>lem:ball</code></td><td><code>lem_ball</code></td><td><code>lem_ball</code></td><td><code>Stat/LocalBound.lean</code></td></tr>
-      <tr><td><code>thm:late</code></td><td><code>thm_late</code></td><td><code>thm_late</code></td><td><code>Stat/Late.lean</code></td></tr>
+      <tr><td><code>thm:late</code>, for one fixed measurable map</td><td><code>thm_late</code></td><td><code>thm_late</code></td><td><code>Stat/Late.lean</code></td></tr>
       <tr><td><code>rem:known</code>, limiting test risk</td><td><code>rem_known_late</code></td><td><code>rem_known_late</code></td><td><code>Stat/Late.lean</code></td></tr>
       <tr><td><code>cor:power</code></td><td><code>cor_power</code></td><td><code>cor_power</code></td><td><code>Stat/Late.lean</code></td></tr>
       <tr><td><code>thm:direct</code></td><td><code>thm_direct</code></td><td><code>thm_direct</code></td><td><code>Stat/Direct.lean</code></td></tr>
-      <tr><td><code>thm:order-limit</code></td><td><code>thm_order_limit</code></td><td><code>thm_order_limit</code></td><td><code>Order/Limit.lean</code></td></tr>
-      <tr><td><code>cor:ac-tail</code> (upper bound and the two-sided bound of the gap)</td><td><code>cor_ac_tail</code></td><td><code>cor_ac_tail</code></td><td><code>Order/Limit.lean</code></td></tr>
+      <tr><td><code>eq:tail</code>, for one fixed map and each pair <code>J ≥ N</code></td><td><code>eq_tail</code></td><td><code>eq_tail</code></td><td><code>Stat/Uniform.lean</code></td></tr>
+      <tr><td><code>eq:fixed-horizon</code>, if the training risk tends to <code>0</code> in probability</td><td><code>eq_fixed_horizon</code></td><td><code>eq_fixed_horizon</code></td><td><code>Stat/Uniform.lean</code></td></tr>
+      <tr><td><code>eq:uniform</code>, if the training risk tends to <code>0</code> in probability</td><td><code>eq_uniform</code></td><td><code>eq_uniform</code></td><td><code>Stat/Uniform.lean</code></td></tr>
+      <tr><td><code>thm:uniform</code>, if the training risk tends to <code>0</code> in probability</td><td><code>thm_uniform</code></td><td><code>thm_uniform</code></td><td><code>Stat/Uniform.lean</code></td></tr>
+      <tr><td><code>thm:uniform</code>, with the hypothesis <code>eq:good</code> of the draft (blueprint label <code>cor:lt-uniform-good</code>)</td><td><code>thm_uniform_of_good</code></td><td><code>thm_uniform_of_good</code></td><td><code>Stat/Uniform.lean</code></td></tr>
+      <tr><td><code>thm:finite-risk</code>, for one fixed measurable Lipschitz map (both displays)</td><td><code>thm_finite_risk</code></td><td><code>thm_finite_risk</code></td><td><code>Stat/FiniteHorizon.lean</code></td></tr>
+      <tr><td><code>eq:miss</code></td><td><code>eq_miss</code></td><td><code>eq_miss</code></td><td><code>Stat/FiniteHorizon.lean</code></td></tr>
+      <tr><td><code>prop:entry</code>, for one fixed measurable map</td><td><code>prop_entry</code></td><td><code>prop_entry</code></td><td><code>Stat/FiniteHorizon.lean</code></td></tr>
+      <tr><td><code>prop:transfer</code></td><td><code>prop_transfer</code></td><td><code>prop_transfer</code></td><td><code>Stat/Transfer.lean</code></td></tr>
+      <tr><td><code>eq:penalty</code></td><td><code>eq_penalty</code></td><td><code>eq_penalty</code></td><td><code>Stat/Dyadic.lean</code></td></tr>
+      <tr><td><code>thm:dyadic</code></td><td><code>thm_dyadic</code></td><td><code>thm_dyadic</code></td><td><code>Stat/Dyadic.lean</code></td></tr>
+      <tr><td><code>eq:sample</code></td><td><code>eq_sample</code></td><td><code>eq_sample</code></td><td><code>Stat/Dyadic.lean</code></td></tr>
+      <tr><td><code>thm:order-limit</code>, abstract form</td><td><code>thm_order_limit</code></td><td><code>thm_order_limit</code></td><td><code>Order/Limit.lean</code></td></tr>
+      <tr><td><code>cor:ac-tail</code>, abstract form (upper bound and the two-sided bound of the gap)</td><td><code>cor_ac_tail</code></td><td><code>cor_ac_tail</code></td><td><code>Order/Limit.lean</code></td></tr>
+      <tr><td><code>thm:order-risk</code>, abstract form</td><td><code>thm_order_risk</code></td><td><code>thm_order_risk</code></td><td><code>Order/Risk.lean</code></td></tr>
+      <tr><td><code>prop:several</code>, abstract form</td><td><code>prop_several</code></td><td><code>prop_several</code></td><td><code>Order/Risk.lean</code></td></tr>
       <tr><td><code>prop:fno-equivalence</code></td><td><code>prop_fno_equivalence</code></td><td><code>prop_fno_equivalence</code></td><td><code>PicardGrid/Equivalence.lean</code></td></tr>
-      <tr><td><code>prop:rd-order</code></td><td><code>prop_rd_order</code></td><td><code>prop_rd_order</code></td><td><code>PicardGrid/Order.lean</code></td></tr>
-      <tr><td><code>lem:rd-sign</code></td><td><code>lem_rd_sign</code></td><td><code>lem_rd_sign</code></td><td><code>PicardGrid/Order.lean</code></td></tr>
+      <tr><td><code>prop:rd-order</code>, for a globally Lipschitz reaction</td><td><code>prop_rd_order</code></td><td><code>prop_rd_order</code></td><td><code>PicardGrid/Order.lean</code></td></tr>
+      <tr><td><code>lem:rd-sign</code>, for a globally Lipschitz reaction</td><td><code>lem_rd_sign</code></td><td><code>lem_rd_sign</code></td><td><code>PicardGrid/Order.lean</code></td></tr>
       <tr><td><code>lem:stage-box</code></td><td><code>lem_stage_box</code></td><td><code>lem_stage_box</code></td><td><code>PicardGrid/Order.lean</code></td></tr>
+      <tr><td><code>prop:rd-contract</code>, for secant slopes in <code>[-L_ρ, -μ]</code> on the whole line</td><td><code>prop_rd_contract</code></td><td><code>prop_rd_contract</code></td><td><code>PicardGrid/Contract.lean</code></td></tr>
+      <tr><td><code>prop:rd-contract</code>, for inputs in the box and secant slopes in <code>[-L_ρ, -μ]</code> on <code>[a, b]</code> only</td><td><code>prop_rd_contract_box</code></td><td><code>prop_rd_contract_box</code></td><td><code>PicardGrid/Contract.lean</code></td></tr>
+      <tr><td><code>lem:picard-stability</code>, the reaction term for two models with the same linear part, maximum norm (blueprint label <code>claim:lt-picard-stability-reaction</code>)</td><td><code>picardMap_sub_le_of_reaction</code></td><td><code>picardMap_sub_le_of_reaction</code></td><td><code>PicardGrid/Stability.lean</code></td></tr>
+      <tr><td><code>cor:picard-risk</code>, for a finite set of linear parts, maximum norm</td><td><code>cor_picard_risk</code></td><td><code>cor_picard_risk</code></td><td><code>PicardGrid/Cover.lean</code></td></tr>
+      <tr><td>the periodic grid Laplacian <code>A_h = -ν Δ_h</code>, <code>ν ≥ 0</code>, is a grid generator (blueprint label <code>lem:lt-grid-laplacian-generator</code>)</td><td><code>gridLaplacian_isGridGenerator</code></td><td><code>gridLaplacian_isGridGenerator</code></td><td><code>Grid/Heat.lean</code></td></tr>
+      <tr><td><code>eq:rd-domination</code>, the upper bound <code>𝓑_τ ≤ (∫₀^τ e^{λ s} ds) S_τ</code></td><td><code>duhamelMatrix_le</code></td><td><code>duhamelMatrix_le</code></td><td><code>Grid/Heat.lean</code></td></tr>
+      <tr><td>the heat pair <code>(e^{-τA}, ∫₀^τ e^{-sA} ds)</code> of a grid generator satisfies the entrywise hypotheses <code>GridPair</code> (blueprint label <code>lem:lt-grid-pair-heat</code>)</td><td><code>gridPair_heat</code></td><td><code>gridPair_heat</code></td><td><code>Grid/Heat.lean</code></td></tr>
+      <tr><td>the heat pair of a grid generator satisfies the conditions of <code>thm:ac-zeros</code> on <code>(S_τ, 𝓑_τ)</code>, with the scalar test <code>2 M L ∫₀^τ e^{λ s} ds ≤ 1</code> (blueprint label <code>lem:lt-ac-model-heat</code>)</td><td><code>acModelCondition_heat</code></td><td><code>acModelCondition_heat</code></td><td><code>Grid/Heat.lean</code></td></tr>
+      <tr><td><code>eq:rd-compare</code>, on the grid</td><td><code>eq_rd_compare</code></td><td><code>eq_rd_compare</code></td><td><code>Grid/Flow.lean</code></td></tr>
+      <tr><td><code>prop:rd-true</code>, on the grid</td><td><code>prop_rd_true</code></td><td><code>prop_rd_true</code></td><td><code>Grid/Flow.lean</code></td></tr>
+      <tr><td><code>eq:ac-true</code>, scalar form</td><td><code>eq_ac_true</code></td><td><code>eq_ac_true</code></td><td><code>AllenCahn/Scalar.lean</code></td></tr>
+      <tr><td><code>cor:ac-tail</code>, the case <code>[a, b] = [1/2, 2]</code>: the gap is at most <code>3 e^{-2JT}</code></td><td><code>cor_ac_tail_gap</code></td><td><code>cor_ac_tail_gap</code></td><td><code>AllenCahn/Scalar.lean</code></td></tr>
+      <tr><td>the numerical instance stated after <code>cor:ac-tail</code>: the gap is less than <code>6.19e-9</code> once <code>JT ≥ 10</code></td><td><code>ac_tail_gap_numeric</code></td><td><code>ac_tail_gap_numeric</code></td><td><code>AllenCahn/Scalar.lean</code></td></tr>
+      <tr><td><code>thm:ac-zeros</code></td><td><code>thm_ac_zeros</code></td><td><code>thm_ac_zeros</code></td><td><code>AllenCahn/Main.lean</code></td></tr>
+      <tr><td><code>cor:ac-data</code>, explicit bound (the paragraph on an explicit constant; blueprint label <code>lem:lt-ac-data-explicit</code>)</td><td><code>cor_ac_data_explicit</code></td><td><code>cor_ac_data_explicit</code></td><td><code>AllenCahn/Main.lean</code></td></tr>
+      <tr><td><code>cor:ac-data</code></td><td><code>cor_ac_data</code></td><td><code>cor_ac_data</code></td><td><code>AllenCahn/Main.lean</code></td></tr>
+      <tr><td>the exact time-<code>T</code> map of the grid Allen–Cahn equation satisfies the hypothesis <code>ACGridFlow</code> of <code>thm:ac-zeros</code> and <code>cor:ac-data</code> (blueprint label <code>lem:lt-ac-grid-flow-instance</code>)</td><td><code>acGridFlow</code></td><td><code>acGridFlow</code></td><td><code>AllenCahn/GridFlow.lean</code></td></tr>
+      <tr><td><code>thm:ac-zeros</code>, for the exact flow of the grid equation (blueprint label <code>cor:lt-ac-zeros-true</code>)</td><td><code>thm_ac_zeros_gridFlow</code></td><td><code>thm_ac_zeros_gridFlow</code></td><td><code>AllenCahn/GridFlow.lean</code></td></tr>
+      <tr><td><code>cor:ac-data</code>, explicit bound, for the exact flow of the grid equation (blueprint label <code>cor:lt-ac-data-explicit-true</code>)</td><td><code>cor_ac_data_explicit_gridFlow</code></td><td><code>cor_ac_data_explicit_gridFlow</code></td><td><code>AllenCahn/GridFlow.lean</code></td></tr>
+      <tr><td><code>cor:ac-data</code>, for the exact flow of the grid equation (blueprint label <code>cor:lt-ac-data-true</code>)</td><td><code>cor_ac_data_gridFlow</code></td><td><code>cor_ac_data_gridFlow</code></td><td><code>AllenCahn/GridFlow.lean</code></td></tr>
+      <tr><td><code>prop:ac-time</code>, for any bound <code>D_n</code> of the distance of <code>Ŷ_T</code> to <code>Y_T</code> on <code>I = [1/2, 3/2]</code></td><td><code>prop_ac_time</code></td><td><code>prop_ac_time</code></td><td><code>AllenCahn/Time.lean</code></td></tr>
+      <tr><td><code>eq:ac-d</code></td><td><code>eq_ac_d</code></td><td><code>eq_ac_d</code></td><td><code>AllenCahn/Time.lean</code></td></tr>
+      <tr><td><code>eq:ac-radius</code></td><td><code>eq_ac_radius</code></td><td><code>eq_ac_radius</code></td><td><code>AllenCahn/Time.lean</code></td></tr>
+      <tr><td><code>eq:ac-transient</code>, for the Picard-type grid model</td><td><code>eq_ac_transient</code></td><td><code>eq_ac_transient</code></td><td><code>AllenCahn/Time.lean</code></td></tr>
+      <tr><td><code>eq:time</code>, as a statement about numbers</td><td><code>eq_time</code></td><td><code>eq_time</code></td><td><code>AllenCahn/Time.lean</code></td></tr>
       </tbody>
     </table>
     </div>

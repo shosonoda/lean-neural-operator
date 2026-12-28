@@ -20,8 +20,15 @@ Theorem module for the torus example. Under the parameter condition `key_para`
 * `Torus.picardSystem_T`, `Torus.picardSystem_T_apply`: the Picard maps of the torus Picard
   system (which are guarded in the definition module) are the maps `𝒯_{F,u₀}` in Duhamel form;
   `Torus.picardSystem_eq_semilinear` identifies the system with the semilinear one.
-* `Torus.iterate_succ` (`notation_picardsol`), `Torus.picard_truncation_error`
-  (`eq:F:picard-truncation-error`), `Torus.solution_mild`, `Torus.solution_unique`.
+* `Torus.iterate_succ` (`notation_picardsol`), `Torus.solution_mild`, `Torus.solution_unique`.
+* The Picard truncation error. `semilinear_truncation_error` (for every semilinear class of
+  Proposition B.1) and `Torus.picard_truncation_error` (`eq:F:picard-truncation-error`):
+  `‖u^{(ℓ)}_{F,u₀} - 𝒢_F(u₀)‖_{L^∞(Q_T)} ≤ M δ^ℓ`, with no hypothesis beyond `key_para`,
+  because `U_M` is the closed ball of radius `M` around the base point `0`
+  (`Torus.dist_base_le`), which is the hypothesis on the solution of Lemma 4.1.
+  `Torus.abs_b_sub_solutionEval_le` is the bound at the query points, and
+  `Torus.risk_b_le`, `Torus.iInf_risk_b_le` are the oracle bounds
+  `L[b_{F_*,ℓ}] ≤ M² δ^{2ℓ}` and `inf_{b ∈ 𝓑_ℓ} L[b] ≤ M² δ^{2ℓ}` of Appendix F.1.
 * `Torus.lem_d_omega_torus`: `d_Ω(F, G) ≤ T ‖F - G‖_{L^∞([-M,M])}`; hence `F ↦ F` is
   `T`-Lipschitz from the class with the sup metric to `(Ω_eq, d_Ω)`
   (`Torus.lipschitzWith_toParam`) and the covering numbers of `(Ω_eq, d_Ω)` are bounded by
@@ -38,7 +45,8 @@ Theorem module for the torus example. Under the parameter condition `key_para`
 
 The abstract theorems (`prop_LWP_i`, `lem_picard_error1`, `thm_generalization_i`, ...) apply
 with `P := Torus.picardSystem d h`, for which `P.δ = δ`, `P.CS = 1`, `P.M = M` and
-`P.eval = SolutionSpace.eval` hold by `rfl`.
+`P.eval = SolutionSpace.eval` hold by `rfl`; their hypothesis `d(𝒢_F(v), 0) ≤ M` on the
+solutions is `Torus.dist_base_le`.
 
 All proofs of this module are complete relative to the statements of the two `ToMathlib`
 modules (heat semigroup, Duhamel operator) on which they depend.
@@ -48,6 +56,36 @@ open Set Metric
 open scoped NNReal ENNReal
 
 namespace NeuralOperator
+
+/-! ### The Picard truncation error of a semilinear class -/
+
+section Semilinear
+
+variable {X : Type*} [TopologicalSpace X] [CompactSpace X] {Ω : Type*} {T R M : ℝ}
+  {S : Ω → ℝ → C(X, ℝ) →L[ℝ] C(X, ℝ)} {F : Ω → ℝ → ℝ} {C L δ : ℝ≥0}
+
+/-- **Picard truncation error for semilinear classes** (Proposition B.1 and Lemma 4.1):
+`‖𝒯_{ω,u₀}^{[ℓ]}[0] - 𝒢_ω(u₀)‖_{L^∞(Q_T)} ≤ M δ^ℓ` for every `ω`, `ℓ` and `u₀ ∈ U_{0,R}`, with
+no hypothesis beyond those of Proposition B.1. -/
+@[blueprint "lem:no-semilinear-truncation"
+  (title := /-- Picard truncation error for semilinear classes -/)
+  (statement := /-- Under the hypotheses of Proposition \ref{prop:ass_app}, for every
+    $\omega$, $\ell\in\mathbb N$ and $u_0\in U_{0,R}$,
+    \[
+      \left\|\mathcal T_{\omega,u_0}^{[\ell]}[0]-\mathcal G_\omega(u_0)
+      \right\|_{L^\infty(Q_T)}\le M\delta^\ell .
+    \] -/)]
+theorem semilinear_truncation_error (h : IsSemilinearClass S F T R M C L δ) (ω : Ω) (ℓ : ℕ)
+    (u₀ : InitialData X R) :
+    dist ((semilinearPicardSystem h).iterate ω ℓ u₀) ((semilinearPicardSystem h).solution ω u₀) ≤
+      M * (δ : ℝ) ^ ℓ := by
+  /-- Lemma \ref{lem:picard_error1} for the semilinear Picard system, whose constants are
+  $\delta$ and $M$; its hypothesis $d(\mathcal G_\omega(u_0),0)\le M$ holds because $U_M$ is
+  the closed ball of radius $M$ around the base point $0$
+  (Lemma \ref{lem:no-semilinear-ball}). -/
+  exact lem_picard_error1 (semilinearPicardSystem h) ω ℓ u₀ (dist_semilinear_base_le h _)
+
+end Semilinear
 
 namespace Torus
 
@@ -337,38 +375,61 @@ theorem iterate_succ (h : KeyPara R M L T δ) (F : lipClass M L) (ℓ : ℕ)
       picardMap d F.val u₀ ((picardSystem d h).iterate F ℓ u₀) := by
   rw [PicardSystem.iterate_succ, picardSystem_T]
 
+/-- On the torus, `U_M` is the closed ball of radius `M` around the base point `0` of the Picard
+system: `‖u - 0‖_{L^∞(Q_T)} ≤ M` for every `u ∈ U_M`. In particular
+`d(𝒢_F(u₀), 0) ≤ M` for all `F` and `u₀`, which is the hypothesis on the solution of
+Lemmas 4.1 and 4.2 and of Theorem 5.1. -/
+@[blueprint "lem:no-torus-ball"
+  (title := /-- The solutions of the torus lie in the ball around the base point -/)
+  (statement := /-- Assume \eqref{key_para}. The base point of the torus Picard system is the
+    zero function, and every state $u\in U_M$ satisfies $\|u-0\|_{L^\infty(Q_T)}\le M$. In
+    particular $\|\mathcal G_F(u_0)\|_{L^\infty(Q_T)}\le M$ for all
+    $F\in\mathcal F_{M,L}$ and $u_0\in U_{0,R}$: the hypothesis
+    $d(\mathcal G_\omega[v],0)\le M$ of the formal Lemmas \ref{lem:picard_error1} and
+    \ref{lem:picard_error2} and of Theorem \ref{thm:generalization} holds on the torus. -/)]
+theorem dist_base_le (h : KeyPara R M L T δ) (u : SolutionSpace (UnitAddTorus (Fin d)) T M) :
+    dist u (picardSystem d h).base ≤ (picardSystem d h).M := by
+  /-- $U_M$ is the closed ball of radius $M$ around $0$ in $C([0,T];C(\mathbb T^d))$
+  (Lemma \ref{lem:no-carrier-ball}). -/
+  exact SolutionSpace.dist_zero_le h.M_nonneg u
+
 /-- **Picard truncation error on the torus** (`eq:F:picard-truncation-error`):
-`‖u^{(ℓ)}_{F,u₀} - 𝒢_F(u₀)‖_{L^∞(Q_T)} ≤ M δ^ℓ / (1 - δ)` for all `F ∈ 𝓕_{M,L}` and
-`u₀ ∈ U_{0,R}`. -/
+`‖u^{(ℓ)}_{F,u₀} - 𝒢_F(u₀)‖_{L^∞(Q_T)} ≤ M δ^ℓ` for all `F ∈ 𝓕_{M,L}` and `u₀ ∈ U_{0,R}`. -/
 @[blueprint "eq:F:picard-truncation-error"
   (title := /-- Picard truncation error on the torus -/)
-  (statement := /-- Assume \eqref{key_para}. By Lemma \ref{lem:picard_error1},
+  (statement := /-- Assume \eqref{key_para}. By Lemma \ref{lem:picard_error1}, we have the
+    Picard truncation error bound:
     \[
       \sup_{F\in\mathcal F_{M,L}}\sup_{u_0\in U_{0,R}}
       \left\|u_{F,u_0}^{(\ell)}-\mathcal G_F(u_0)\right\|_{L^\infty(Q_T)}
-      \le\frac{M\delta^\ell}{1-\delta}.
+      \le M\delta^\ell.
     \]
 
-    \emph{Formalization.} The bound is stated for every $F$ and $u_0$ (no supremum). -/)]
+    \emph{Formalization.} The bound is stated for every $F$, $u_0$ and $\ell\ge0$ (no
+    supremum). -/)]
 theorem picard_truncation_error (h : KeyPara R M L T δ) (F : lipClass M L) (ℓ : ℕ)
     (u₀ : InitialData (UnitAddTorus (Fin d)) R) :
     dist ((picardSystem d h).iterate F ℓ u₀) ((picardSystem d h).solution F u₀) ≤
-      M * (δ : ℝ) ^ ℓ / (1 - (δ : ℝ)) := by
+      M * (δ : ℝ) ^ ℓ := by
   /-- Lemma \ref{lem:picard_error1} for the torus Picard system, whose constants are
-  $\delta$ and $M$. -/
-  exact lem_picard_error1 (picardSystem d h) F ℓ u₀
+  $\delta$ and $M$; its hypothesis $d(\mathcal G_F(u_0),0)\le M$ holds because $U_M$ is the
+  ball of radius $M$ around the base point (Lemma \ref{lem:no-torus-ball}). -/
+  exact lem_picard_error1 (picardSystem d h) F ℓ u₀ (dist_base_le d h _)
 
-/-- Pointwise form of the Picard truncation error:
-`|b_{F,ℓ}(u₀, z) - 𝒢_F(u₀)(z)| ≤ M δ^ℓ / (1 - δ)`. -/
-@[blueprint "eq:F:picard-truncation-error"
-  (statement := /-- (Pointwise form.) $|b_{F,\ell}(u_0,z)-\mathcal G_F(u_0)(z)|\le
-    M\delta^\ell/(1-\delta)$ for
-    all $F\in\mathcal F_{M,L}$, $u_0\in U_{0,R}$ and $z\in Q_T$. -/)]
+/-- Pointwise form of the Picard truncation error on the torus:
+`|b_{F,ℓ}(u₀, z) - 𝒢_F(u₀)(z)| ≤ M δ^ℓ`. -/
+@[blueprint "lem:no-torus-truncation-eval"
+  (title := /-- Picard truncation error on the torus at the query points -/)
+  (statement := /-- Assume \eqref{key_para}. Then
+    $|b_{F,\ell}(u_0,z)-\mathcal G_F(u_0)(z)|\le M\delta^\ell$ for all
+    $F\in\mathcal F_{M,L}$, $u_0\in U_{0,R}$, $z\in Q_T$ and $\ell\ge0$. -/)]
 theorem abs_b_sub_solutionEval_le (h : KeyPara R M L T δ) (F : lipClass M L) (ℓ : ℕ)
     (u₀ : InitialData (UnitAddTorus (Fin d)) R) (z : QuerySpace (UnitAddTorus (Fin d)) T) :
     |(picardSystem d h).b F ℓ u₀ z - (picardSystem d h).solutionEval F u₀ z| ≤
-      M * (δ : ℝ) ^ ℓ / (1 - (δ : ℝ)) :=
-  lem_picard_error1_eval (picardSystem d h) F ℓ u₀ z
+      M * (δ : ℝ) ^ ℓ := by
+  /-- The pointwise part of Lemma \ref{lem:picard_error1} at the query points, with
+  Lemma \ref{lem:no-torus-ball}. -/
+  exact lem_picard_error1_eval (picardSystem d h) F ℓ u₀ z (dist_base_le d h _)
 
 /-- The solution operator `𝒢_F` of the torus Picard system solves the mild formulation of
 `∂ₜ u - Δ u = F(u)`, `u(0) = u₀`. -/
@@ -630,6 +691,59 @@ and 5 for the torus Picard system. -/
 theorem measurable_uncurry_solutionEval (h : KeyPara R M L T δ) (F : lipClass M L) :
     Measurable (Function.uncurry ((picardSystem d h).solutionEval F)) :=
   _root_.NeuralOperator.measurable_uncurry_solutionEval (picardSystem d h) rfl F
+
+/-! ### The oracle bound of the Picard class -/
+
+/-- **The risk of the truncated true model on the torus**: `L[b_{F_*,ℓ}] ≤ M² δ^{2ℓ}` for the
+target `𝒢_{F_*}`, `F_* ∈ 𝓕_{M,L}`, and all probability measures `ν` on `U_{0,R}` and `μ` on
+`Q_T`. -/
+@[blueprint "lem:no-torus-truncation-risk"
+  (title := /-- Risk of the truncated true model on the torus -/)
+  (statement := /-- Assume \eqref{key_para}. Let $\Pi$ and $\mu$ be probability measures on
+    $U_{0,R}$ and $Q_T$, $F_\ast\in\mathcal F_{M,L}$ and $\mathcal G_\ast=\mathcal G_{F_\ast}$.
+    Then $L[b_{F_\ast,\ell}]\le M^2\delta^{2\ell}$ for every $\ell\ge0$. -/)]
+theorem risk_b_le (h : KeyPara R M L T δ)
+    (ν : MeasureTheory.Measure (InitialData (UnitAddTorus (Fin d)) R))
+    [MeasureTheory.IsProbabilityMeasure ν]
+    (μ : MeasureTheory.Measure (QuerySpace (UnitAddTorus (Fin d)) T))
+    [MeasureTheory.IsProbabilityMeasure μ] (Fstar : lipClass M L) (ℓ : ℕ) :
+    risk ν μ ((picardSystem d h).solutionEval Fstar) ((picardSystem d h).b Fstar ℓ) ≤
+      M ^ 2 * (δ : ℝ) ^ (2 * ℓ) := by
+  /-- The oracle part of Lemma \ref{lem:picard_error1} for the true parameter: the Picard
+  models and the target are jointly measurable (Lemma \ref{lem:no-torus-measurable}), and
+  the solutions lie in the ball of radius $M$ around the base point
+  (Lemma \ref{lem:no-torus-ball}). -/
+  exact lem_picard_error1_risk (picardSystem d h) ν μ Fstar ℓ (measurable_uncurry_b d h Fstar ℓ)
+    (measurable_uncurry_solutionEval d h Fstar) (fun _ => dist_base_le d h _)
+
+/-- **The oracle bound of the Picard class on the torus** (Appendix F.1):
+`inf_{b ∈ 𝓑_ℓ^{Ω_eq}} L[b] ≤ M² δ^{2ℓ}` for the target `𝒢_{F_*}`, `F_* ∈ 𝓕_{M,L}`. -/
+@[blueprint "lem:no-torus-truncation-oracle"
+  (title := /-- Oracle bound of the Picard class on the torus -/)
+  (statement := /-- Assume \eqref{key_para}. Let $\Pi$ and $\mu$ be probability measures on
+    $U_{0,R}$ and $Q_T$, and let the target be $\mathcal G_\ast=\mathcal G_{F_\ast}$ with
+    $F_\ast\in\mathcal F_{M,L}$. By \eqref{eq:F:picard-truncation-error} and
+    Lemma \ref{lem:picard_error1}, we have
+    \[
+      \inf_{b\in\mathcal B_\ell^{\Omega_{\rm eq}}}L[b]\le M^2\delta^{2\ell}.
+    \]
+
+    \emph{Formalization.} The infimum is over $F\in\mathcal F_{M,L}$, for
+    $b=b_{F,\ell}$, and $\ell\ge0$. -/)]
+theorem iInf_risk_b_le (h : KeyPara R M L T δ)
+    (ν : MeasureTheory.Measure (InitialData (UnitAddTorus (Fin d)) R))
+    [MeasureTheory.IsProbabilityMeasure ν]
+    (μ : MeasureTheory.Measure (QuerySpace (UnitAddTorus (Fin d)) T))
+    [MeasureTheory.IsProbabilityMeasure μ] (Fstar : lipClass M L) (ℓ : ℕ) :
+    ⨅ F : lipClass M L,
+        risk ν μ ((picardSystem d h).solutionEval Fstar) ((picardSystem d h).b F ℓ) ≤
+      M ^ 2 * (δ : ℝ) ^ (2 * ℓ) := by
+  /-- The oracle part of Lemma \ref{lem:picard_error1} for the torus Picard system
+  (constants $\delta$ and $M$), with Lemmas \ref{lem:no-torus-measurable} and
+  \ref{lem:no-torus-ball}. -/
+  exact lem_picard_error1_oracle (picardSystem d h) ν μ Fstar ℓ
+    (fun F => measurable_uncurry_b d h F ℓ) (measurable_uncurry_solutionEval d h Fstar)
+    (fun _ => dist_base_le d h _)
 
 end Torus
 
