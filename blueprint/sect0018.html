@@ -12,10 +12,10 @@
 <meta name="generator" content="plasTeX" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Order and the limiting error</title>
-<link rel="next" href="sect0019.html" title="Picard-type and ETD-type models on a grid" />
-<link rel="prev" href="sect0017.html" title="Statistical generalization bounds" />
-<link rel="up" href="sect0014.html" title="Long-time prediction with learned solution operators" />
+<title>Statistical generalization bounds</title>
+<link rel="next" href="sect0019.html" title="Finite horizons, entry into the local region and transfer between laws" />
+<link rel="prev" href="sect0017.html" title="Deterministic error propagation" />
+<link rel="up" href="sect0015.html" title="Long-time prediction with learned solution operators" />
 <link rel="stylesheet" href="styles/theme-white.css" />
 <link rel="stylesheet" href="styles/amsthm.css" />
 <link rel="stylesheet" href="styles/showmore.css" />
@@ -72,40 +72,55 @@
 <li class="">
   <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
  </li>
+<li class="">
+  <a href="sect0014.html"><span class="toc_ref">13</span> <span class="toc_entry">Extensions beyond the paper</span></a>
+ </li>
 
   </ul>
  </li>
 <li class=" active">
-  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
+  <a href="sect0015.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
   <span class="expand-toc">▼</span>
   <ul class="sub-toc-1 active">
      <li class="">
-  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
  </li>
 <li class="">
-  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
- </li>
-<li class="">
-  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Deterministic error propagation</span></a>
  </li>
 <li class=" active current">
-  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Statistical generalization bounds</span></a>
  </li>
 <li class="">
-  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Finite horizons, entry into the local region and transfer between laws</span></a>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">18</span> <span class="toc_entry">A finite-sample bound from uniform covers</span></a>
+ </li>
+<li class="">
+  <a href="sect0021.html"><span class="toc_ref">19</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">20</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0023.html"><span class="toc_ref">21</span> <span class="toc_entry">The heat semigroup and the true flow on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0024.html"><span class="toc_ref">22</span> <span class="toc_entry">The Allen–Cahn equation</span></a>
  </li>
 
   </ul>
  </li>
 <li class="">
-  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <a href="sect0025.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+  <a href="sect0026.html"><span class="toc_ref">23</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
  </li>
 <li class="">
-  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+  <a href="sect0027.html"><span class="toc_ref">24</span> <span class="toc_entry">Lemmas for FoML</span></a>
  </li>
 
   </ul>
@@ -119,13 +134,13 @@
 
 
 <div class="main-text">
-<h1 id="a0000000019">16 Order and the limiting error</h1>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-order-invariant">
+<h1 id="a0000000019">16 Statistical generalization bounds</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:ball">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">300</span>
+    <span class="theorem_thmlabel">473</span>
     <div class="thm_header_extras">
 
     
@@ -133,9 +148,134 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-order-invariant">#</a>
+    <a class="icon proof" href="sect0018.html#lem:ball">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000444"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000713"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.lem_ball" class="lean_decl">LongTime.lem_ball</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(\Pi \) be a probability law on \(U_0\) and let \(h:U_0\to [0,\infty )\) be Borel measurable. If \(h(u)\le h(w)+\eta \| u-w\| _X\) for all \(w\in B_r(u)\), where \(\eta \ge 0\) and \(\Pi (B_r(u)){\gt}0\), then </p>
+<div class="displaymath" id="a0000000714">
+  \[  h(u)\le \eta r+\frac{\| h\| _{L^2(\Pi )}}{\sqrt{\Pi (B_r(u))}}.  \]
+</div>
+<p> In Lean \(\Pi \) is a finite measure, \(h^2\) is assumed integrable, and \(h\) is any real function (nonnegativity is not used). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000713">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 0. If \(h(u)\le \eta r\) there is nothing to prove; let \(c=h(u)-\eta r{\gt}0\). </p>
+<p>Step 1. On the ball, \(h(u)\le h(w)+\eta r\), that is \(0{\lt}c\le h(w)\), hence \(c^2\le h(w)^2\). Integrate over the ball: \(c^2\, \Pi (B_r(u))\le \int _{B_r(u)}h^2\, d\Pi \). (This is the conditional mean square of the draft’s proof; squaring the pointwise bound first makes Cauchy–Schwarz unnecessary, and only the integrability of \(h^2\) is used.) Then enlarge the domain of integration to the whole space. </p>
+<p>Step 2. Take square roots: \(c\le \| h\| _{L^2(\Pi )}/\sqrt{\Pi (B_r(u))}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-eta-bar">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">474</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0018.html#claim:lt-eta-bar">#</a>
+    
+    <a class="icon proof" href="sect0018.html#a0000000715"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.one_step_error_le_of_lipschitzOnWith" class="lean_decl">LongTime.one_step_error_le_of_lipschitzOnWith</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  If \(\operatorname {Lip}_{\overline B_R(u_\ast )}(\widehat\Phi )\le \widehat\delta \) and \(\operatorname {Lip}_{\overline B_R(u_\ast )}(\Phi _\ast )\le L_\ast \), then for \(w\in \overline B_R(u_\ast )\) and \(\bar\eta =\widehat\delta +L_\ast \), </p>
+<div class="displaymath" id="a0000000716">
+  \[  e_1(\widehat\Phi ;u_\ast )\le e_1(\widehat\Phi ;w)+\bar\eta \, \| w-u_\ast \| _X .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000715">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Triangle inequality: \(\| \widehat\Phi (u_\ast )-\Phi _\ast (u_\ast )\|  \le \| \widehat\Phi (u_\ast )-\widehat\Phi (w)\| +\| \widehat\Phi (w)-\Phi _\ast (w)\|  +\| \Phi _\ast (w)-\Phi _\ast (u_\ast )\| \); the first term is at most \(\widehat\delta \| w-u_\ast \| \) and the last one at most \(L_\ast \| w-u_\ast \| \) because \(u_\ast \) and \(w\) lie in the ball. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:empirical-ball">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">475</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0018.html#eq:empirical-ball">#</a>
+    
+    <a class="icon proof" href="sect0018.html#a0000000717"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -151,7 +291,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#def:lt-emp-risk">Definition 443</a></li>
+          
+          <li><a href="sect0016.html#def:lt-ball-count">Definition 444</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
         </ul>
     
@@ -171,7 +315,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.OrderScalarMap.iterate_mem_Icc" class="lean_decl">LongTime.OrderScalarMap.iterate_mem_Icc</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_empirical_ball" class="lean_decl">LongTime.eq_empirical_ball</a></li>
           
         </ul>
     
@@ -182,14 +326,15 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Suppose \(\widehat\Phi \) preserves order on \(\mathcal C=\{ a\mathbf1\le u\le b\mathbf1\} \) and \(\widehat\Phi (c\mathbf1)=\widehat Y_T(c)\mathbf1\) for a continuous \(\widehat Y_T:[a,b]\to [a,b]\). Then \(\widehat\Phi (\mathcal C)\subseteq \mathcal C\), the map \(\widehat Y_T\) is nondecreasing, and for \(u_0\in \mathcal C\) and \(J\ge 0\), </p>
-<div class="displaymath" id="a0000000445">
-  \[  \widehat Y_T^{\, J}(a)\mathbf1\le \widehat\Phi ^J(u_0)\le \widehat Y_T^{\, J}(b)\mathbf1 .  \]
+  <p>   Set \(b_n=e_1(\widehat\Phi _n;u_\ast )\) and \(\bar\eta =\widehat\delta +\operatorname {Lip}_{\overline B_R(u_\ast )}(\Phi _\ast )\). For \(0{\lt}r\le R\), let \(I_r=\{ i:u_{0,i}\in B_r(u_\ast )\} \) and \(N_r=|I_r|\). Each \(i\in I_r\) satisfies \(b_n\le \bar\eta r+e_1(\widehat\Phi _n;u_{0,i})\). If \(N_r{\gt}0\), averaging gives </p>
+<div class="displaymath" id="a0000000718">
+  \[  b_n\le \bar\eta r+ \left(\frac{1}{N_r}\sum _{i\in I_r}e_1(\widehat\Phi _n;u_{0,i})^2\right)^{\frac{1}{2}} \le \bar\eta r+\sqrt{\frac{n\widehat L_n[\widehat\Phi _n]}{N_r}}.  \]
 </div>
+<p> This inequality holds for each sample and every fit satisfying the local Lipschitz bound. In Lean the hypothesis is \(b_n\le e_1(\widehat\Phi _n;w)+\eta \| w-u_\ast \| _X\) for \(w\in B_r(u_\ast )\), for any \(\eta \ge 0\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000444">
+<div class="proof_wrapper" id="a0000000717">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -197,18 +342,19 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p>Step 1. Order preservation makes \(\widehat Y_T\) nondecreasing: for \(c\le c'\) in \([a,b]\), \(\widehat Y_T(c)\mathbf1=\widehat\Phi (c\mathbf1)\le \widehat\Phi (c'\mathbf1) =\widehat Y_T(c')\mathbf1\) (the grid is nonempty). </p>
-<p>Step 2. For \(u_0\in \mathcal C\), \(a\mathbf1\le \widehat Y_T(a)\mathbf1\le \widehat\Phi (u_0)\le \widehat Y_T(b)\mathbf1 \le b\mathbf1\). Thus \(\mathcal C\) is invariant. </p>
-<p>Step 3. Iteration yields \(\widehat Y_T^{\, J}(a)\mathbf1\le \widehat\Phi ^J(u_0)\le \widehat Y_T^{\, J}(b)\mathbf1\): if the bound holds at step \(J\), apply \(\widehat\Phi \), which preserves order on \(\mathcal C\), and use \(\widehat\Phi (\widehat Y_T^{\, J}(c)\mathbf1) =\widehat Y_T^{\, J+1}(c)\mathbf1\) for \(c\in \{ a,b\} \). </p>
+  <p> Step 1. For \(i\) with \(u_{0,i}\in B_r(u_\ast )\): \(b_n\le \eta r+e_1(\widehat\Phi _n;u_{0,i})\). If \(c=b_n-\eta r\le 0\) there is nothing to prove; otherwise \(c^2\le e_1(\widehat\Phi _n;u_{0,i})^2\). </p>
+<p>Step 2. Sum over the \(N_r\) such inputs: \(N_r\, c^2\le \sum _{i\in I_r}e_1(\widehat\Phi _n;u_{0,i})^2\). (Squaring before averaging replaces the Cauchy–Schwarz step of the draft.) </p>
+<p>Step 3. The sum over \(I_r\) is at most the sum over all inputs, which is \(n\widehat L_n[\widehat\Phi _n]\). Hence \(c\le \sqrt{n\widehat L_n[\widehat\Phi _n]/N_r}\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-order-const">
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-late-fixed-limit">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">301</span>
+    <span class="theorem_thmlabel">476</span>
+    <span class="theorem_thmtitle">Limiting test risk at a fixed point of the model</span>
     <div class="thm_header_extras">
 
     
@@ -216,9 +362,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-order-const">#</a>
+    <a class="icon proof" href="sect0018.html#claim:lt-late-fixed-limit">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000446"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000719"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -234,7 +380,15 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
+          
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
+          
+          <li><a href="sect0026.html#lem:tm-ball-rate">Theorem 956</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
         </ul>
     
@@ -254,7 +408,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.OrderScalarMap.iterate_const" class="lean_decl">LongTime.OrderScalarMap.iterate_const</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.tendsto_risk_of_isFixedPt" class="lean_decl">LongTime.tendsto_risk_of_isFixedPt</a></li>
           
         </ul>
     
@@ -265,11 +419,15 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">claim:lt-order-invariant</span>, for \(c\in [a,b]\) and \(J\ge 0\), \(\widehat\Phi ^J(c\mathbf1)=\widehat Y_T^{\, J}(c)\mathbf1\). </p>
+  <p>    Let <span class="ttfamily">ass:stat</span> and <span class="ttfamily">ass:attraction</span> hold and set \(b_n=e_1(\widehat\Phi _n;u_\ast )\). Suppose \(b_n\le (1-\widehat\delta )R\) and, for \(\Pi _{\mathrm{test}}\)-almost every \(u_0\), some \(j\) satisfies \(\widehat\Phi _n^j(u_0)\in \overline B_R(u_\ast )\). If \(\widehat u\in \overline B_R(u_\ast )\) is a fixed point of \(\widehat\Phi _n\), then </p>
+<div class="displaymath" id="a0000000720">
+  \[  \lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]=\| \widehat u-u_\ast \| _X^2, \qquad \lim _{J\to \infty }\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} =\| \widehat u-u_\ast \| _X .  \]
+</div>
+<p> The state space need not be complete. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000446">
+<div class="proof_wrapper" id="a0000000719">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -277,16 +435,19 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p>Induction on \(J\), since \(\widehat Y_T^{\, J}(c)\in [a,b]\). </p>
+  <p> Step 1. For almost every test input, the prediction enters the ball in finite time, stays there and converges to \(\widehat u\) (<span class="ttfamily">lem:tm-ball-rate</span>). All distances are bounded by \(\operatorname {diam}(U_0)\); dominated convergence gives \(\mathbb E\| \widehat u_J-\widehat u\| \to 0\). </p>
+<p>Step 2. The mean-square attraction of the true states and Jensen’s inequality \(\mathbb E\| u_J-u_\ast \| \le (\mathbb E\| u_J-u_\ast \| ^2)^{1/2}\) (the test law is a probability measure) give \(\mathbb E\| u_J-u_\ast \| \to 0\). </p>
+<p>Step 3. By the triangle inequality, \(\big|e_J(\widehat\Phi _n;u_0)-\| \widehat u-u_\ast \| \big| \le \| \widehat u_J-\widehat u\| +\| u_J-u_\ast \| \), and both \(e_J\) and \(\| \widehat u-u_\ast \| \) are at most \(\operatorname {diam}(U_0)\). Hence \(\big|L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]-\| \widehat u-u_\ast \| ^2\big| \le 2\operatorname {diam}(U_0)\bigl(\mathbb E\| \widehat u_J-\widehat u\|  +\mathbb E\| u_J-u_\ast \| \bigr)\to 0\). </p>
+<p>Step 4. Take square roots: \(\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]}\to \| \widehat u-u_\ast \| \). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-order-dist">
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:late">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">302</span>
+    <span class="theorem_thmlabel">477</span>
     <div class="thm_header_extras">
 
     
@@ -294,9 +455,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-order-dist">#</a>
+    <a class="icon proof" href="sect0018.html#eq:late">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000447"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000721"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -312,11 +473,19 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-invariant">Theorem 300</a></li>
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
+          
+          <li><a href="sect0018.html#claim:lt-late-fixed-limit">Theorem 476</a></li>
+          
+          <li><a href="sect0026.html#lem:tm-ball-fixed-point">Theorem 957</a></li>
+          
+          <li><a href="sect0026.html#lem:tm-ball-fixed-lower">Theorem 955</a></li>
+          
+          <li><a href="sect0026.html#lem:tm-ball-fixed-upper">Theorem 954</a></li>
           
         </ul>
     
@@ -336,7 +505,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.OrderScalarMap.dist_iterate_le" class="lean_decl">LongTime.OrderScalarMap.dist_iterate_le</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_late" class="lean_decl">LongTime.eq_late</a></li>
           
         </ul>
     
@@ -347,14 +516,14 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">claim:lt-order-invariant</span>, for \(u_0\in \mathcal C\), every real \(z\) and \(J\ge 0\), </p>
-<div class="displaymath" id="a0000000448">
-  \[  \| \widehat\Phi ^J(u_0)-z\mathbf1\| _X\le \max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-z| .  \]
+  <p>   Let <span class="ttfamily">ass:stat</span> and <span class="ttfamily">ass:attraction</span> hold and set \(b_n=e_1(\widehat\Phi _n;u_\ast )\). Suppose \(b_n\le (1-\widehat\delta )R\) and, for \(\Pi _{\mathrm{test}}\)-almost every \(u_0\), some \(j\) satisfies \(\widehat\Phi _n^j(u_0)\in \overline B_R(u_\ast )\). Then \(\widehat\Phi _n\) has a unique fixed point \(\widehat u_{\ast ,n}\) in this ball and </p>
+<div class="displaymath" id="a0000000722">
+  \[  \lim _{J\to \infty }\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} =\| \widehat u_{\ast ,n}-u_\ast \| _X ,\qquad \frac{b_n}{1+\widehat\delta }\le \| \widehat u_{\ast ,n}-u_\ast \| _X \le \frac{b_n}{1-\widehat\delta }.  \]
 </div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000447">
+<div class="proof_wrapper" id="a0000000721">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -362,16 +531,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> By the sandwich bound each value of \(\widehat\Phi ^J(u_0)\) lies in \([\widehat Y_T^{\, J}(a),\widehat Y_T^{\, J}(b)]\), and the distance to \(z\) on an interval is largest at an endpoint. </p>
+  <p> Step 1. The inequality \(b_n\le (1-\widehat\delta )R\) makes \(\overline B_R(u_\ast )\) invariant under \(\widehat\Phi _n\). Since the ball is complete and \(\widehat\delta {\lt}1\), the contraction mapping theorem gives a unique fixed point \(\widehat u_{\ast ,n}\) in this ball (<span class="ttfamily">lem:tm-ball-fixed-point</span>). The fixed-point identity gives \(\big|b_n-\| \widehat u_{\ast ,n}-u_\ast \| \big|\le \widehat\delta \| \widehat u_{\ast ,n}-u_\ast \| \), hence the two bounds (<span class="ttfamily">lem:tm-ball-fixed-lower</span>, <span class="ttfamily">lem:tm-ball-fixed-upper</span>); no contraction of the true map is used. </p>
+<p>Step 2. For this fixed point, <span class="ttfamily">claim:lt-late-fixed-limit</span> gives \(\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]}\to \| \widehat u_{\ast ,n}-u_\ast \| \): almost every prediction enters the ball and converges to \(\widehat u_{\ast ,n}\), the true states converge to \(u_\ast \) in mean square, and all distances are bounded by \(\operatorname {diam}(U_0)\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-order-radius">
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:mass">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">303</span>
+    <span class="theorem_thmlabel">478</span>
     <div class="thm_header_extras">
 
     
@@ -379,9 +549,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-order-radius">#</a>
+    <a class="icon proof" href="sect0018.html#eq:mass">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000449"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000723"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -397,13 +567,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-dist">Theorem 302</a></li>
+          <li><a href="sect0018.html#lem:ball">Theorem 473</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-const">Theorem 301</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
         </ul>
     
@@ -423,7 +593,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.OrderScalarMap.iSup_edist_iterate" class="lean_decl">LongTime.OrderScalarMap.iSup_edist_iterate</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_mass" class="lean_decl">LongTime.eq_mass</a></li>
           
         </ul>
     
@@ -434,15 +604,15 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">claim:lt-order-invariant</span> with \(a\le b\), for every real \(z\) and \(J\ge 0\), </p>
-<div class="displaymath" id="a0000000450">
-  \[  \sup _{u_0\in \mathcal C}\| \widehat\Phi ^J(u_0)-z\mathbf1\| _X =\max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-z| .  \]
+  <p>   Let \(b_n=e_1(\widehat\Phi _n;u_\ast )\). If \(u_\ast \in \operatorname {supp}\Pi _{\mathrm{train}}\), set \(\eta _\ast =\operatorname {Lip}_{\overline B_R(u_\ast )}(\widehat\Phi _n-\Phi _\ast )\). Then </p>
+<div class="displaymath" id="a0000000724">
+  \[  b_n\le \inf _{0{\lt}r\le R} \left\{ \eta _\ast r+\sqrt{\frac{L[\widehat\Phi _n,\Pi _{\rm train}]}{\Pi _{\mathrm{train}}(B_r(u_\ast ))}}\right\} .  \]
 </div>
-<p> With \(z=z_\ast \) the right-hand side is \(\widehat R_{\mathcal C}(J)\). </p>
+<p> In Lean: for every \(0{\lt}r\le R\) with \(\Pi _{\mathrm{train}}(B_r(u_\ast )){\gt}0\) and every \(\eta \ge 0\) with \(b_n\le e_1(\widehat\Phi _n;w)+\eta \| w-u_\ast \| _X\) on the ball. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000449">
+<div class="proof_wrapper" id="a0000000723">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -450,17 +620,16 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. By the sandwich bound each value of \(\widehat\Phi ^J(u_0)\) lies in \([\widehat Y_T^{\, J}(a),\widehat Y_T^{\, J}(b)]\), and the distance to \(z\) on an interval is largest at an endpoint (<span class="ttfamily">claim:lt-order-dist</span>). </p>
-<p>Step 2. Both endpoints are attained by the constant inputs \(a\mathbf1\) and \(b\mathbf1\), because \(\widehat\Phi ^J(c\mathbf1)=\widehat Y_T^{\, J}(c)\mathbf1\) (<span class="ttfamily">claim:lt-order-const</span>). </p>
+  <p> Apply <span class="ttfamily">lem:ball</span> to \(h=e_1(\widehat\Phi _n;\cdot )\), which is measurable and bounded by \(\operatorname {diam}(U_0)\), at the point \(u_\ast \): \(h(u_\ast )=b_n\) because \(\Phi _\ast (u_\ast )=u_\ast \), and \(\| h\| _{L^2(\Pi _{\rm train})}^2=L[\widehat\Phi _n,\Pi _{\rm train}]\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-radius-antitone">
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:late">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">304</span>
+    <span class="theorem_thmlabel">479</span>
     <div class="thm_header_extras">
 
     
@@ -468,9 +637,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-radius-antitone">#</a>
+    <a class="icon proof" href="sect0018.html#thm:late">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000451"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000725"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -486,17 +655,15 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0021.html#lem:tm-monotone-orbit-left">Theorem 361</a></li>
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-invariant">Theorem 300</a></li>
+          <li><a href="sect0018.html#eq:mass">Theorem 478</a></li>
           
-          <li><a href="sect0021.html#lem:tm-monotone-orbit-right">Theorem 362</a></li>
-          
-          <li><a href="sect0021.html#lem:tm-monotone-on-iterate">Theorem 360</a></li>
+          <li><a href="sect0018.html#eq:late">Theorem 477</a></li>
           
         </ul>
     
@@ -516,7 +683,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.OrderScalarMap.endpointRadius_antitone" class="lean_decl">LongTime.OrderScalarMap.endpointRadius_antitone</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.thm_late" class="lean_decl">LongTime.thm_late</a></li>
           
         </ul>
     
@@ -527,11 +694,18 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">claim:lt-order-invariant</span> with \(a\le b\), the sequence \(\widehat Y_T^{\, J}(a)\) is nondecreasing and \(\widehat Y_T^{\, J}(b)\) is nonincreasing, and the intervals they bound are nested. Thus, for every real \(z\), \(J\mapsto \max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-z|\) is nonincreasing; in particular \(\widehat R_{\mathcal C}(J)\) is nonincreasing. </p>
+  <p>   Let <span class="ttfamily">ass:attraction</span> hold and set \(b_n=e_1(\widehat\Phi _n;u_\ast )\). Suppose \(b_n\le (1-\widehat\delta )R\) and, for \(\Pi _{\mathrm{test}}\)-almost every \(u_0\), some \(j\) satisfies \(\widehat\Phi _n^j(u_0)\in \overline B_R(u_\ast )\). Then \(\widehat\Phi _n\) has a unique fixed point \(\widehat u_{\ast ,n}\) in this ball and </p>
+<div class="displaymath" id="a0000000726">
+  \[  \lim _{J\to \infty }\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} =\| \widehat u_{\ast ,n}-u_\ast \| _X .  \]
+</div>
+<p> Both bounds \(\frac{b_n}{1+\widehat\delta }\le \| \widehat u_{\ast ,n}-u_\ast \| _X\le \frac{b_n}{1-\widehat\delta }\) apply to this limit. If \(u_\ast \in \operatorname {supp}\Pi _{\mathrm{train}}\), set \(\eta _\ast =\operatorname {Lip}_{\overline B_R(u_\ast )}(\widehat\Phi _n-\Phi _\ast )\). Then </p>
+<div class="displaymath" id="a0000000727">
+  \[  b_n\le \inf _{0{\lt}r\le R} \left\{ \eta _\ast r+\sqrt{\frac{L[\widehat\Phi _n,\Pi _{\rm train}]}{\Pi _{\mathrm{train}}(B_r(u_\ast ))}}\right\} .  \]
+</div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000451">
+<div class="proof_wrapper" id="a0000000725">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -539,17 +713,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. \(\widehat Y_T\) is a nondecreasing self-map of \([a,b]\), so the orbit of \(a\) increases and the orbit of \(b\) decreases (<span class="ttfamily">lem:tm-monotone-orbit-left</span>, <span class="ttfamily">lem:tm-monotone-orbit-right</span>), and \(\widehat Y_T^{\, K}(a)\le \widehat Y_T^{\, K}(b)\): for \(J\le K\) the interval \([\widehat Y_T^{\, K}(a),\widehat Y_T^{\, K}(b)]\) lies in \([\widehat Y_T^{\, J}(a),\widehat Y_T^{\, J}(b)]\). </p>
-<p>Step 2. The distance from \(z\) to a point of an interval is at most the larger of the distances from \(z\) to its endpoints. Apply this to the two endpoints at step \(K\). </p>
+  <p> The first part is <span class="ttfamily">eq:late</span>. If \(u_\ast \) is in the training support, every ball \(B_r(u_\ast )\) has positive probability, and the second part is <span class="ttfamily">eq:mass</span>. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-radius-limit">
+<div class="theorem_thmwrapper theorem-style-plain" id="rem:known-late">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">305</span>
+    <span class="theorem_thmlabel">480</span>
+    <span class="theorem_thmtitle">A known equilibrium: the limiting test risk</span>
     <div class="thm_header_extras">
 
     
@@ -557,9 +731,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-radius-limit">#</a>
+    <a class="icon proof" href="sect0018.html#rem:known-late">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000452"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000728"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -575,15 +749,15 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
-          <li><a href="sect0021.html#lem:tm-monotone-orbit-greatest">Theorem 366</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-invariant">Theorem 300</a></li>
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
           
-          <li><a href="sect0021.html#lem:tm-monotone-orbit-least">Theorem 365</a></li>
+          <li><a href="sect0018.html#claim:lt-late-fixed-limit">Theorem 476</a></li>
           
         </ul>
     
@@ -603,7 +777,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.OrderScalarMap.exists_tendsto_endpointRadius" class="lean_decl">LongTime.OrderScalarMap.exists_tendsto_endpointRadius</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.rem_known_late" class="lean_decl">LongTime.rem_known_late</a></li>
           
         </ul>
     
@@ -614,14 +788,16 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">claim:lt-order-invariant</span> with \(a\le b\), the map \(\widehat Y_T\) has a least fixed point \(c_-\) and a greatest fixed point \(c_+\) in \([a,b]\), and for every real \(z\), </p>
-<div class="displaymath" id="a0000000453">
-  \[  \lim _{J\to \infty }\max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-z|=\max \{ |c_--z|,|c_+-z|\}  .  \]
+  <p>    If \(u_\ast \) is known, we can restrict a class of time maps \(\mathcal H\) to \(\{ \Phi \in \mathcal H:\Phi (u_\ast )=u_\ast \} \). Then \(e_1(\widehat\Phi ;u_\ast )=0\). Under the remaining assumptions of <span class="ttfamily">thm:late</span>, \(L_J\to 0\) for each fixed \(n\), without a local mass condition. </p>
+<p><em>Formalization.</em> For one fixed measurable map \(\widehat\Phi _n\) with \(\widehat\Phi _n(u_\ast )=u_\ast \): let <span class="ttfamily">ass:stat</span> and <span class="ttfamily">ass:attraction</span> hold and suppose that for \(\Pi _{\mathrm{test}}\)-almost every \(u_0\) some \(j\) satisfies \(\widehat\Phi _n^j(u_0)\in \overline B_R(u_\ast )\). Then \(b_n=e_1(\widehat\Phi _n;u_\ast )=0\) and </p>
+<div class="displaymath" id="a0000000729">
+  \[  \lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]=0 .  \]
 </div>
+<p> Compared with <span class="ttfamily">thm:late</span>: the hypothesis \(b_n\le (1-\widehat\delta )R\) holds automatically; the second part of that theorem (the bound of \(b_n\) through the training risk and the training mass of balls about \(u_\ast \)) is not used, so no training law appears; the state space need not be complete, because the fixed point of \(\widehat\Phi _n\) in the ball is \(u_\ast \). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000452">
+<div class="proof_wrapper" id="a0000000728">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -629,16 +805,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> \(\widehat Y_T\) is a continuous nondecreasing self-map of \([a,b]\), so \(\widehat Y_T^{\, J}(a)\uparrow c_-\) and \(\widehat Y_T^{\, J}(b)\downarrow c_+\) (<span class="ttfamily">lem:tm-monotone-orbit-least</span>, <span class="ttfamily">lem:tm-monotone-orbit-greatest</span>); the absolute value and the maximum are continuous. </p>
+  <p> Step 1. Both maps fix \(u_\ast \), so \(b_n=e_1(\widehat\Phi _n;u_\ast )=0\); in particular \(b_n\le (1-\widehat\delta )R\). </p>
+<p>Step 2. The point \(u_\ast \) is a fixed point of \(\widehat\Phi _n\) in the ball, so <span class="ttfamily">claim:lt-late-fixed-limit</span> with \(\widehat u=u_\ast \) gives \(L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\to \| u_\ast -u_\ast \| _X^2=0\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-radius-unique">
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-late-limit">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">306</span>
+    <span class="theorem_thmlabel">481</span>
     <div class="thm_header_extras">
 
     
@@ -646,9 +823,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-radius-unique">#</a>
+    <a class="icon proof" href="sect0018.html#claim:lt-late-limit">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000454"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000730"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -664,11 +841,15 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0018.html#claim:lt-radius-limit">Theorem 305</a></li>
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
+          
+          <li><a href="sect0018.html#eq:late">Theorem 477</a></li>
           
         </ul>
     
@@ -688,7 +869,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.OrderScalarMap.tendsto_endpointRadius_of_unique" class="lean_decl">LongTime.OrderScalarMap.tendsto_endpointRadius_of_unique</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.exists_tendsto_risk" class="lean_decl">LongTime.exists_tendsto_risk</a></li>
           
         </ul>
     
@@ -699,11 +880,14 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">claim:lt-order-invariant</span> with \(a\le b\), if every fixed point of \(\widehat Y_T\) in \([a,b]\) equals \(c\), then \(\max _{c'\in \{ a,b\} }|\widehat Y_T^{\, J}(c')-c|\to 0\) as \(J\to \infty \). </p>
+  <p>   Under the hypotheses of <span class="ttfamily">eq:late</span>, with \(d=\| \widehat u_{\ast ,n}-u_\ast \| _X\), </p>
+<div class="displaymath" id="a0000000731">
+  \[  \lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]=d^2,\qquad 0\le d\le \min \left\{ \operatorname {diam}(U_0),\frac{b_n}{1-\widehat\delta }\right\} .  \]
+</div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000454">
+<div class="proof_wrapper" id="a0000000730">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -711,16 +895,16 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> The least and the greatest fixed point in \([a,b]\) exist (<span class="ttfamily">claim:lt-radius-limit</span>) and both equal \(c\). </p>
+  <p> Take \(d=\| \widehat u_{\ast ,n}-u_\ast \| \) from <span class="ttfamily">eq:late</span>; it is at most \(\operatorname {diam}(U_0)\), and \(L_J=(\sqrt{L_J})^2\to d^2\) since \(L_J\ge 0\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-order-entry-one">
+<div class="theorem_thmwrapper theorem-style-plain" id="cor:power">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">307</span>
+    <span class="theorem_thmlabel">482</span>
     <div class="thm_header_extras">
 
     
@@ -728,9 +912,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-order-entry-one">#</a>
+    <a class="icon proof" href="sect0018.html#cor:power">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000455"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000732"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -746,13 +930,15 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-dist">Theorem 302</a></li>
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-const">Theorem 301</a></li>
+          <li><a href="sect0018.html#eq:mass">Theorem 478</a></li>
+          
+          <li><a href="sect0018.html#claim:lt-late-limit">Theorem 481</a></li>
           
         </ul>
     
@@ -772,7 +958,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.OrderScalarMap.forall_iterate_mem_closedBall_iff" class="lean_decl">LongTime.OrderScalarMap.forall_iterate_mem_closedBall_iff</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.cor_power" class="lean_decl">LongTime.cor_power</a></li>
           
         </ul>
     
@@ -783,11 +969,18 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">claim:lt-order-invariant</span> with \(a\le b\), for real \(z\), \(R\) and \(J\ge 0\): \(\widehat\Phi ^J(u_0)\in \overline B_R(z\mathbf1)\) for every \(u_0\in \mathcal C\) if and only if \(\max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-z|\le R\). </p>
+  <p>   Under the assumptions of <span class="ttfamily">thm:late</span>, suppose that for some \(c_\Pi ,\alpha {\gt}0\) and \(0{\lt}R_0\le R\), </p>
+<div class="displaymath" id="a0000000733">
+  \[  \Pi _{\mathrm{train}}(B_r(u_\ast ))\ge c_\Pi r^\alpha \quad (0{\lt}r\le R_0).  \]
+</div>
+<p> On the event \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\), if \(\varepsilon _n^{\frac{2}{\alpha +2}}\le R_0\), then </p>
+<div class="displaymath" id="a0000000734">
+  \[  \lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}] \le \frac{(\eta _\ast +c_\Pi ^{-\frac{1}{2}})^2}{(1-\widehat\delta )^2} (\varepsilon _n^2)^{\frac{2}{\alpha +2}} .  \]
+</div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000455">
+<div class="proof_wrapper" id="a0000000732">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -795,17 +988,18 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Necessity: the constant inputs \(a\mathbf1\) and \(b\mathbf1\) give \(|\widehat Y_T^{\, J}(a)-z|\le R\) and \(|\widehat Y_T^{\, J}(b)-z|\le R\) (<span class="ttfamily">claim:lt-order-const</span>). </p>
-<p>Sufficiency: <span class="ttfamily">claim:lt-order-dist</span>. </p>
+  <p> Step 1. If \(\varepsilon _n{\gt}0\), use \(r=\varepsilon _n^{\frac{2}{\alpha +2}}\le R_0\) in <span class="ttfamily">eq:mass</span>, with \(\Pi _{\rm train}(B_r(u_\ast ))\ge c_\Pi r^\alpha \) and \(\varepsilon _n^2=r^{\alpha +2}\): \(b_n\le \eta _\ast r+c_\Pi ^{-\frac12}\varepsilon _nr^{-\frac{\alpha }{2}} =(\eta _\ast +c_\Pi ^{-\frac12})\varepsilon _n^{\frac{2}{\alpha +2}}\). </p>
+<p>Step 2. If \(\varepsilon _n=0\), then \(L[\widehat\Phi _n,\Pi _{\rm train}]=0\) and <span class="ttfamily">eq:mass</span> gives \(b_n\le \eta _\ast r\) for every \(0{\lt}r\le R_0\); let \(r\downarrow 0\): \(b_n=0\). </p>
+<p>Step 3. By <span class="ttfamily">eq:late</span> the limit of \(L_J\) exists and equals \(\| \widehat u_{\ast ,n}-u_\ast \| ^2\le (b_n/(1-\widehat\delta ))^2\); square the bound of \(b_n\) and use \((\varepsilon _n^2)^{\frac{2}{\alpha +2}}=(\varepsilon _n^{\frac{2}{\alpha +2}})^2\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="eq:rd-envelope">
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-power-atom">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">308</span>
+    <span class="theorem_thmlabel">483</span>
     <div class="thm_header_extras">
 
     
@@ -813,9 +1007,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#eq:rd-envelope">#</a>
+    <a class="icon proof" href="sect0018.html#claim:lt-power-atom">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000456"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000735"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -831,15 +1025,15 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0015.html#def:lt-true-radius">Definition 253</a></li>
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
           
-          <li><a href="sect0018.html#claim:lt-radius-unique">Theorem 306</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-radius">Theorem 303</a></li>
+          <li><a href="sect0018.html#claim:lt-late-limit">Theorem 481</a></li>
           
         </ul>
     
@@ -859,7 +1053,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_rd_envelope" class="lean_decl">LongTime.eq_rd_envelope</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.cor_power_atom" class="lean_decl">LongTime.cor_power_atom</a></li>
           
         </ul>
     
@@ -870,15 +1064,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Let \(\Phi _\ast \) preserve order on \(\mathcal C=\{ a\mathbf1\le u\le b\mathbf1\} \) with \(\Phi _\ast (c\mathbf1)=Y_T(c)\mathbf1\) for a continuous \(Y_T:[a,b]\to [a,b]\) whose only fixed point in \([a,b]\) is \(z_\ast \), and put \(u_\ast =z_\ast \mathbf1\). Then </p>
-<div class="displaymath" id="a0000000457">
-  \[  R_{\mathcal C}(JT)=\sup _{u_0\in \mathcal C}\| u(JT;u_0)-u_\ast \| _X =\max _{c\in \{ a,b\} }|Y_{JT}(c)-z_\ast |\longrightarrow 0 .  \]
-</div>
-<p> In the draft this is part of <span class="ttfamily">prop:rd-true</span>, for the flow of a scalar reaction–diffusion equation under <span class="ttfamily">ass:rd</span>. </p>
+  <p>   Under the assumptions of <span class="ttfamily">thm:late</span>, if \(\Pi _{\mathrm{train}}(\{ u_\ast \} )=p_\ast {\gt}0\), then \(p_\ast b_n^2\le L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\), so on the event \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\) the limiting risk \(\lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\) is at most \(\varepsilon _n^2/(p_\ast (1-\widehat\delta )^2)\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000456">
+<div class="proof_wrapper" id="a0000000735">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -886,17 +1076,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. The identity is <span class="ttfamily">claim:lt-order-radius</span> for the true map. </p>
-<p>Step 2. \(Y_T^{\, J}(a)\) increases to the least fixed point of \(Y_T\) in \([a,b]\) and \(Y_T^{\, J}(b)\) decreases to the greatest one (<span class="ttfamily">lem:tm-monotone-orbit-least</span>, <span class="ttfamily">lem:tm-monotone-orbit-greatest</span>); both are \(z_\ast \) by uniqueness (<span class="ttfamily">claim:lt-radius-unique</span>). </p>
+  <p> Step 1. Restricting the integral of \(e_1(\widehat\Phi _n;\cdot )^2\) to the atom gives \(p_\ast b_n^2\le L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\). </p>
+<p>Step 2. By <span class="ttfamily">eq:late</span> the limit of \(L_J\) is \(\| \widehat u_{\ast ,n}-u_\ast \| ^2\le b_n^2/(1-\widehat\delta )^2\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="eq:rd-bracket">
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-count-tail">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">309</span>
+    <span class="theorem_thmlabel">484</span>
     <div class="thm_header_extras">
 
     
@@ -904,9 +1094,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#eq:rd-bracket">#</a>
+    <a class="icon proof" href="sect0018.html#claim:lt-count-tail">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000458"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000736"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -922,15 +1112,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-ball-count">Definition 444</a></li>
           
-          <li><a href="sect0015.html#def:lt-sup-rollout-error">Definition 252</a></li>
-          
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
-          
-          <li><a href="sect0018.html#claim:lt-order-dist">Theorem 302</a></li>
-          
-          <li><a href="sect0018.html#claim:lt-order-radius">Theorem 303</a></li>
+          <li><a href="sect0026.html#lem:tm-bernoulli-lower-tail">Theorem 967</a></li>
           
         </ul>
     
@@ -950,7 +1134,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_rd_bracket" class="lean_decl">LongTime.eq_rd_bracket</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.measureReal_ballCount_lt_le" class="lean_decl">LongTime.measureReal_ballCount_lt_le</a></li>
           
         </ul>
     
@@ -961,14 +1145,14 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">thm:order-limit</span>, for every \(J\ge 0\), </p>
-<div class="displaymath" id="a0000000459">
-  \[  |E_J[\widehat\Phi ,\mathcal C]-\widehat R_{\mathcal C}(J)|\le R_{\mathcal C}(JT).  \]
+  <p>   For \(n\) i.i.d. inputs with law \(\Pi _{\rm train}\) and \(r\in \mathbb R\), the count \(N_r\) is a sum of \(n\) independent indicators with mean \(\mu =n\Pi _{\mathrm{train}}(B_r(u_\ast ))\), and </p>
+<div class="displaymath" id="a0000000737">
+  \[  \mathbb P\left\{ N_r{\lt}\frac{\mu }{2}\right\} \le e^{-\frac{\mu }{8}} .  \]
 </div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000458">
+<div class="proof_wrapper" id="a0000000736">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -976,17 +1160,16 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. For each input, the triangle inequality gives \(e_J(\widehat\Phi ;u_0)\le \| \widehat\Phi ^J(u_0)-u_\ast \| _X+\| \Phi _\ast ^J(u_0)-u_\ast \| _X \le \widehat R_{\mathcal C}(J)+R_{\mathcal C}(JT)\) (<span class="ttfamily">claim:lt-order-dist</span> for both maps). Take the supremum over \(u_0\in \mathcal C\). </p>
-<p>Step 2. By <span class="ttfamily">claim:lt-order-radius</span>, \(\widehat R_{\mathcal C}(J)\) is the supremum of \(\| \widehat\Phi ^J(u_0)-u_\ast \| _X\), and for each input \(\| \widehat\Phi ^J(u_0)-u_\ast \| _X\le e_J(\widehat\Phi ;u_0)+\| \Phi _\ast ^J(u_0)-u_\ast \| _X \le E_J[\widehat\Phi ,\mathcal C]+R_{\mathcal C}(JT)\). </p>
+  <p> The coordinates of the product measure are independent, and each has law \(\Pi _{\rm train}\); apply <span class="ttfamily">lem:tm-bernoulli-lower-tail</span> to the events \(\{ u_{0,i}\in B_r(u_\ast )\} \). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="eq:order-limit">
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:local-count">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">310</span>
+    <span class="theorem_thmlabel">485</span>
     <div class="thm_header_extras">
 
     
@@ -994,9 +1177,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#eq:order-limit">#</a>
+    <a class="icon proof" href="sect0018.html#eq:local-count">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000460"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000738"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1012,19 +1195,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-sup-rollout-error">Definition 252</a></li>
+          <li><a href="sect0016.html#def:lt-ball-count">Definition 444</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
-          
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
-          
-          <li><a href="sect0018.html#eq:rd-envelope">Theorem 308</a></li>
-          
-          <li><a href="sect0018.html#claim:lt-radius-limit">Theorem 305</a></li>
-          
-          <li><a href="sect0018.html#eq:rd-bracket">Theorem 309</a></li>
-          
-          <li><a href="sect0015.html#def:lt-true-radius">Definition 253</a></li>
+          <li><a href="sect0018.html#claim:lt-count-tail">Theorem 484</a></li>
           
         </ul>
     
@@ -1044,7 +1217,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_order_limit" class="lean_decl">LongTime.eq_order_limit</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_local_count" class="lean_decl">LongTime.eq_local_count</a></li>
           
         </ul>
     
@@ -1055,15 +1228,19 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">thm:order-limit</span>, </p>
-<div class="displaymath" id="a0000000461">
-  \[  \lim _{J\to \infty } E_J[\widehat\Phi ,\mathcal C] =\max _{\substack {c\in [a,b]\\ \widehat Y_T(c)=c}}|c-z_\ast | .  \]
+  <p>   Draw \(n\) i.i.d. inputs from \(\Pi _{\rm train}\) and suppose \(\Pi _{\mathrm{train}}(B_r(u_\ast ))\ge c_\Pi r^\alpha \) for \(0{\lt}r\le R_0\). Let \(0{\lt}\zeta {\lt}1\). Put \(s=(8\log (2/\zeta )/(nc_\Pi ))^{\frac{1}{\alpha }}\) and \(s_k=2^{\frac{k}{\alpha }}s\) for \(k\ge 0\). For \(s_k\le R_0\), the count \(N_{s_k}\) is binomial with mean \(\mu _k=n\Pi _{\mathrm{train}}(B_{s_k}(u_\ast ))\ge nc_\Pi s_k^\alpha \). Hence </p>
+<div class="displaymath" id="a0000000739">
+  \[  \mathbb P\left\{ N_{s_k}{\lt}\frac{\mu _k}{2}\right\}  \le e^{\frac{\mu _k}{2}}\mathbb E e^{-N_{s_k}} \le e^{-(\frac{1}{2}-e^{-1})\mu _k}\le e^{-\frac{\mu _k}{8}} \le \left(\frac{\zeta }{2}\right)^{2^k}.  \]
 </div>
-<p> The maximum is attained at the least or at the greatest fixed point of \(\widehat Y_T\) in \([a,b]\). </p>
+<p> Since \(2^k\ge k+1\), a union bound gives a failure probability at most \(\zeta /(2-\zeta )\le \zeta \). On the success event, for \(s\le r\le R_0\), choose \(s_k\le r{\lt}s_{k+1}\). Then </p>
+<div class="displaymath" id="a0000000740">
+  \[  N_r\ge N_{s_k}\ge \frac{nc_\Pi s_k^\alpha }{2}\ge \frac{nc_\Pi r^\alpha }{4} .  \]
+</div>
+<p> The event only uses the inputs and fixed parameters. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000460">
+<div class="proof_wrapper" id="a0000000738">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1071,18 +1248,20 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. The sequence \(\widehat Y_T^{\, J}(a)\) is nondecreasing and \(\widehat Y_T^{\, J}(b)\) is nonincreasing. Both are bounded; their limits \(c_-\le c_+\) are fixed points by continuity. Every fixed point of \(\widehat Y_T\) lies between the two iterates for every \(J\), so the limits are the least and the greatest fixed points (<span class="ttfamily">lem:tm-monotone-orbit-least</span>, <span class="ttfamily">lem:tm-monotone-orbit-greatest</span>). Hence \(\widehat R_{\mathcal C}(J)\to \max \{ |c_--z_\ast |,|c_+-z_\ast |\} =m\) (<span class="ttfamily">claim:lt-radius-limit</span>). </p>
-<p>Step 2. The maximum of \(|c-z_\ast |\) over the fixed points is \(m\): the value \(m\) is attained at \(c_-\) or at \(c_+\), and every fixed point lies in \([c_-,c_+]\), where the distance to \(z_\ast \) is largest at an endpoint. </p>
-<p>Step 3. Let \(J\to \infty \) in <span class="ttfamily">eq:rd-bracket</span>, using \(R_{\mathcal C}(JT)\to 0\) (<span class="ttfamily">eq:rd-envelope</span>): \(E_J\) lies between \(\widehat R_{\mathcal C}(J)-R_{\mathcal C}(JT)\) and \(\widehat R_{\mathcal C}(J)+R_{\mathcal C}(JT)\), which both converge to \(m\). </p>
+  <p> Step 0. For \(n=0\) the claim is trivial (the lower bound is \(0\)); let \(n\ge 1\). </p>
+<p>Step 1. Put \(s=(8\log (2/\zeta )/(nc_\Pi ))^{1/\alpha }\) and \(s_k=2^{k/\alpha }s=(2^k s^\alpha )^{1/\alpha }\). For \(s_k\le R_0\) the count \(N_{s_k}\) is a sum of \(n\) independent indicators with mean \(\mu _k=n\Pi _{\mathrm{train}}(B_{s_k}(u_\ast ))\ge nc_\Pi s_k^\alpha =2^k\cdot 8\log (2/\zeta )\). </p>
+<p>Step 2. By the lower tail bound <span class="ttfamily">lem:tm-bernoulli-lower-tail</span> (<span class="ttfamily">claim:lt-count-tail</span>), \(\mathbb P\{ N_{s_k}{\lt}\mu _k/2\} \le e^{-\mu _k/8}\le (\zeta /2)^{2^k}\le (\zeta /2)^{k+1}\), since \(2^k\ge k+1\). </p>
+<p>Step 3. The event \(A\) is the complement of the union over \(k\) of the events \(\{ s_k\le R_0,\  N_{s_k}{\lt}\mu _k/2\} \). The union bound gives a failure probability at most \(\sum _{k\ge 0}(\zeta /2)^{k+1}=\zeta /(2-\zeta )\le \zeta \). </p>
+<p>Step 4. On \(A\), for \(s\le r\le R_0\) choose \(k\) with \(s_k\le r{\lt}s_{k+1}\), that is \(2^k\le r^\alpha /s^\alpha {\lt}2^{k+1}\) (\(k=\lfloor \log _2\lfloor r^\alpha /s^\alpha \rfloor \rfloor \)): \(N_r\ge N_{s_k}\ge \mu _k/2\ge nc_\Pi s_k^\alpha /2=nc_\Pi s_{k+1}^\alpha /4\ge nc_\Pi r^\alpha /4\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-order-entry">
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:direct">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">311</span>
+    <span class="theorem_thmlabel">486</span>
     <div class="thm_header_extras">
 
     
@@ -1090,9 +1269,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-order-entry">#</a>
+    <a class="icon proof" href="sect0018.html#thm:direct">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000462"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000741"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1108,11 +1287,27 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-entry-one">Theorem 307</a></li>
+          <li><a href="sect0016.html#def:lt-emp-risk">Definition 443</a></li>
+          
+          <li><a href="sect0016.html#def:lt-C-loc">Definition 449</a></li>
+          
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
+          
+          <li><a href="sect0018.html#claim:lt-eta-bar">Theorem 474</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
+          
+          <li><a href="sect0018.html#claim:lt-late-limit">Theorem 481</a></li>
+          
+          <li><a href="sect0018.html#eq:empirical-ball">Theorem 475</a></li>
+          
+          <li><a href="sect0016.html#def:lt-ball-count">Definition 444</a></li>
+          
+          <li><a href="sect0018.html#eq:local-count">Theorem 485</a></li>
           
         </ul>
     
@@ -1132,7 +1327,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.order_entry_iff" class="lean_decl">LongTime.order_entry_iff</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.thm_direct" class="lean_decl">LongTime.thm_direct</a></li>
           
         </ul>
     
@@ -1143,11 +1338,19 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">thm:order-limit</span>, for \(R{\gt}0\) and \(J\ge 0\), both trajectories lie in \(\overline B_R(u_\ast )\) at step \(J\) for every \(u_0\in \mathcal C\) if and only if \(\max \{ R_{\mathcal C}(JT),\widehat R_{\mathcal C}(J)\} \le R\). </p>
+  <p>   Fix \(u_\ast ,R,\widehat\delta ,c_\Pi ,\alpha ,R_0\) before drawing \(n\) i.i.d. inputs from \(\Pi _{\rm train}\). Suppose the mass condition \(\Pi _{\mathrm{train}}(B_r(u_\ast ))\ge c_\Pi r^\alpha \) \((0{\lt}r\le R_0)\), with \(0{\lt}R_0\le R\), holds. For \(0{\lt}\zeta {\lt}1\), with probability at least \(1-\zeta \), every fit satisfying the conditions of <span class="ttfamily">thm:late</span> obeys </p>
+<div class="displaymath" id="a0000000742">
+  \[  \begin{aligned} & \lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\\ & \quad \le C_{\rm loc}\max \left\{  \widehat L_n[\widehat\Phi _n]^{\frac{2}{\alpha +2}}, \left(\frac{\log (2/\zeta )}{n}\right)^{\frac{2}{\alpha }} \right\} . \end{aligned}  \]
+</div>
+<p> Here \(C_{\rm loc}\) depends only on the fixed parameters, \(\operatorname {diam}(U_0)\) and the Lipschitz constant of \(\Phi _\ast \) on the ball: </p>
+<div class="displaymath" id="a0000000743">
+  \[  C_{\rm loc}=\max \left\{ \frac{\bar\eta +2c_\Pi ^{-\frac{1}{2}}}{1-\widehat\delta }, \frac{\operatorname {diam}(U_0)}{R_0}\right\} ^{2} \max \left\{ 1,\left(\frac{8}{c_\Pi }\right)^{\frac{2}{\alpha }}\right\} ,\qquad \bar\eta =\widehat\delta +\operatorname {Lip}_{\overline B_R(u_\ast )}(\Phi _\ast ).  \]
+</div>
+<p> The event depends only on the inputs. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000462">
+<div class="proof_wrapper" id="a0000000741">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1155,16 +1358,21 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> For each of the two maps, all states at step \(J\) lie in \(\overline B_R(z\mathbf1)\) if and only if its endpoint radius is at most \(R\) (<span class="ttfamily">claim:lt-order-entry-one</span>): the distance to \(z\mathbf1\) is at most the endpoint radius on \(\mathcal C\), and both endpoint values are attained at constant inputs. Combine the two equivalences. </p>
+  <p> Step 0. Take the event \(A\) of <span class="ttfamily">eq:local-count</span>; it only uses the inputs and the fixed parameters. Fix a sample in \(A\) and a fit satisfying the stated conditions. Set \(b_n=e_1(\widehat\Phi _n;u_\ast )\) and \(\bar\eta =\widehat\delta +\operatorname {Lip}_{\overline B_R(u_\ast )}(\Phi _\ast )\). By <span class="ttfamily">eq:late</span> (<span class="ttfamily">claim:lt-late-limit</span>), the limit exists and equals \(d^2=\| \widehat u_{\ast ,n}-u_\ast \| ^2\), with \(d\le b_n/(1-\widehat\delta )\) and \(d\le \operatorname {diam}(U_0)\); it suffices to bound \(b_n\). </p>
+<p>Step 1. <span class="ttfamily">eq:empirical-ball</span> (with <span class="ttfamily">claim:lt-eta-bar</span>): for \(0{\lt}r\le R\) with \(N_r{\gt}0\), \(b_n\le \bar\eta r+\sqrt{n\widehat L_n[\widehat\Phi _n]/N_r}\). </p>
+<p>Step 2. <span class="ttfamily">eq:local-count</span>: on \(A\), \(N_r\ge nc_\Pi r^\alpha /4\) for \(s\le r\le R_0\), \(s=(8\log (2/\zeta )/(nc_\Pi ))^{1/\alpha }\). </p>
+<p>Step 3. Take \(r=\max \{ s,\widehat L_n[\widehat\Phi _n]^{\frac{1}{\alpha +2}}\} \). If \(r\le R_0\), then \(b_n\le (\bar\eta +2c_\Pi ^{-\frac12})r\), since \(\widehat L_n[\widehat\Phi _n]\le r^{\alpha +2}\); hence \(d\le \frac{\bar\eta +2c_\Pi ^{-1/2}}{1-\widehat\delta }\, r\). </p>
+<p>Step 3’. If \(r{\gt}R_0\), the distance \(d=\| \widehat u_{\ast ,n}-u_\ast \| \) is at most \(\operatorname {diam}(U_0)\le \operatorname {diam}(U_0)\, r/R_0\). </p>
+<p>Step 4. Square and use \(r^2=\max \{ s^2,\widehat L_n[\widehat\Phi _n]^{\frac{2}{\alpha +2}}\} \) and \(s^2=(8/c_\Pi )^{\frac{2}{\alpha }}(\log (2/\zeta )/n)^{\frac{2}{\alpha }}\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="thm:order-limit">
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:direct-one">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">312</span>
+    <span class="theorem_thmlabel">487</span>
     <div class="thm_header_extras">
 
     
@@ -1172,9 +1380,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#thm:order-limit">#</a>
+    <a class="icon proof" href="sect0018.html#eq:direct-one">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000463"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000744"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1190,19 +1398,19 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-sup-rollout-error">Definition 252</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#def:lt-emp-risk">Definition 443</a></li>
           
-          <li><a href="sect0018.html#eq:order-limit">Theorem 310</a></li>
+          <li><a href="sect0016.html#def:lt-C-loc">Definition 449</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-entry">Theorem 311</a></li>
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-invariant">Theorem 300</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
-          <li><a href="sect0018.html#eq:rd-bracket">Theorem 309</a></li>
+          <li><a href="sect0018.html#thm:direct">Theorem 486</a></li>
           
         </ul>
     
@@ -1222,7 +1430,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.thm_order_limit" class="lean_decl">LongTime.thm_order_limit</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_direct_one" class="lean_decl">LongTime.eq_direct_one</a></li>
           
         </ul>
     
@@ -1233,21 +1441,14 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Let <span class="ttfamily">ass:rd</span> hold. Suppose \(\widehat\Phi \) preserves order on \(\mathcal C\) and \(\widehat\Phi (c\mathbf1)=\widehat Y_T(c)\mathbf1\) for a continuous \(\widehat Y_T:[a,b]\to [a,b]\). Then \(\widehat\Phi (\mathcal C)\subseteq \mathcal C\). For \(J\ge 0\), put </p>
-<div class="displaymath" id="a0000000464">
-  \[  \widehat R_{\mathcal C}(J)=\max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-z_\ast | .  \]
+  <p>   For \(\alpha =1\), fix the parameters and confidence level as \(n\) varies. Then <span class="ttfamily">thm:direct</span> gives, with probability at least \(1-\zeta \) and for every fit satisfying the conditions of <span class="ttfamily">thm:late</span>, </p>
+<div class="displaymath" id="a0000000745">
+  \[  \lim _{J\to \infty }L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}] \le C\max \{ \widehat L_n[\widehat\Phi _n]^{\frac{2}{3}},n^{-2}\} ,\qquad C=C_{\rm loc}\max \{ 1,\log (2/\zeta )^2\} .  \]
 </div>
-<p> For \(R{\gt}0\), both trajectories lie in \(\overline B_R(u_\ast )\) at step \(J\) for every \(u_0\in \mathcal C\) if and only if \(\max \{ R_{\mathcal C}(JT),\widehat R_{\mathcal C}(J)\} \le R\). Moreover, </p>
-<div class="displaymath" id="a0000000465">
-  \begin{align*}  |E_J[\widehat\Phi ,\mathcal C]-\widehat R_{\mathcal C}(J)| & \le R_{\mathcal C}(JT),\\ \lim _{J\to \infty } E_J[\widehat\Phi ,\mathcal C] & =\max _{\substack {c\in [a,b]\\ \begin{bgroup} \widehat Y_T(c)=c
-
-\end{bgroup}}}|c-z_\ast |. \end{align*}
-</div>
-<p> In Lean <span class="ttfamily">ass:rd</span> is replaced by its consequences for the true time map: it preserves order on \(\mathcal C\), maps \(c\mathbf1\) to \(Y_T(c)\mathbf1\) with \(Y_T:[a,b]\to [a,b]\) continuous, and \(z_\ast \) is the only fixed point of \(Y_T\) in \([a,b]\); then \(R_{\mathcal C}(JT)=\max _{c\in \{ a,b\} }|Y_T^{\, J}(c)-z_\ast |\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000463">
+<div class="proof_wrapper" id="a0000000744">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1255,19 +1456,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. Order preservation makes \(\widehat Y_T\) nondecreasing, the class is invariant and \(\widehat Y_T^{\, J}(a)\mathbf1\le \widehat\Phi ^J(u_0)\le \widehat Y_T^{\, J}(b)\mathbf1\); hence \(\sup _{\mathcal C}\| \widehat\Phi ^J(u_0)-u_\ast \| =\widehat R_{\mathcal C}(J)\), attained at constants (<span class="ttfamily">claim:lt-order-invariant</span>, <span class="ttfamily">claim:lt-order-radius</span>). The same holds for the true map, which gives the stated equivalence for joint entry (<span class="ttfamily">claim:lt-order-entry</span>). </p>
-<p>Step 2. Reverse triangle inequality: <span class="ttfamily">eq:rd-bracket</span>. </p>
-<p>Step 3. Monotone bounded endpoint orbits converge to the least and the greatest fixed points: <span class="ttfamily">eq:order-limit</span>. </p>
+  <p> Apply <span class="ttfamily">thm:direct</span> with \(\alpha =1\): \((\log (2/\zeta )/n)^2=\log (2/\zeta )^2n^{-2}\), so the maximum is at most \(\max \{ 1,\log (2/\zeta )^2\} \max \{ \widehat L_n[\widehat\Phi _n]^{2/3},n^{-2}\} \). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-order-finite-gap">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-one-step-lipschitz">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">313</span>
-    <span class="theorem_thmtitle">Finite times and the limiting error</span>
+    <span class="theorem_thmlabel">488</span>
+    <span class="theorem_thmtitle">The one-step error is Lipschitz</span>
     <div class="thm_header_extras">
 
     
@@ -1275,9 +1474,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-order-finite-gap">#</a>
+    <a class="icon proof" href="sect0018.html#lem:lt-one-step-lipschitz">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000466"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000746"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1293,13 +1492,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
-          
-          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
-          
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
-          
-          <li><a href="sect0018.html#claim:lt-order-dist">Theorem 302</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
         </ul>
     
@@ -1319,7 +1512,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.order_finite_gap" class="lean_decl">LongTime.order_finite_gap</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.lipschitzWith_rolloutError_one" class="lean_decl">LongTime.lipschitzWith_rolloutError_one</a></li>
           
         </ul>
     
@@ -1330,15 +1523,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    For a unique zero \(c_\rho \) and any \(u_0\in \mathcal C_\sigma \), </p>
-<div class="displaymath" id="a0000000467">
-  \[  \big|e_J(\Phi _\rho ;u_0)-|c_\rho -1|\big| \le R_{\mathcal C_\sigma }(JT)+ \max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-c_\rho | .  \]
-</div>
-<p><em>Formalization.</em> For two maps that preserve order on \(\mathcal C=\{ a\mathbf1\le u\le b\mathbf1\} \) and send constants to constants through continuous scalar self-maps \(Y_T\), \(\widehat Y_T\) of \([a,b]\), and for arbitrary reals \(z\) (in place of \(1\)) and \(c\) (in place of \(c_\rho \)), with \(R_{\mathcal C}(JT)=\max _{c'\in \{ a,b\} }|Y_T^{\, J}(c')-z|\). The inequality needs neither uniqueness nor that \(z\) and \(c\) are fixed points. </p>
+  <p>    Let \(\Phi \) be \(L\)-Lipschitz and \(\Phi _\ast \) be \(K\)-Lipschitz on \(U_0\). Then \(u\mapsto e_1(\Phi ;u)=\| \Phi (u)-\Phi _\ast (u)\| _X\) is \((L+K)\)-Lipschitz. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000466">
+<div class="proof_wrapper" id="a0000000746">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1346,17 +1535,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Since \(|c-z|=\| c\mathbf1-z\mathbf1\| _X\), the reverse triangle inequality gives \(\big|e_J(\widehat\Phi ;u_0)-|c-z|\big| \le \| \widehat\Phi ^J(u_0)-c\mathbf1\| _X+\| \Phi _\ast ^J(u_0)-z\mathbf1\| _X\), and the two endpoint bounds (<span class="ttfamily">claim:lt-order-dist</span> for both maps) bound the two terms by \(\max _{c'\in \{ a,b\} }|\widehat Y_T^{\, J}(c')-c|\) and \(R_{\mathcal C}(JT)\). </p>
+  <p>By the triangle inequality, \(|e_1(\Phi ;u)-e_1(\Phi ;v)|\le \| \Phi (u)-\Phi (v)\| +\| \Phi _\ast (u)-\Phi _\ast (v)\|  \le (L+K)\| u-v\| \). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-order-finite-gap-pointwise">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-uniform-pointwise">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">314</span>
-    <span class="theorem_thmtitle">The finite-time gap at each grid point</span>
+    <span class="theorem_thmlabel">489</span>
+    <span class="theorem_thmtitle">Later predictions from the prediction at one step</span>
     <div class="thm_header_extras">
 
     
@@ -1364,9 +1553,132 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-order-finite-gap-pointwise">#</a>
+    <a class="icon proof" href="sect0018.html#lem:lt-uniform-pointwise">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000468"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000747"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.dist_iterate_le_of_lipschitzOnWith_closedBall" class="lean_decl">LongTime.dist_iterate_le_of_lipschitzOnWith_closedBall</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(U_0\) have diameter at most \(D\), let \(R{\gt}0\), \(\widehat\delta \in [0,1)\), \(\operatorname {Lip}_{\overline B_R(u_\ast )}(\widehat\Phi ) \le \widehat\delta \) and \(b=\| \widehat\Phi (u_\ast )-u_\ast \| _X\le (1-\widehat\delta )R\). Then for all \(u_0\in U_0\) and all integers \(N,k\ge 0\), </p>
+<div class="displaymath" id="a0000000748">
+  \[  \| \widehat u_{N+k}-u_\ast \| _X \le \left(1+\frac DR\right)\| \widehat u_N-u_\ast \| _X+\frac{b}{1-\widehat\delta }, \qquad \widehat u_j=\widehat\Phi ^j(u_0).  \]
+</div>
+<p> No entry into the ball is assumed. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000747">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Case \(\widehat u_N\in \overline B_R(u_\ast )\). The ball is invariant and \(\| \widehat\Phi (w)-u_\ast \| \le \widehat\delta \| w-u_\ast \| +b\) on it; iteration (<span class="ttfamily">lem:tm-ball-iterate</span>) gives \(\| \widehat u_{N+k}-u_\ast \| \le \widehat\delta ^k\| \widehat u_N-u_\ast \|  +b/(1-\widehat\delta )\). </p>
+<p>Case \(\widehat u_N\notin \overline B_R(u_\ast )\). Then \(\| \widehat u_N-u_\ast \| {\gt}R\), so \(\| \widehat u_{N+k}-u_\ast \| \le D\le (D/R)\| \widehat u_N-u_\ast \| \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-true-distance-l2">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">490</span>
+    <span class="theorem_thmtitle">The distance of the true states to a point is square integrable</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0018.html#claim:lt-true-distance-l2">#</a>
+    
+    <a class="icon proof" href="sect0018.html#a0000000749"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.memLp_dist_iterate_true" class="lean_decl">LongTime.memLp_dist_iterate_true</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(U_0\) have diameter at most \(D\), let \(\Phi _\ast :U_0\to U_0\) be Borel measurable and \(\Pi \) a finite measure on \(U_0\). For every point \(u_\ast \) and every \(j\ge 0\), \(u_0\mapsto \| \Phi _\ast ^j(u_0)-u_\ast \| _X\) belongs to \(L^2(\Pi )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000749">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The function is measurable and bounded by \(D\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-risk-le-sq">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">491</span>
+    <span class="theorem_thmtitle">Risks are bounded by the squared diameter</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0018.html#claim:lt-risk-le-sq">#</a>
+    
+    <a class="icon proof" href="sect0018.html#a0000000750"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1382,11 +1694,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-invariant">Theorem 300</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
         </ul>
     
@@ -1406,7 +1718,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.order_finite_gap_apply" class="lean_decl">LongTime.order_finite_gap_apply</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.risk_le_sq_of_statAssumption" class="lean_decl">LongTime.risk_le_sq_of_statAssumption</a></li>
           
         </ul>
     
@@ -1417,15 +1729,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    Under the hypotheses of <span class="ttfamily">claim:lt-order-finite-gap</span>, for every grid point \(x\), </p>
-<div class="displaymath" id="a0000000469">
-  \[  \big|\big(\widehat\Phi ^J(u_0)(x)-\Phi _\ast ^J(u_0)(x)\big)-(c-z)\big| \le R_{\mathcal C}(JT)+\max _{c'\in \{ a,b\} }|\widehat Y_T^{\, J}(c')-c| .  \]
-</div>
-<p> Thus the errors at all grid points lie in one interval about \(|c-z|\). This is the fact behind the draft’s remark that the bounds <span class="ttfamily">claim:lt-order-finite-gap</span> and <span class="ttfamily">claim:lt-pilot-gap</span> also hold for the spatial RMS error and for its median over a sample of inputs; the RMS error and the median themselves are not formalized. </p>
+  <p>    Let <span class="ttfamily">ass:stat</span> hold with \(\operatorname {diam}(U_0)\le D\) and let \(\Pi \) be a probability law on \(U_0\). Then \(0\le L_J[\widehat\Phi ,\Pi ]\le D^2\) for every \(J\ge 0\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000468">
+<div class="proof_wrapper" id="a0000000750">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1433,17 +1741,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> By the sandwich bounds (<span class="ttfamily">claim:lt-order-invariant</span> for both maps), \(\widehat\Phi ^J(u_0)(x)\in [\widehat Y_T^{\, J}(a),\widehat Y_T^{\, J}(b)]\) and \(\Phi _\ast ^J(u_0)(x)\in [Y_T^{\, J}(a),Y_T^{\, J}(b)]\). The distance to a point is largest at an endpoint of an interval, so \(|\widehat\Phi ^J(u_0)(x)-c| \le \max _{c'\in \{ a,b\} }|\widehat Y_T^{\, J}(c')-c|\) and \(|\Phi _\ast ^J(u_0)(x)-z|\le R_{\mathcal C}(JT)\); conclude by the triangle inequality. </p>
+  <p> The integrand \(e_J^2\) is measurable with values in \([0,D^2]\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-order-gap-zero">
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-risk-bdd">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">315</span>
-    <span class="theorem_thmtitle">The finite-time gap vanishes in the limit</span>
+    <span class="theorem_thmlabel">492</span>
+    <span class="theorem_thmtitle">The risks at all horizons are bounded</span>
     <div class="thm_header_extras">
 
     
@@ -1451,9 +1759,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-order-gap-zero">#</a>
+    <a class="icon proof" href="sect0018.html#claim:lt-risk-bdd">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000470"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000751"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1469,11 +1777,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0018.html#claim:lt-radius-unique">Theorem 306</a></li>
+          <li><a href="sect0018.html#claim:lt-risk-le-sq">Theorem 491</a></li>
           
         </ul>
     
@@ -1493,7 +1801,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.order_finite_gap_tendsto_zero" class="lean_decl">LongTime.order_finite_gap_tendsto_zero</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.bddAbove_range_risk" class="lean_decl">LongTime.bddAbove_range_risk</a></li>
           
         </ul>
     
@@ -1504,15 +1812,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    Let \(\Phi _\ast \) and \(\widehat\Phi \) preserve order on \(\mathcal C=\{ a\mathbf1\le u\le b\mathbf1\} \) with continuous scalar self-maps \(Y_T\), \(\widehat Y_T\) of \([a,b]\), \(a\le b\). If \(z_\ast \) is the only fixed point of \(Y_T\) in \([a,b]\) and every fixed point of \(\widehat Y_T\) in \([a,b]\) equals \(\widehat c\), then </p>
-<div class="displaymath" id="a0000000471">
-  \[  R_{\mathcal C}(JT)+\max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-\widehat c| \longrightarrow 0\qquad (J\to \infty ).  \]
-</div>
-<p> These are the last two terms of the bounds <span class="ttfamily">claim:lt-order-finite-gap</span> and <span class="ttfamily">claim:lt-pilot-gap</span>. </p>
+  <p>    Let <span class="ttfamily">ass:stat</span> hold and let \(\Pi \) be a probability law on \(U_0\). Then \(\{ L_J[\widehat\Phi ,\Pi ]:J\ge 0\} \) is bounded above (by \(D^2\)), so that \(\sup _{J\ge 0}L_J[\widehat\Phi ,\Pi ]\) is a real number. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000470">
+<div class="proof_wrapper" id="a0000000751">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1520,16 +1824,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Both endpoint orbits of \(Y_T\) converge to \(z_\ast \), so \(R_{\mathcal C}(JT)\to 0\) (as in <span class="ttfamily">eq:rd-envelope</span>), and both endpoint orbits of \(\widehat Y_T\) converge to \(\widehat c\) (<span class="ttfamily">claim:lt-radius-unique</span> for each map). </p>
+  <p> <span class="ttfamily">claim:lt-risk-le-sq</span>. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-order-unique">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-uniform-fixed-horizon">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">316</span>
+    <span class="theorem_thmlabel">493</span>
+    <span class="theorem_thmtitle">Consistency at a fixed horizon</span>
     <div class="thm_header_extras">
 
     
@@ -1537,9 +1842,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-order-unique">#</a>
+    <a class="icon proof" href="sect0018.html#lem:lt-uniform-fixed-horizon">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000472"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000752"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1555,15 +1860,17 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0019.html#eq:risk-propagation">Theorem 510</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-gap-zero">Theorem 315</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-finite-gap">Theorem 313</a></li>
+          <li><a href="sect0019.html#lem:lt-transfer-forward">Theorem 525</a></li>
+          
+          <li><a href="sect0018.html#lem:lt-one-step-lipschitz">Theorem 488</a></li>
           
         </ul>
     
@@ -1583,7 +1890,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.order_limit_tendstoUniformlyOn" class="lean_decl">LongTime.order_limit_tendstoUniformlyOn</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.tendsto_sqrt_risk_of_support_subset" class="lean_decl">LongTime.tendsto_sqrt_risk_of_support_subset</a></li>
           
         </ul>
     
@@ -1594,11 +1901,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">thm:order-limit</span>, if \(\widehat Y_T\) has a unique fixed point \(\widehat c\) in \([a,b]\), the bounds on \(\widehat\Phi ^J(u_0)\) give uniform convergence to \(\widehat c\, \mathbf1\), and \(e_J(\widehat\Phi ;u_0)\) converges to \(|\widehat c-z_\ast |\) uniformly on \(\mathcal C\). </p>
+  <p>    Let \(\widehat\Phi _n\), \(n\ge 0\), be maps satisfying <span class="ttfamily">ass:stat</span> with one bound \(D\) of \(\operatorname {diam}(U_0)\) and \(\operatorname {Lip}_{U_0}(\widehat\Phi _n)\le L\) for all \(n\), let \(\Pi _{\mathrm{train}}\) and \(\Pi _{\mathrm{test}}\) be finite measures, \(\Pi _j=(\Phi _\ast ^j)_\# \Pi _{\mathrm{test}}\), and let \(J\ge 0\). If \(\operatorname {supp}\Pi _j\subseteq \operatorname {supp}\Pi _{\mathrm{train}}\) for \(j{\lt}J\) and \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\to 0\), then \(\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]}\to 0\) as \(n\to \infty \). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000472">
+<div class="proof_wrapper" id="a0000000752">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1606,18 +1913,18 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. Both endpoint orbits of \(\widehat Y_T\) converge to \(\widehat c\) (<span class="ttfamily">claim:lt-radius-unique</span>), and \(R_{\mathcal C}(JT)\to 0\) (<span class="ttfamily">eq:rd-envelope</span>), so \(R_{\mathcal C}(JT)+\max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-\widehat c|\to 0\) (<span class="ttfamily">claim:lt-order-gap-zero</span>). </p>
-<p>Step 2. For \(u_0\in \mathcal C\), since \(|\widehat c-z_\ast | =\| \widehat c\, \mathbf1-z_\ast \mathbf1\| _X\), the triangle inequality gives \(\big|e_J(\widehat\Phi ;u_0)-|\widehat c-z_\ast |\big| \le \| \widehat\Phi ^J(u_0)-\widehat c\, \mathbf1\| _X+\| \Phi _\ast ^J(u_0)-z_\ast \mathbf1\| _X \le R_{\mathcal C}(JT)+\max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-\widehat c|\) (<span class="ttfamily">claim:lt-order-finite-gap</span>), a bound that does not depend on \(u_0\). </p>
+  <p> Step 1. The functions \(h_n=e_1(\widehat\Phi _n;\cdot )\) have the common Lipschitz bound \(L+\operatorname {Lip}_{U_0}(\Phi _\ast )\) (<span class="ttfamily">lem:lt-one-step-lipschitz</span>) and \(\| h_n\| _{L^2(\Pi _{\mathrm{train}})}=\sqrt{L[\widehat\Phi _n,\Pi _{\mathrm{train}}]}\to 0\). By <span class="ttfamily">lem:lt-transfer-forward</span>, \(\sqrt{L[\widehat\Phi _n,\Pi _j]}=\| h_n\| _{L^2(\Pi _j)}\to 0\) for each \(j{\lt}J\). </p>
+<p>Step 2. By <span class="ttfamily">eq:risk-propagation</span>, \(\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} \le \sum _{j{\lt}J}L^{J-1-j}\sqrt{L[\widehat\Phi _n,\Pi _j]}\), a finite sum of sequences that tend to zero. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-ac-tail-upper">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-uniform-pointwise-support">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">317</span>
-    <span class="theorem_thmtitle">All later steps: the upper bound</span>
+    <span class="theorem_thmlabel">494</span>
+    <span class="theorem_thmtitle">One-step errors on the training support</span>
     <div class="thm_header_extras">
 
     
@@ -1625,9 +1932,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-ac-tail-upper">#</a>
+    <a class="icon proof" href="sect0018.html#lem:lt-uniform-pointwise-support">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000473"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000753"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1643,17 +1950,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-sup-rollout-error">Definition 252</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
-          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          <li><a href="sect0019.html#lem:lt-transfer-forward">Theorem 525</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
-          
-          <li><a href="sect0018.html#claim:lt-order-dist">Theorem 302</a></li>
-          
-          <li><a href="sect0018.html#claim:lt-radius-antitone">Theorem 304</a></li>
+          <li><a href="sect0018.html#lem:lt-one-step-lipschitz">Theorem 488</a></li>
           
         </ul>
     
@@ -1673,7 +1976,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.ac_tail_upper" class="lean_decl">LongTime.ac_tail_upper</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.tendsto_rolloutError_one_of_mem_support" class="lean_decl">LongTime.tendsto_rolloutError_one_of_mem_support</a></li>
           
         </ul>
     
@@ -1684,15 +1987,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    Let \(\Phi _\ast \) and \(\widehat\Phi \) preserve order on \(\mathcal C=\{ a\mathbf1\le u\le b\mathbf1\} \), \(a\le b\), and send constants to constants through continuous scalar self-maps \(Y_T\), \(\widehat Y_T\) of \([a,b]\). For a real \(z\) and an integer \(J\ge 0\) put \(B_J=R_{\mathcal C}(JT)+\widehat R_{\mathcal C}(J)\), with both radii about \(z\) computed from the two endpoint orbits. Then, for every \(k\ge J\) and \(u_0\in \mathcal C\), </p>
-<div class="displaymath" id="a0000000474">
-  \[  e_k(\widehat\Phi ;u_0)\le B_J,\qquad E_k[\widehat\Phi ,\mathcal C]\le B_J .  \]
-</div>
-<p> If \(u_0\in \mathcal C\) and \(e_j(\widehat\Phi ;u_0){\gt}B_J\) for some \(j\ge 0\), then \(e_k(\widehat\Phi ;u_0){\lt}e_j(\widehat\Phi ;u_0)\) for all \(k\ge J\). </p>
+  <p>    Let \(U_0\) be a bounded separable metric space, \(\Pi \) a finite Borel measure on \(U_0\), \(\Phi _\ast \) Lipschitz and \(\operatorname {Lip}_{U_0}(\widehat\Phi _n)\le L\) for all \(n\). If \(L[\widehat\Phi _n,\Pi ]\to 0\), then \(e_1(\widehat\Phi _n;u)\to 0\) for every \(u\in \operatorname {supp}\Pi \). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000473">
+<div class="proof_wrapper" id="a0000000753">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1700,19 +1999,18 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. The endpoint intervals for each map are nested as time increases: the learned endpoints move inward by order preservation and invariance, and so do the true ones. Thus both radii are nonincreasing (<span class="ttfamily">claim:lt-radius-antitone</span>) and \(B_k\le B_J\) for \(k\ge J\). </p>
-<p>Step 2. For \(k\ge J\) and \(u_0\in \mathcal C\), the triangle inequality through \(z\mathbf1\) gives \(e_k(\widehat\Phi ;u_0)\le R_{\mathcal C}(kT)+\widehat R_{\mathcal C}(k)=B_k\le B_J\) (<span class="ttfamily">claim:lt-order-dist</span>). </p>
-<p>Step 3. Taking the supremum proves the class bound, and the strict comparison follows: an error \(e_j(\widehat\Phi ;u_0)\) above the bound is above every \(e_k(\widehat\Phi ;u_0)\) with \(k\ge J\). </p>
+  <p> Step 1. The support of the point mass \(\delta _u\) lies in \(\operatorname {supp}\Pi \): if every ball about \(v\) has positive \(\delta _u\)-measure, then every ball about \(v\) contains \(u\), is a neighbourhood of \(u\) and has positive \(\Pi \)-measure. </p>
+<p>Step 2. Apply <span class="ttfamily">lem:lt-transfer-forward</span> to \(h_n=e_1(\widehat\Phi _n;\cdot )\) (<span class="ttfamily">lem:lt-one-step-lipschitz</span>) with the point mass at \(u\) in place of \(\Pi '\): \(\| h_n\| _{L^2(\delta _u)}=h_n(u)\to 0\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-ac-tail-lower">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-uniform-fixed-support">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">318</span>
-    <span class="theorem_thmtitle">All later steps: the lower bound</span>
+    <span class="theorem_thmlabel">495</span>
+    <span class="theorem_thmtitle">The fixed point lies in the training support</span>
     <div class="thm_header_extras">
 
     
@@ -1720,9 +2018,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-ac-tail-lower">#</a>
+    <a class="icon proof" href="sect0018.html#lem:lt-uniform-fixed-support">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000475"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000754"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1738,15 +2036,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0015.html#def:lt-sup-rollout-error">Definition 252</a></li>
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
-          
-          <li><a href="sect0015.html#def:lt-tail-bound">Definition 264</a></li>
-          
-          <li><a href="sect0018.html#eq:rd-bracket">Theorem 309</a></li>
+          <li><a href="sect0018.html#claim:lt-true-distance-l2">Theorem 490</a></li>
           
         </ul>
     
@@ -1766,7 +2060,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.ac_tail_lower" class="lean_decl">LongTime.ac_tail_lower</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.mem_support_of_attraction" class="lean_decl">LongTime.mem_support_of_attraction</a></li>
           
         </ul>
     
@@ -1777,15 +2071,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    Under the hypotheses of <span class="ttfamily">claim:lt-ac-tail-upper</span>, for every real \(z\) and integer \(J\ge 0\), </p>
-<div class="displaymath" id="a0000000476">
-  \[  B_J-2R_{\mathcal C}(JT)=\widehat R_{\mathcal C}(J)-R_{\mathcal C}(JT) \le E_J[\widehat\Phi ,\mathcal C],  \]
-</div>
-<p> that is \(B_J\le E_J[\widehat\Phi ,\mathcal C]+2R_{\mathcal C}(JT)\) in \([0,\infty ]\). </p>
+  <p>    Let <span class="ttfamily">ass:stat</span> and the first part of <span class="ttfamily">ass:attraction</span> hold (\(\mathbb E_{u_0\sim \Pi _{\mathrm{test}}}\| u_j-u_\ast \| _X^2\to 0\) for a probability law \(\Pi _{\mathrm{test}}\)), and let \(\Pi _j=(\Phi _\ast ^j)_\# \Pi _{\mathrm{test}}\). If \(\operatorname {supp}\Pi _j\subseteq \operatorname {supp}\Pi _{\mathrm{train}}\) for each \(j\ge 0\), then \(u_\ast \in \operatorname {supp}\Pi _{\mathrm{train}}\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000475">
+<div class="proof_wrapper" id="a0000000754">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1793,17 +2083,19 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> By the second inequality of <span class="ttfamily">eq:rd-bracket</span>, \(\widehat R_{\mathcal C}(J)\le E_J[\widehat\Phi ,\mathcal C]+R_{\mathcal C}(JT)\). Add \(R_{\mathcal C}(JT)\) to both sides. </p>
+  <p> Step 1. Suppose \(u_\ast \notin \operatorname {supp}\Pi _{\mathrm{train}}\) and choose \(r{\gt}0\) with \(\Pi _{\mathrm{train}}(B_r(u_\ast ))=0\). </p>
+<p>Step 2. Then \(\Pi _j(B_r(u_\ast ))=0\) for every \(j\): otherwise the ball meets \(\operatorname {supp}\Pi _j\subseteq \operatorname {supp}\Pi _{\mathrm{train}}\) (the complement of the support is a null set in a separable metric space), and an open set that meets the training support has positive training probability. </p>
+<p>Step 3. Hence \(\| u_j-u_\ast \| \ge r\) for \(\Pi _{\mathrm{test}}\)-almost every \(u_0\) and \(\mathbb E\| u_j-u_\ast \| ^2\ge r^2\) for every \(j\), which contradicts the mean-square attraction. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="cor:ac-tail">
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:tail">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">319</span>
-    <span class="theorem_thmtitle">All later steps</span>
+    <span class="theorem_thmlabel">496</span>
+    <span class="theorem_thmtitle">The tail inequality</span>
     <div class="thm_header_extras">
 
     
@@ -1811,9 +2103,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#cor:ac-tail">#</a>
+    <a class="icon proof" href="sect0018.html#eq:tail">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000477"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000755"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1829,19 +2121,19 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-sup-rollout-error">Definition 252</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
-          <li><a href="sect0015.html#def:lt-tail-bound">Definition 264</a></li>
+          <li><a href="sect0018.html#claim:lt-true-distance-l2">Theorem 490</a></li>
           
-          <li><a href="sect0018.html#claim:lt-ac-tail-upper">Theorem 317</a></li>
+          <li><a href="sect0018.html#lem:lt-uniform-pointwise">Theorem 489</a></li>
           
-          <li><a href="sect0018.html#claim:lt-ac-tail-lower">Theorem 318</a></li>
+          <li><a href="sect0026.html#lem:tm-l2-sqrt-sum">Theorem 1242</a></li>
           
         </ul>
     
@@ -1861,7 +2153,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.cor_ac_tail" class="lean_decl">LongTime.cor_ac_tail</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_tail" class="lean_decl">LongTime.eq_tail</a></li>
           
         </ul>
     
@@ -1872,16 +2164,15 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    Set \(\widehat R_{\mathcal C_\sigma }(J):=\max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-1|\) and \(B_J:=R_{\mathcal C_\sigma }(JT)+\widehat R_{\mathcal C_\sigma }(J)\). Under the assumptions of <span class="ttfamily">thm:ac-zeros</span>, for every integer \(J\ge 0\), </p>
-<div class="displaymath" id="a0000000478">
-  \[  0\le B_J-\sup _{k\ge J} E_k[\Phi _\rho ,\mathcal C_\sigma ] \le 2R_{\mathcal C_\sigma }(JT).  \]
+  <p>    Let <span class="ttfamily">ass:stat</span> and <span class="ttfamily">ass:attraction</span> hold for a probability law \(\Pi _{\mathrm{test}}\), and suppose \(b_n=e_1(\widehat\Phi _n;u_\ast )\le (1-\widehat\delta )R\). Put \(s_j=\| u_j-u_\ast \| _{L^2(\Pi _{\mathrm{test}};X)}\). Then for all integers \(J\ge N\ge 0\), </p>
+<div class="displaymath" id="a0000000756">
+  \[  \sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} \le \left(1+\frac{\operatorname {diam}(U_0)}{R}\right) \left(\sqrt{L_N[\widehat\Phi _n,\Pi _{\mathrm{test}}]}+s_N\right) +\frac{b_n}{1-\widehat\delta }+s_J .  \]
 </div>
-<p> For \([a,b]=[1/2,2]\), the gap is at most \(3e^{-2JT}\). If \(u_0\in \mathcal C_\sigma \) and \(e_j(\Phi _\rho ;u_0){\gt}B_J\) for some \(j{\lt}J\), then \(e_k(\Phi _\rho ;u_0){\lt}e_j(\Phi _\rho ;u_0)\) for all \(k\ge J\). </p>
-<p><em>Formalization.</em> Stated for two maps \(\Phi _\ast \), \(\widehat\Phi \) that preserve order on \(\mathcal C=\{ a\mathbf1\le u\le b\mathbf1\} \), \(a\le b\), and send constants to constants through continuous scalar self-maps \(Y_T\), \(\widehat Y_T\) of \([a,b]\), and for any centre \(z\) (in place of \(1\)), with both radii computed from the two endpoint orbits. The supremum is taken in \([0,\infty ]\); the first assertion is \(\sup _{k\ge J}E_k\le B_J\), so that it is finite and the difference in the display is a difference of real numbers. The sentence on \([a,b]=[1/2,2]\) needs the explicit scalar Allen–Cahn flow, which gives \(R_{\mathcal C_\sigma }(JT)\le \frac32e^{-2JT}\) and is not formalized; the statement contains the step that does not depend on it: if \(R_{\mathcal C}(JT)\le r\), the gap is at most \(2r\). In the last assertion \(j\) is arbitrary (\(j{\lt}J\) is not needed). </p>
+<p> In Lean \(\operatorname {diam}(U_0)\) is replaced by its bound \(D\). Taking the supremum over \(J\ge N\) gives the inequality of the draft. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000477">
+<div class="proof_wrapper" id="a0000000755">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1889,20 +2180,22 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. The true endpoints and the learned endpoints move inward by order preservation and invariance. Thus \(B_k\le B_J\) for \(k\ge J\), and \(\sup _{k\ge J}E_k\le \sup _{k\ge J}B_k=B_J\) (<span class="ttfamily">claim:lt-ac-tail-upper</span>). In particular the supremum is finite. </p>
-<p>Step 2. Writing \(E_k=E_k[\widehat\Phi ,\mathcal C]\), <span class="ttfamily">eq:rd-bracket</span> gives \(B_J-2R_{\mathcal C}(JT)=\widehat R_{\mathcal C}(J)-R_{\mathcal C}(JT)\le E_J \le \sup _{k\ge J}E_k\) (<span class="ttfamily">claim:lt-ac-tail-lower</span>). </p>
-<p>Step 3. Both bounds are inequalities between finite numbers; subtracting gives \(0\le B_J-\sup _{k\ge J}E_k\le 2R_{\mathcal C}(JT)\le 2r\) whenever \(R_{\mathcal C}(JT)\le r\). </p>
-<p>Step 4. The strict comparison is the one of <span class="ttfamily">claim:lt-ac-tail-upper</span>: an error above \(B_J\) is above every \(e_k(\widehat\Phi ;u_0)\le B_k\le B_J\) with \(k\ge J\). </p>
+  <p> Step 1. Pointwise bound. By <span class="ttfamily">lem:lt-uniform-pointwise</span> and the triangle inequality, for every \(u_0\), </p>
+<div class="displaymath" id="a0000000757">
+  \[  e_J(\widehat\Phi _n;u_0)\le \| \widehat u_J-u_\ast \| +\| u_J-u_\ast \|  \le \left(1+\frac DR\right)\bigl(e_N(\widehat\Phi _n;u_0)+\| u_N-u_\ast \| \bigr) +\frac{b_n}{1-\widehat\delta }+\| u_J-u_\ast \|  .  \]
+</div>
+<p> This contains the two cases of the draft: on \(G_N=\{ \widehat u_N\in \overline B_R(u_\ast )\} \) the contraction is used, and outside \(G_N\) the bound \(D\) of the diameter is at most \((D/R)\| \widehat u_N-u_\ast \| \). </p>
+<p>Step 2. Take \(L^2(\Pi _{\mathrm{test}})\) norms: monotonicity and the triangle inequality (<span class="ttfamily">lem:tm-l2-sqrt-sum</span>); the norm of the constant \(b_n/(1-\widehat\delta )\) is the constant because \(\Pi _{\mathrm{test}}\) is a probability law. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-pilot-shift">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-uniform-deterministic">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">320</span>
-    <span class="theorem_thmtitle">An estimated equilibrium shifts the forecast by at most its own error</span>
+    <span class="theorem_thmlabel">497</span>
+    <span class="theorem_thmtitle">Uniform consistency for a sequence of fixed maps</span>
     <div class="thm_header_extras">
 
     
@@ -1910,72 +2203,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0018.html#claim:lt-pilot-shift">#</a>
+    <a class="icon proof" href="sect0018.html#lem:lt-uniform-deterministic">#</a>
     
-    <a class="icon proof" href="sect0018.html#a0000000479"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
-</a>
-    
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.pilot_shift" class="lean_decl">LongTime.pilot_shift</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="theorem_thmcontent">
-  <p>   In the original coordinates the learned zero is \(r_\sigma =\sigma c_\rho \). The limiting error is \(D_\sigma =|r_\sigma -\sigma |\). The reverse triangle inequality gives </p>
-<div class="displaymath" id="a0000000480">
-  \[  \widetilde D_\sigma =|r_\sigma -\widetilde p_\sigma |, \qquad |\widetilde D_\sigma -D_\sigma |\le |\widetilde p_\sigma -\sigma |.  \]
-</div>
-<p><em>Formalization.</em> For arbitrary reals \(r\), \(p\), \(s\) in place of \(r_\sigma \), \(\widetilde p_\sigma \), \(\sigma \). </p>
-
-  </div>
-</div>
-<div class="proof_wrapper" id="a0000000479">
-  <div class="proof_heading">
-    <span class="proof_caption">
-    Proof
-    </span>
-    <span class="expand-proof">▶</span>
-  </div>
-  <div class="proof_content">
-  <p>The reverse triangle inequality \(\big||x|-|y|\big|\le |x-y|\) with \(x=r-p\) and \(y=r-s\), for which \(x-y=s-p\). </p>
-
-  </div>
-</div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-pilot-gap">
-  <div class="theorem_thmheading">
-    <span class="theorem_thmcaption">
-    Theorem
-    </span>
-    <span class="theorem_thmlabel">321</span>
-    <span class="theorem_thmtitle">Forecast with an estimated equilibrium</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0018.html#claim:lt-pilot-gap">#</a>
-    
-    <a class="icon proof" href="sect0018.html#a0000000481"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0018.html#a0000000758"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1991,15 +2221,21 @@
         
         <ul class="uses">
           
-          <li><a href="sect0015.html#def:lt-endpoint-radius">Definition 263</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0015.html#def:lt-rollout-error">Definition 251</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
           
-          <li><a href="sect0018.html#claim:lt-order-finite-gap">Theorem 313</a></li>
+          <li><a href="sect0018.html#eq:tail">Theorem 496</a></li>
           
-          <li><a href="sect0018.html#claim:lt-pilot-shift">Theorem 320</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
+          
+          <li><a href="sect0018.html#lem:lt-uniform-pointwise-support">Theorem 494</a></li>
+          
+          <li><a href="sect0018.html#lem:lt-uniform-fixed-horizon">Theorem 493</a></li>
+          
+          <li><a href="sect0018.html#lem:lt-uniform-fixed-support">Theorem 495</a></li>
           
         </ul>
     
@@ -2019,7 +2255,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.order_pilot_gap" class="lean_decl">LongTime.order_pilot_gap</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.uniform_of_tendsto_risk" class="lean_decl">LongTime.uniform_of_tendsto_risk</a></li>
           
         </ul>
     
@@ -2030,20 +2266,15 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    Suppose <span class="ttfamily">thm:ac-zeros</span> applies and \(f\) has a unique zero \(c_\rho \) in \([a,b]\). With \(\widetilde D_\sigma =|\sigma c_\rho -\widetilde p_\sigma |\), for each \(v\in \mathcal C_\sigma \), </p>
-<div class="displaymath" id="a0000000482">
-  \[  |e_J(\Phi _\rho ;v)-\widetilde D_\sigma | \le |\widetilde p_\sigma -\sigma |+R_{\mathcal C_\sigma }(JT) +\max _{c\in \{ a,b\} }|\widehat Y_T^{\, J}(c)-c_\rho |.  \]
+  <p>    Let \(\widehat\Phi _n\), \(n\ge 0\), be maps satisfying <span class="ttfamily">ass:stat</span> with one bound \(D\) of \(\operatorname {diam}(U_0)\) and <span class="ttfamily">ass:attraction</span> with the same \(u_\ast ,R,\widehat\delta \) for all \(n\), where \(\Pi _{\mathrm{test}}\) is a probability law and \(\Pi _{\mathrm{train}}\) a finite measure. Suppose \(\operatorname {Lip}_{U_0}(\widehat\Phi _n)\le L{\lt}\infty \) for all \(n\) and \(\operatorname {supp}\Pi _j\subseteq \operatorname {supp}\Pi _{\mathrm{train}}\) for each \(j\ge 0\), where \(\Pi _j=(\Phi _\ast ^j)_\# \Pi _{\mathrm{test}}\). If \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\to 0\), then </p>
+<div class="displaymath" id="a0000000759">
+  \[  \sup _{J\ge 0}L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\longrightarrow 0 \qquad (n\to \infty ):  \]
 </div>
-<p> The last two terms tend to zero. </p>
-<p><em>Formalization.</em> In the unsigned setting of <span class="ttfamily">claim:lt-order-finite-gap</span>: for two maps that preserve order on \(\mathcal C=\{ a\mathbf1\le u\le b\mathbf1\} \) with continuous scalar self-maps of \([a,b]\), an input \(u_0\in \mathcal C\) and arbitrary reals \(z\) (the true constant, \(1\) in signed coordinates), \(c\) (in place of \(c_\rho \)) and \(p\) (the estimate, \(\sigma \widetilde p_\sigma \) in signed coordinates), the forecast is \(|c-p|\) and </p>
-<div class="displaymath" id="a0000000483">
-  \[  \big|e_J(\widehat\Phi ;u_0)-|c-p|\big|\le |p-z|+R_{\mathcal C}(JT) +\max _{c'\in \{ a,b\} }|\widehat Y_T^{\, J}(c')-c| .  \]
-</div>
-<p> The inequality needs no uniqueness; under uniqueness the last two terms tend to zero by <span class="ttfamily">claim:lt-order-gap-zero</span>. The estimator \(\widetilde p_\sigma \), the spatial RMS error and the medians of the draft are not formalized. </p>
+<p> for every \(\varepsilon {\gt}0\) there is \(n_0\) such that \(L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\le \varepsilon \) for all \(n\ge n_0\) and all \(J\ge 0\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000481">
+<div class="proof_wrapper" id="a0000000758">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -2051,7 +2282,684 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Combine <span class="ttfamily">claim:lt-order-finite-gap</span> with <span class="ttfamily">claim:lt-pilot-shift</span>: \(\big|e_J-|c-p|\big|\le \big|e_J-|c-z|\big|+\big||c-z|-|c-p|\big|\). </p>
+  <p> Step 0. Put \(\eta =\sqrt\varepsilon \) and \(\theta =\eta /(4(1+D/R))\), so that \((1+D/R)\theta =\eta /4\) and \(\theta \le \eta /4\). Since \(s_j=\| u_j-u_\ast \| _{L^2(\Pi _{\mathrm{test}};X)}\to 0\) (<span class="ttfamily">ass:attraction</span>), fix \(N\) with \(s_j\le \theta \) for all \(j\ge N\). </p>
+<p>Step 1 (fixed horizons). By <span class="ttfamily">lem:lt-uniform-fixed-horizon</span>, for all large \(n\), \(\sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]}\le \theta \) for every \(J\le N\). </p>
+<p>Step 2 (the error at the fixed point). By <span class="ttfamily">lem:lt-uniform-fixed-support</span>, \(u_\ast \in \operatorname {supp}\Pi _{\mathrm{train}}\), so \(b_n=e_1(\widehat\Phi _n;u_\ast )\to 0\) (<span class="ttfamily">lem:lt-uniform-pointwise-support</span>). For all large \(n\), \(b_n\le (1-\widehat\delta )R\) and \(b_n/(1-\widehat\delta )\le \eta /4\). </p>
+<p>Step 3 (all later times). For such \(n\) and \(J\ge N\), <span class="ttfamily">eq:tail</span> gives \(\sqrt{L_J}\le (1+D/R)(\theta +\theta )+\eta /4+\theta \le \eta \); for \(J\le N\), \(\sqrt{L_J}\le \theta \le \eta \). Hence \(L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\le \eta ^2 =\varepsilon \) for all \(J\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-joint-iterate">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">498</span>
+    <span class="theorem_thmtitle">Iterates of a jointly measurable family</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0018.html#claim:lt-joint-iterate">#</a>
+    
+    <a class="icon proof" href="sect0018.html#a0000000760"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.measurable_iterate_of_measurable_uncurry" class="lean_decl">LongTime.measurable_iterate_of_measurable_uncurry</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \((\Omega ,\mathcal F)\) and \(U_0\) be measurable spaces and let \(\Phi :\Omega \times U_0\to U_0\) be measurable. Then for every \(J\ge 0\) the map \((\omega ,u)\mapsto \Phi (\omega ,\cdot )^J(u)\) is measurable on \(\Omega \times U_0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000760">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Induction on \(J\): \(\Phi (\omega ,\cdot )^{J+1}(u)=\Phi (\omega ,\Phi (\omega ,\cdot )^J(u))\) is the composition of \(\Phi \) with the measurable map \((\omega ,u)\mapsto (\omega ,\Phi (\omega ,\cdot )^J(u))\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-risk-measurable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">499</span>
+    <span class="theorem_thmtitle">Risks are measurable functions of the training outcome</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0018.html#lem:lt-risk-measurable">#</a>
+    
+    <a class="icon proof" href="sect0018.html#a0000000761"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
+          
+          <li><a href="sect0018.html#claim:lt-joint-iterate">Theorem 498</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.measurable_risk_of_measurable_uncurry" class="lean_decl">LongTime.measurable_risk_of_measurable_uncurry</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \(U_0\) be a separable metric space with its Borel \(\sigma \)-algebra, \((\Omega ,\mathcal F)\) a measurable space, \(\widehat\Phi :\Omega \times U_0\to U_0\) jointly measurable, \(\Phi _\ast :U_0\to U_0\) Borel measurable and \(\Pi \) an s-finite measure on \(U_0\). Then \(\omega \mapsto L_J[\widehat\Phi (\omega ,\cdot ),\Pi ]\) is measurable for every \(J\ge 0\) (the risk is the Bochner integral of \(e_J^2\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000761">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By <span class="ttfamily">claim:lt-joint-iterate</span> the integrand \((\omega ,u)\mapsto e_J(\widehat\Phi (\omega ,\cdot );u)^2\) is jointly measurable; its integral in \(u\) is a measurable function of \(\omega \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-fixed-horizon-probability">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">500</span>
+    <span class="theorem_thmtitle">Consistency in probability at a fixed horizon</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0018.html#lem:lt-fixed-horizon-probability">#</a>
+    
+    <a class="icon proof" href="sect0018.html#a0000000762"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
+          
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
+          
+          <li><a href="sect0018.html#lem:lt-uniform-fixed-horizon">Theorem 493</a></li>
+          
+          <li><a href="sect0018.html#lem:lt-risk-measurable">Theorem 499</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.tendstoInMeasure_risk_of_support_subset" class="lean_decl">LongTime.tendstoInMeasure_risk_of_support_subset</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \((\Omega ,\mathcal F,\mathbb P)\) be the probability space of the training outcomes, let \(\widehat\Phi _n:\Omega \times U_0\to U_0\) be jointly measurable for each \(n\), let <span class="ttfamily">ass:stat</span> hold for every outcome and let \(\sup _n\operatorname {Lip}_{U_0}(\widehat\Phi _n){\lt}\infty \) almost surely (the supremum may depend on the outcome). Let \(\Pi _{\mathrm{train}},\Pi _{\mathrm{test}}\) be finite measures, \(\Pi _j=(\Phi _\ast ^j)_\# \Pi _{\mathrm{test}}\) and \(J\ge 0\), with \(\operatorname {supp}\Pi _j\subseteq \operatorname {supp}\Pi _{\mathrm{train}}\) for \(j{\lt}J\). If \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\to 0\) in probability, then \(L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\to 0\) in probability. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000762">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Every subsequence has a further subsequence along which the training risk tends to zero almost surely. For each such outcome with a finite common Lipschitz bound, <span class="ttfamily">lem:lt-uniform-fixed-horizon</span> gives \(L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\to 0\) along the subsequence. The subsequence criterion for convergence in probability gives the claim (<span class="ttfamily">lem:lt-risk-measurable</span> for measurability). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:fixed-horizon">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">501</span>
+    <span class="theorem_thmtitle">Fixed horizons</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0018.html#eq:fixed-horizon">#</a>
+    
+    <a class="icon proof" href="sect0018.html#a0000000763"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
+          
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0018.html#lem:lt-fixed-horizon-probability">Theorem 500</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_fixed_horizon" class="lean_decl">LongTime.eq_fixed_horizon</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \((\Omega ,\mathcal F,\mathbb P)\) be the probability space of the training outcomes, let \(\widehat\Phi _n:\Omega \times U_0\to U_0\) be jointly measurable for each \(n\), let <span class="ttfamily">ass:stat</span> hold for every outcome and let \(\sup _n\operatorname {Lip}_{U_0}(\widehat\Phi _n){\lt}\infty \) almost surely (the supremum may depend on the outcome). Let \(\Pi _{\mathrm{train}},\Pi _{\mathrm{test}}\) be finite measures, \(\Pi _j=(\Phi _\ast ^j)_\# \Pi _{\mathrm{test}}\) and \(N\ge 0\), with \(\operatorname {supp}\Pi _j\subseteq \operatorname {supp}\Pi _{\mathrm{train}}\) for \(j{\lt}N\). If \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\to 0\) in probability, then </p>
+<div class="displaymath" id="a0000000764">
+  \[  \max _{0\le J\le N}L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\longrightarrow 0 \quad \text{in probability},  \]
+</div>
+<p> that is, for every \(\varepsilon {\gt}0\), \(\mathbb P\{ \exists J\le N:\  L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]{\gt}\varepsilon \} \to 0\) as \(n\to \infty \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000763">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. For each \(J\le N\), \(\mathbb P\{ L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]{\gt}\varepsilon \} \to 0\) by <span class="ttfamily">lem:lt-fixed-horizon-probability</span>. </p>
+<p>Step 2. The event \(\{ \exists J\le N:\  L_J{\gt}\varepsilon \} \) is the union of these \(N+1\) events; its probability is at most the sum of their probabilities. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:uniform">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">502</span>
+    <span class="theorem_thmtitle">Uniform consistency, as convergence of the supremum</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0018.html#eq:uniform">#</a>
+    
+    <a class="icon proof" href="sect0018.html#a0000000765"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
+          
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
+          
+          <li><a href="sect0018.html#lem:lt-uniform-deterministic">Theorem 497</a></li>
+          
+          <li><a href="sect0018.html#claim:lt-risk-bdd">Theorem 492</a></li>
+          
+          <li><a href="sect0018.html#claim:lt-risk-le-sq">Theorem 491</a></li>
+          
+          <li><a href="sect0018.html#lem:lt-risk-measurable">Theorem 499</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_uniform" class="lean_decl">LongTime.eq_uniform</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Let \((\Omega ,\mathcal F,\mathbb P)\) be the probability space of the training outcomes and let \(\widehat\Phi _n:\Omega \times U_0\to U_0\) be jointly measurable for each \(n\). Let <span class="ttfamily">ass:stat</span> hold for every outcome, and for almost every outcome let <span class="ttfamily">ass:attraction</span> hold with the same \(u_\ast ,R,\widehat\delta \) for all \(n\) and let \(\sup _n\operatorname {Lip}_{U_0}(\widehat\Phi _n){\lt}\infty \) (the supremum may depend on the outcome). Let \(\Pi _{\mathrm{test}}\) be a probability law, \(\Pi _{\mathrm{train}}\) a finite measure and \(\Pi _j=(\Phi _\ast ^j)_\# \Pi _{\mathrm{test}}\), with \(\operatorname {supp}\Pi _j\subseteq \operatorname {supp}\Pi _{\mathrm{train}}\) for each \(j\ge 0\). If \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\to 0\) in probability, then, as \(n\to \infty \), </p>
+<div class="displaymath" id="a0000000766">
+  \[  \sup _{J\ge 0}L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\longrightarrow 0 \quad \text{in probability}.  \]
+</div>
+<p> The supremum is a measurable real function of the outcome, at most \(D^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000765">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Each \(L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\) is a measurable function of the outcome (<span class="ttfamily">lem:lt-risk-measurable</span>), hence so is the countable supremum over \(J\), which is finite (<span class="ttfamily">claim:lt-risk-bdd</span>). </p>
+<p>Step 2. By the subsequence criterion for convergence in probability it suffices to find, in every subsequence, a further subsequence along which the supremum tends to zero almost surely. Since the training risk tends to zero in probability, every subsequence has a further subsequence along which it tends to zero almost surely. </p>
+<p>Step 3. Fix an outcome in the intersection of this event with the events of <span class="ttfamily">ass:attraction</span> and of the common Lipschitz bound. Along the subsequence the maps satisfy the hypotheses of <span class="ttfamily">lem:lt-uniform-deterministic</span>, so for every \(\varepsilon {\gt}0\) the supremum over \(J\) is eventually at most \(\varepsilon \); it is nonnegative. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:uniform">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">503</span>
+    <span class="theorem_thmtitle">Uniform consistency</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0018.html#thm:uniform">#</a>
+    
+    <a class="icon proof" href="sect0018.html#a0000000767"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
+          
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
+          
+          <li><a href="sect0018.html#claim:lt-risk-bdd">Theorem 492</a></li>
+          
+          <li><a href="sect0018.html#eq:uniform">Theorem 502</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.thm_uniform" class="lean_decl">LongTime.thm_uniform</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    We take all training outcomes on one probability space \((\Omega ,\mathcal F,\mathbb P)\); \(\widehat\Phi _n:\Omega \times U_0\to U_0\) is jointly measurable for each \(n\) and <span class="ttfamily">ass:stat</span> holds for every outcome. Let <span class="ttfamily">ass:attraction</span> hold with the same \(u_\ast ,R,\widehat\delta \) for all \(n\), and let \(\sup _n\operatorname {Lip}_{U_0}(\widehat\Phi _n){\lt}\infty \), both almost surely, with a possibly random supremum. Suppose \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\to 0\) in probability (this holds if <span class="ttfamily">eq:good</span> holds for every \(n\) with \(\varepsilon _n\to 0\) in probability and \(\zeta _n\to 0\)). If </p>
+<div class="displaymath" id="a0000000768">
+  \[  \operatorname {supp}\Pi _j\subseteq \operatorname {supp}\Pi _{\mathrm{train}} \quad \text{for each }j\ge 0,  \]
+</div>
+<p> then, as \(n\to \infty \), </p>
+<div class="displaymath" id="a0000000769">
+  \[  \sup _{J\ge 0}L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\longrightarrow 0 \quad \text{in probability}:  \]
+</div>
+<p> for every \(\varepsilon {\gt}0\), \(\mathbb P\{ \exists J\ge 0:\  L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]{\gt}\varepsilon \} \to 0\). Here \(\Pi _{\mathrm{test}}\) is a probability law and \(\Pi _{\mathrm{train}}\) a finite measure. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000767">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. By <span class="ttfamily">eq:uniform</span>, the real-valued supremum \(S_n=\sup _{J\ge 0}L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\) tends to zero in probability: \(\mathbb P\{ S_n\ge \varepsilon \} \to 0\). </p>
+<p>Step 2. If \(L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]{\gt}\varepsilon \) for some \(J\), then \(S_n\ge \varepsilon \), because the risks are bounded above (<span class="ttfamily">claim:lt-risk-bdd</span>). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-good-in-probability">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">504</span>
+    <span class="theorem_thmtitle">From the one-step bound to convergence in probability</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0018.html#lem:lt-good-in-probability">#</a>
+    
+    <a class="icon proof" href="sect0018.html#a0000000770"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.tendstoInMeasure_risk_of_good" class="lean_decl">LongTime.tendstoInMeasure_risk_of_good</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \((\Omega ,\mathcal F,\mathbb P)\) be a probability space and let \(r_n,\varepsilon _n:\Omega \to [0,\infty )\) and \(\zeta _n\in \mathbb R\) be such that the event \(\{ r_n\le \varepsilon _n^2\} \) is measurable up to a null set and </p>
+<div class="displaymath" id="a0000000771">
+  \[  \mathbb P\{ r_n\le \varepsilon _n^2\} \ge 1-\zeta _n\qquad (n\ge 0).  \]
+</div>
+<p> If \(\varepsilon _n\to 0\) in probability and \(\zeta _n\to 0\), then \(r_n\to 0\) in probability. With \(r_n=L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\) the display is <span class="ttfamily">eq:good</span>. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000770">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>For \(\eta {\gt}0\), the event \(\{ r_n\ge \eta \} \) is contained in the union of the complement of \(\{ r_n\le \varepsilon _n^2\} \) and of \(\{ \varepsilon _n\ge \sqrt\eta \} \). Hence \(\mathbb P\{ r_n\ge \eta \} \le \zeta _n+\mathbb P\{ \varepsilon _n\ge \sqrt\eta \} \to 0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="cor:lt-uniform-good">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">505</span>
+    <span class="theorem_thmtitle">Uniform consistency from the one-step bound</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0018.html#cor:lt-uniform-good">#</a>
+    
+    <a class="icon proof" href="sect0018.html#a0000000772"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
+          
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0016.html#ass:attraction">Definition 447</a></li>
+          
+          <li><a href="sect0018.html#thm:uniform">Theorem 503</a></li>
+          
+          <li><a href="sect0018.html#eq:uniform">Theorem 502</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
+          
+          <li><a href="sect0018.html#lem:lt-good-in-probability">Theorem 504</a></li>
+          
+          <li><a href="sect0018.html#lem:lt-risk-measurable">Theorem 499</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.thm_uniform_of_good" class="lean_decl">LongTime.thm_uniform_of_good</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    We take all training outcomes on one probability space \((\Omega ,\mathcal F,\mathbb P)\); \(\widehat\Phi _n:\Omega \times U_0\to U_0\) is jointly measurable for each \(n\) and <span class="ttfamily">ass:stat</span> holds for every outcome. Assume <span class="ttfamily">eq:good</span> for every \(n\), </p>
+<div class="displaymath" id="a0000000773">
+  \[  \mathbb P\{ L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\} \ge 1-\zeta _n ,  \]
+</div>
+<p> where \(\varepsilon _n\ge 0\) is measurable. Let <span class="ttfamily">ass:attraction</span> hold with the same \(u_\ast ,R,\widehat\delta \) for all \(n\). Suppose \(\varepsilon _n\to 0\) in probability, \(\zeta _n\to 0\), and \(\sup _n\operatorname {Lip}_{U_0}(\widehat\Phi _n){\lt}\infty \) almost surely, with a possibly random supremum. If \(\operatorname {supp}\Pi _j\subseteq \operatorname {supp}\Pi _{\mathrm{train}}\) for each \(j\ge 0\), then, as \(n\to \infty \), </p>
+<div class="displaymath" id="a0000000774">
+  \[  \sup _{J\ge 0}L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]\longrightarrow 0 \quad \text{in probability},  \]
+</div>
+<p> and for every \(\eta {\gt}0\), \(\mathbb P\{ \exists J\ge 0:\  L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]{\gt}\eta \} \to 0\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000772">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The training risk is a measurable function of the outcome (<span class="ttfamily">lem:lt-risk-measurable</span>) and \(\varepsilon _n\) is measurable, so the event of <span class="ttfamily">eq:good</span> is measurable. By <span class="ttfamily">lem:lt-good-in-probability</span>, \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\to 0\) in probability; apply <span class="ttfamily">eq:uniform</span> and <span class="ttfamily">thm:uniform</span>. </p>
 
   </div>
 </div>
@@ -2066,11 +2974,11 @@
 
   <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
 
-  <a href="sect0017.html" title="Statistical generalization bounds"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+  <a href="sect0017.html" title="Deterministic error propagation"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
 </a>
-  <a href="sect0014.html" title="Long-time prediction with learned solution operators"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+  <a href="sect0015.html" title="Long-time prediction with learned solution operators"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
 </a>
-  <a href="sect0019.html" title="Picard-type and ETD-type models on a grid"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+  <a href="sect0019.html" title="Finite horizons, entry into the local region and transfer between laws"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
 </a>
 </nav>
 

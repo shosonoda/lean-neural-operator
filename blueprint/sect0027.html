@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lemmas for FoML</title>
+<link rel="prev" href="sect0026.html" title="Lemmas for Mathlib" />
+<link rel="up" href="sect0025.html" title="General-purpose lemmas" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Generalization Error Bounds for Neural Operator</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Generalization error bounds for Picard-type operator learning</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Abstract Picard systems</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Risks, samples and Rademacher complexity</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Picard truncation and reconstruction errors</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Generalization error bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">Entropy integrals and the practical scaling</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Long-time prediction by local rollout</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Semilinear equations and the Picard assumption</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">The semilinear heat equation on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">The Picard-type Fourier neural operator on the torus</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">The Fourier truncation rate and the choice of parameters</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
+ </li>
+<li class="">
+  <a href="sect0014.html"><span class="toc_ref">13</span> <span class="toc_entry">Extensions beyond the paper</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0015.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
+ </li>
+<li class="">
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Finite horizons, entry into the local region and transfer between laws</span></a>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">18</span> <span class="toc_entry">A finite-sample bound from uniform covers</span></a>
+ </li>
+<li class="">
+  <a href="sect0021.html"><span class="toc_ref">19</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">20</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0023.html"><span class="toc_ref">21</span> <span class="toc_entry">The heat semigroup and the true flow on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0024.html"><span class="toc_ref">22</span> <span class="toc_entry">The Allen–Cahn equation</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active">
+  <a href="sect0025.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0026.html"><span class="toc_ref">23</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0027.html"><span class="toc_ref">24</span> <span class="toc_entry">Lemmas for FoML</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000028">24 Lemmas for FoML</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tf-vector-contraction-bounded">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1316</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0027.html#lem:tf-vector-contraction-bounded">#</a>
+    
+    <a class="icon proof" href="sect0027.html#a0000001953"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/VectorContraction.exists_abs_le_of_lipschitz" class="lean_decl">VectorContraction.exists_abs_le_of_lipschitz</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(T\neq \emptyset \), \(a:T\to \mathbb R^{n\times q}\) with \(\sup _{t,i,j}|a_{t,i,j}|{\lt}\infty \), \(L\ge 0\) and \(\varphi _1,\dots ,\varphi _n:T\to \mathbb R\) with \(|\varphi _i(s)-\varphi _i(t)|\le L\| a_{s,i}-a_{t,i}\| _2\) for all \(i\), \(s\), \(t\). Then \(\sup _{i,t}|\varphi _i(t)|{\lt}\infty \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000001953">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Fix \(t_0\in T\). Then \(|\varphi _i(t)|\le |\varphi _i(t_0)|+L\| a_{t,i}-a_{t_0,i}\| _2 \le \sum _{i'}|\varphi _{i'}(t_0)|+L\sqrt{q(2B)^2}\) when \(|a_{t,i,j}|\le B\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tf-vector-contraction-pair">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1317</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0027.html#lem:tf-vector-contraction-pair">#</a>
+    
+    <a class="icon proof" href="sect0027.html#a0000001954"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/VectorContraction.pair_le" class="lean_decl">VectorContraction.pair_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  Let \(a:T\to \mathbb R^q\) and \(g:T\to \mathbb R\) be bounded, \(L\ge 0\) and \(\varphi :T\to \mathbb R\) with \(|\varphi (s)-\varphi (t)|\le L\| a_s-a_t\| _2\) for all \(s,t\in T\). Then for all \(s,t\in T\), </p>
+<div class="displaymath" id="a0000001955">
+  \[  g(s)+\varphi (s)+g(t)-\varphi (t) \le 2\, \mathbb E_\sigma \sup _{u\in T}\Bigl(g(u)+\sqrt3L\sum _{j=1}^q\sigma _ja_{u,j}\Bigr),  \]
+</div>
+<p> where \(\mathbb E_\sigma \) is the average over \(\sigma \in \{ \pm 1\} ^q\) (in the formal statement both sides are multiplied by \(2^q\)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000001954">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (Lipschitz and Khintchine). By the Lipschitz hypothesis and the lower Khintchine inequality (<span class="ttfamily">lem:tm-khintchine-lower</span>), \(\varphi (s)-\varphi (t)\le L\| a_s-a_t\| _2 \le \sqrt3L\, \mathbb E_\sigma \bigl|\sum _j\sigma _j(a_{s,j}-a_{t,j})\bigr|\). </p>
+<p>Step 2 (removing the absolute value). Write \(F(\sigma )=\sup _u\bigl(g(u)+\sqrt3L\sum _j\sigma _ja_{u,j}\bigr)\). For every \(\sigma \), \(g(s)+g(t)+\sqrt3L\bigl|\sum _j\sigma _j(a_{s,j}-a_{t,j})\bigr|\le F(\sigma )+F(-\sigma )\): if the sum is nonnegative use \(u=s\) in \(F(\sigma )\) and \(u=t\) in \(F(-\sigma )\), otherwise exchange \(s\) and \(t\). </p>
+<p>Step 3 (symmetry of the average). Sum over \(\sigma \) and use the invariance of the sum under \(\sigma \mapsto -\sigma \) (<span class="ttfamily">lem:tm-khintchine-sum-not</span>): \(\sum _\sigma \bigl(F(\sigma )+F(-\sigma )\bigr)=2\sum _\sigma F(\sigma )\). </p>
+<p>Step 4. Combine: \(2^q\bigl(g(s)+g(t)+\varphi (s)-\varphi (t)\bigr) \le 2^q\bigl(g(s)+g(t)\bigr)+\sqrt3L\sum _\sigma \bigl|\sum _j\sigma _j(a_{s,j}-a_{t,j})\bigr| \le 2\sum _\sigma F(\sigma )\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tf-vector-contraction-one">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1318</span>
+    <span class="theorem_thmtitle">Vector contraction, one coordinate</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0027.html#lem:tf-vector-contraction-one">#</a>
+    
+    <a class="icon proof" href="sect0027.html#a0000001956"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/vector_contraction_one" class="lean_decl">vector_contraction_one</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(T\neq \emptyset \), let \(a:T\to \mathbb R^q\) and \(g:T\to \mathbb R\) be bounded, \(L\ge 0\) and \(\varphi :T\to \mathbb R\) with \(|\varphi (s)-\varphi (t)|\le L\| a_s-a_t\| _2\) for all \(s,t\in T\). Then </p>
+<div class="displaymath" id="a0000001957">
+  \[  \frac12\Bigl(\sup _{t\in T}\bigl(g(t)+\varphi (t)\bigr) +\sup _{t\in T}\bigl(g(t)-\varphi (t)\bigr)\Bigr) \le \mathbb E_\sigma \sup _{t\in T}\Bigl(g(t)+\sqrt3L\sum _{j=1}^q\sigma _ja_{t,j}\Bigr),  \]
+</div>
+<p> where \(\mathbb E_\sigma \) is the average over \(\sigma \in \{ \pm 1\} ^q\). The left-hand side is \(\mathbb E_\varepsilon \sup _t\bigl(g(t)+\varepsilon \varphi (t)\bigr)\) for one Rademacher variable \(\varepsilon \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000001956">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The sum of the two suprema is the supremum over pairs \((s,t)\) of \(g(s)+\varphi (s)+g(t)-\varphi (t)\); apply the two-point inequality (<span class="ttfamily">lem:tf-vector-contraction-pair</span>) to every pair. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tf-vector-contraction-offset">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1319</span>
+    <span class="theorem_thmtitle">Vector contraction with an offset</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0027.html#lem:tf-vector-contraction-offset">#</a>
+    
+    <a class="icon proof" href="sect0027.html#a0000001958"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/vector_contraction_offset" class="lean_decl">vector_contraction_offset</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(T\neq \emptyset \), \(a:T\to \mathbb R^{n\times q}\) and \(g:T\to \mathbb R\) bounded, \(L\ge 0\) and \(\varphi _1,\dots ,\varphi _n:T\to \mathbb R\) uniformly bounded with \(|\varphi _i(s)-\varphi _i(t)|\le L\| a_{s,i}-a_{t,i}\| _2\) for all \(i\) and \(s,t\in T\). Then </p>
+<div class="displaymath" id="a0000001959">
+  \[  \mathbb E_\varepsilon \sup _{t\in T}\Bigl(g(t)+\sum _{i=1}^n\varepsilon _i\varphi _i(t)\Bigr) \le \mathbb E_\sigma \sup _{t\in T}\Bigl(g(t) +\sqrt3L\sum _{i=1}^n\sum _{j=1}^q\sigma _{i,j}a_{t,i,j}\Bigr),  \]
+</div>
+<p> where \(\mathbb E_\varepsilon \) and \(\mathbb E_\sigma \) are the averages over \(\varepsilon \in \{ \pm 1\} ^n\) and \(\sigma \in \{ \pm 1\} ^{n\times q}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000001958">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 0. Multiply by \(2^n2^{nq}\): the claim is \(2^{nq}\sum _\varepsilon \sup _t\bigl(g(t)+\sum _i\varepsilon _i\varphi _i(t)\bigr) \le 2^n\sum _\sigma \sup _t\bigl(g(t)+\sqrt3L\sum _{i,j}\sigma _{i,j}a_{t,i,j}\bigr)\). It is proved by induction on \(n\) for all bounded offsets \(g\), peeling one sign at a time; for \(n=0\) both sides are \(\sup _tg(t)\). </p>
+<p>Step 1 (the first sign). For fixed signs \(\tau =(\varepsilon _2,\dots ,\varepsilon _{n+1})\) put \(g_\tau (t)=g(t)+\sum _{i\ge 2}\varepsilon _i\varphi _i(t)\), a bounded offset. The one-coordinate inequality (<span class="ttfamily">lem:tf-vector-contraction-one</span>) for \(g_\tau \), \(\varphi _1\) and \(a_{\cdot ,1}\) gives \(2^q\bigl(\sup _t(g_\tau +\varphi _1)+\sup _t(g_\tau -\varphi _1)\bigr) \le 2\sum _{\sigma _1\in \{ \pm 1\} ^q}\sup _t\bigl(g_\tau (t)+\sqrt3L\sum _j\sigma _{1,j}a_{t,1,j}\bigr)\). </p>
+<p>Step 2 (the remaining signs). For fixed \(\sigma _1\) put \(g_{\sigma _1}(t)=g(t)+\sqrt3L\sum _j\sigma _{1,j}a_{t,1,j}\), again a bounded offset, and apply the induction hypothesis to \(g_{\sigma _1}\) and the remaining \(n\) sample points. Summing over \(\tau \) and over \(\sigma _1\) and exchanging the two sums gives the claim. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tf-vector-contraction">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1320</span>
+    <span class="theorem_thmtitle">Maurer’s vector contraction inequality</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0027.html#lem:tf-vector-contraction">#</a>
+    
+    <a class="icon proof" href="sect0027.html#a0000001960"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/vector_contraction" class="lean_decl">vector_contraction</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(T\neq \emptyset \) be an index set (a function class), let \(a:T\to \mathbb R^{n\times q}\) be bounded (\(a_{t,i,j}\) is the \(j\)-th coordinate of the \(t\)-th function at the \(i\)-th sample point), \(L\ge 0\), and let \(\varphi _1,\dots ,\varphi _n:T\to \mathbb R\) be uniformly bounded with </p>
+<div class="displaymath" id="a0000001961">
+  \[  |\varphi _i(s)-\varphi _i(t)|\le L\Bigl(\sum _{j=1}^q(a_{s,i,j}-a_{t,i,j})^2\Bigr)^{1/2} \qquad (1\le i\le n,\  s,t\in T).  \]
+</div>
+<p> Then, for independent Rademacher variables \(\varepsilon _i\) and \(\sigma _{i,j}\), </p>
+<div class="displaymath" id="a0000001962">
+  \[  \mathbb E_\varepsilon \sup _{t\in T}\sum _{i=1}^n\varepsilon _i\varphi _i(t) \le \sqrt3\, L\, \mathbb E_\sigma \sup _{t\in T}\sum _{i=1}^n\sum _{j=1}^q\sigma _{i,j}a_{t,i,j}.  \]
+</div>
+<p> <em>Formalization.</em> The expectations are the averages over the \(2^n\) and the \(2^{nq}\) sign patterns. Maurer’s constant is \(\sqrt2\); \(\sqrt3\) comes from the elementary lower Khintchine inequality (<span class="ttfamily">lem:tm-khintchine-lower</span>). The boundedness of the \(\varphi _i\) follows from the other hypotheses (<span class="ttfamily">lem:tf-vector-contraction-bounded</span>). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000001960">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Apply the inequality with an offset (<span class="ttfamily">lem:tf-vector-contraction-offset</span>) to \(g=0\). </p>
+<p>Step 2. Pull the constant \(\sqrt3L\ge 0\) out of the suprema and of the average. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:tf-signs-equiv">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1321</span>
+    <span class="definition_thmtitle">Boolean sign patterns and FoML’s sign patterns</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0027.html#def:tf-signs-equiv">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/BlockRademacher.signsEquiv" class="lean_decl">BlockRademacher.signsEquiv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The library FoML takes Rademacher signs in the set \(\{ -1,1\} \subset \mathbb Z\) (sign patterns <span class="ttfamily">Signs n</span>); the vector contraction inequality is stated with Boolean sign patterns \(\varepsilon \in \{ \mathrm{true},\mathrm{false}\} ^n\). The two are identified by the bijection \(\mathrm{true}\mapsto 1\), \(\mathrm{false}\mapsto -1\) in every coordinate; sums over the two kinds of sign patterns correspond under it. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tf-rademacher-bool">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1322</span>
+    <span class="theorem_thmtitle">FoML’s one-sided Rademacher complexity with Boolean signs</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0027.html#lem:tf-rademacher-bool">#</a>
+    
+    <a class="icon proof" href="sect0027.html#a0000001963"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/BlockRademacher.empiricalRademacherComplexity_without_abs_eq_bool" class="lean_decl">BlockRademacher.empiricalRademacherComplexity_without_abs_eq_bool</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For a family \((f_i)_{i\in I}\) of real functions on a set \(\mathcal X\) and a sample \(S=(x_1,\dots ,x_n)\), the one-sided empirical Rademacher complexity of the library FoML (<span class="ttfamily">empiricalRademacherComplexity_without_abs</span>, an average over \(\sigma \in \{ -1,1\} ^n\subset \mathbb Z^n\)) is </p>
+<div class="displaymath" id="a0000001964">
+  \[  \widehat{\mathfrak R}_S(f) =\frac1{2^n}\sum _{\varepsilon \in \{ \pm 1\} ^n}\sup _{i\in I} \frac1n\sum _{k=1}^n\varepsilon _kf_i(x_k),  \]
+</div>
+<p> where the sum is over the Boolean sign patterns. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000001963">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Reindex the sum over FoML’s sign patterns by the bijection with the Boolean sign patterns (\(\mathrm{true}\mapsto 1\), \(\mathrm{false}\mapsto -1\)); there are \(2^n\) patterns. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tf-rademacher-vector-contraction">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1323</span>
+    <span class="theorem_thmtitle">Vector contraction for FoML’s one-sided Rademacher complexity</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0027.html#lem:tf-rademacher-vector-contraction">#</a>
+    
+    <a class="icon proof" href="sect0027.html#a0000001965"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/BlockRademacher.empiricalRademacherComplexity_without_abs_le_vector" class="lean_decl">BlockRademacher.empiricalRademacherComplexity_without_abs_le_vector</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(I\neq \emptyset \), \((f_i)_{i\in I}\) real functions on \(\mathcal X\), \(S=(x_1,\dots ,x_n)\) a sample, \(a:I\to \mathbb R^{n\times q}\) bounded and \(L\ge 0\) with </p>
+<div class="displaymath" id="a0000001966">
+  \[  |f_s(x_k)-f_t(x_k)|\le L\Bigl(\sum _{j=1}^q(a_{s,k,j}-a_{t,k,j})^2\Bigr)^{1/2} \qquad (1\le k\le n,\  s,t\in I).  \]
+</div>
+<p> Then the one-sided empirical Rademacher complexity of FoML satisfies </p>
+<div class="displaymath" id="a0000001967">
+  \[  \widehat{\mathfrak R}_S(f)\le \sqrt3\, L\cdot \frac1n\,  \mathbb E_\sigma \sup _{t\in I}\sum _{k=1}^n\sum _{j=1}^q\sigma _{k,j}a_{t,k,j},  \]
+</div>
+<p> where \(\mathbb E_\sigma \) is the average over the \(2^{nq}\) sign patterns. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000001965">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Maurer’s vector contraction inequality (<span class="ttfamily">lem:tf-vector-contraction</span>) for \(\varphi _k(t)=f_t(x_k)\); the \(\varphi _k\) are uniformly bounded by <span class="ttfamily">lem:tf-vector-contraction-bounded</span>. </p>
+<p>Step 2. Write FoML’s complexity with Boolean signs (<span class="ttfamily">lem:tf-rademacher-bool</span>) and pull the factor \(1/n\ge 0\) out of the suprema and of the average. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tf-sum-sup-odd-nonneg">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1324</span>
+    <span class="theorem_thmtitle">Rademacher averages of suprema are nonnegative</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0027.html#lem:tf-sum-sup-odd-nonneg">#</a>
+    
+    <a class="icon proof" href="sect0027.html#a0000001968"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/BlockRademacher.sum_iSup_nonneg_of_odd" class="lean_decl">BlockRademacher.sum_iSup_nonneg_of_odd</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(T\) be a finite set with a bijection \(e:T\to T\), let \(I\neq \emptyset \) and \(g:T\times I\to \mathbb R\) with \(g(e(\sigma ),t)=-g(\sigma ,t)\) and \(\sup _tg(\sigma ,t){\lt}\infty \) for every \(\sigma \). Then \(\sum _{\sigma \in T}\sup _{t\in I}g(\sigma ,t)\ge 0\). In particular the empirical Rademacher complexity of a nonempty bounded class is nonnegative (\(T\) the sign patterns, \(e(\sigma )=-\sigma \)). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000001968">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1. Fix \(t_0\in I\). Reindexing by \(e\) gives \(\sum _\sigma g(\sigma ,t_0)=\sum _\sigma g(e(\sigma ),t_0)=-\sum _\sigma g(\sigma ,t_0)\), so the sum vanishes. </p>
+<p>Step 2. \(0=\sum _\sigma g(\sigma ,t_0)\le \sum _\sigma \sup _tg(\sigma ,t)\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tf-block-coordinate">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1325</span>
+    <span class="theorem_thmtitle">One query point of a block</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0027.html#lem:tf-block-coordinate">#</a>
+    
+    <a class="icon proof" href="sect0027.html#a0000001969"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/BlockRademacher.measurePreserving_prod_eval" class="lean_decl">BlockRademacher.measurePreserving_prod_eval</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\nu \) be an s-finite measure on \(W\) and \(\mu \) a probability measure on \(Z\). For \(1\le j\le q\) the map \((w,z_1,\dots ,z_q)\mapsto (w,z_j)\) sends \(\nu \otimes \mu ^{\otimes q}\) to \(\nu \otimes \mu \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000001969">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:tf-hoeffding-empirical-mean">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1326</span>
+    <span class="theorem_thmtitle">Hoeffding’s inequality for an empirical mean</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0027.html#lem:tf-hoeffding-empirical-mean">#</a>
+    
+    <a class="icon proof" href="sect0027.html#a0000001970"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/BlockRademacher.measureReal_empiricalMean_sub_ge_le" class="lean_decl">BlockRademacher.measureReal_empiricalMean_sub_ge_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\mu \) be a probability measure on \(\Omega \), \(n\ge 1\), \(b{\gt}0\) and \(g:\Omega \to [-b,b]\) measurable. For \(X_1,\dots ,X_n\) i.i.d. with law \(\mu \) and every \(\varepsilon \ge 0\), </p>
+<div class="displaymath" id="a0000001971">
+  \[  \mathbb P\Bigl(\frac1n\sum _{k=1}^ng(X_k)-\mathbb E g(X)\ge \varepsilon \Bigr) \le \exp \Bigl(-\frac{n\varepsilon ^2}{2b^2}\Bigr).  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000001970">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1. FoML’s McDiarmid inequality for the one-sided deviation \(\Delta (S)=\sup _i\bigl(\frac1n\sum _kf_i(x_k)-\mathbb Ef_i\bigr)\) of the one-element class \(\{ g\} \), with \(t=1/(2b^2)\): \(\mathbb P(\Delta -\mathbb E\Delta \ge \varepsilon ) \le \exp (-\varepsilon ^2tn)\). </p>
+<p>Step 2. For one function, \(\Delta (S)=\frac1n\sum _kg(x_k)-\mathbb Eg\), and \(\mathbb E\Delta =0\) because the expectation of the empirical mean is the mean. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0026.html" title="Lemmas for Mathlib"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0025.html" title="General-purpose lemmas"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

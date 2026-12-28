@@ -72,40 +72,55 @@
 <li class="">
   <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
  </li>
-
-  </ul>
- </li>
 <li class="">
-  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
-  <span class="expand-toc">▶</span>
-  <ul class="sub-toc-1">
-     <li class="">
-  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
- </li>
-<li class="">
-  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
- </li>
-<li class="">
-  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
- </li>
-<li class="">
-  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
- </li>
-<li class="">
-  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+  <a href="sect0014.html"><span class="toc_ref">13</span> <span class="toc_entry">Extensions beyond the paper</span></a>
  </li>
 
   </ul>
  </li>
 <li class="">
-  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <a href="sect0015.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
  </li>
 <li class="">
-  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Finite horizons, entry into the local region and transfer between laws</span></a>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">18</span> <span class="toc_entry">A finite-sample bound from uniform covers</span></a>
+ </li>
+<li class="">
+  <a href="sect0021.html"><span class="toc_ref">19</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">20</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0023.html"><span class="toc_ref">21</span> <span class="toc_entry">The heat semigroup and the true flow on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0024.html"><span class="toc_ref">22</span> <span class="toc_entry">The Allen–Cahn equation</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0025.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0026.html"><span class="toc_ref">23</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0027.html"><span class="toc_ref">24</span> <span class="toc_entry">Lemmas for FoML</span></a>
  </li>
 
   </ul>
@@ -161,19 +176,19 @@
   </div>
   <div class="definition_thmcontent">
   <p>   Let \(U_{0,R}:=\{ u_0\in C(D):\| u_0\| _{L^\infty (D)}\le R\} \) and \(U_M:=\{ u\in C([0,T]; C(D)):\| u\| _{L^\infty (Q_T)}\le M\} \), and for \(\omega =(A,F)\in \Omega _{\rm eq}\) and \(u_0\in U_{0,R}\) let </p>
-<div class="displaymath" id="a0000000024">
+<div class="displaymath" id="a0000000029">
   \[  \mathcal T_{\omega ,u_0}[v](t):=S_A(t)u_0+\int _0^t S_A(t-\tau )F(v(\tau ))\, d\tau  \]
 </div>
 <p> be the Picard map. There exist \(R,M,T,C_S{\gt}0\) and \(\delta \in (0,1)\) such that, for any \(\omega =(A,F)\in \Omega _{\rm eq}\) and \(u_0\in U_{0,R}\), the conditions (a) and (b) hold: </p>
 <ol class="enumerate">
   <li><p>The map \(\mathcal T_{\omega ,u_0} : U_M \to U_M\) is \(\delta \)-contractive, i.e., </p>
-<div class="displaymath" id="a0000000025">
+<div class="displaymath" id="a0000000030">
   \[  \| \mathcal T_{\omega ,u_0} [u] - \mathcal T_{\omega ,u_0}[v]\| _{L^\infty (Q_T)} \le \delta \| u-v\| _{L^\infty (Q_T)}  \]
 </div>
 <p> for any \(u,v \in U_M\). </p>
 </li>
   <li><p>The map \(\mathcal T_{\omega ,u_0}\) is Lipschitz continuous with respect to \(u_0\), i.e., </p>
-<div class="displaymath" id="a0000000026">
+<div class="displaymath" id="a0000000031">
   \[  \| \mathcal T_{\omega ,u_0} [u] - \mathcal T_{\omega ,v_0}[u]\| _{L^\infty (Q_T)} \le C_S \| u_0-v_0\| _{L^\infty (D)}  \]
 </div>
 <p> for any \(u_0,v_0 \in U_{0,R}\) and \(u \in U_M\). </p>
@@ -437,7 +452,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>    Define the state space \(X:=U_{0,R}\times Q_T\times U_M\). For \((v,z,u)\in X\), where \(z=(t,x)\in Q_T\), define \(f_{\omega }(v,z,u):=(v,z,\mathcal T_{\omega ,v}[u])\), \(J(v,z):=(v,z,0)\), and \(h(v,z,u):=u(z)\), where \(f_{\omega }\) is the transition, \(J\) is the initial embedding, and \(h\) is the readout. Then the \(\ell \)-step Picard transition model is </p>
-<div class="displaymath" id="a0000000027">
+<div class="displaymath" id="a0000000032">
   \[ b_{\omega , \ell }(v,z):=h\circ f_{\omega }^{[\ell ]}\circ J(v,z) =(\mathcal T_{\omega ,v}^{[\ell ]}[0])(z). \]
 </div>
 <p> We define the abstract Picard class by \(\mathcal B^{\Omega _{\rm eq}}_{\ell }:=\{ b_{\omega ,\ell } : \omega \in \Omega _{\rm eq}\} \). </p>
@@ -508,7 +523,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>    We consider the case where the learner observes only \(P_m u_0\). Let \(\mathcal E_m\subset \{ E:\mathbb R^m\to U_{0}\} \) be a class of reconstruction maps. For \(E\in \mathcal E_m\), define the state space \(X_m:=\mathbb R^m\times Q_T\times U_M\). For \((a,z,u) \in X_m\), define \(f_{\omega ,E}(a,z,u):=(a,z,\mathcal T_{\omega ,E(a)}[u])\), \(J_m(a,z):=(a,z,0)\), and \(h_m(a,z,u):=u(z)\). Hence, the \(\ell \)-step finite-observation Picard transition model is </p>
-<div class="displaymath" id="a0000000028">
+<div class="displaymath" id="a0000000033">
   \[ b_{\omega ,E,\ell }(a,z):=h_m\circ f_{\omega ,E}^{[\ell ]}\circ J_m(a,z) =(\mathcal T_{\omega , E(a)}^{[\ell ]}[0])(z). \]
 </div>
 <p> We define the abstract finite-observation Picard class by \(\mathcal B^{\Omega _{\rm eq}}_{m,\ell } :=\{ b_{\omega ,E,\ell }:\omega \in \Omega _{\rm eq}, E\in \mathcal E_m\} \). </p>
@@ -969,7 +984,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>    Given sensor locations \(\Xi _m:=\{ \xi _1,\dots ,\xi _m\} \subset D\), we define the observation map \(P_m : H^{s_0}(D) \to \mathbb R^m\) by </p>
-<div class="displaymath" id="a0000000029">
+<div class="displaymath" id="a0000000034">
   \[  P_m u_0:=(u_0(\xi _1),\cdots ,u_0(\xi _m))\in \mathbb R^m.  \]
 </div>
 <p><em>Formalization.</em> \(P_m\) is defined on \(U_{0,R}\subset C(X,\mathbb R)\), which contains the support \(U_0\) of the data distribution. </p>
@@ -1064,7 +1079,7 @@
 
     <a class="icon proof" href="sect0003.html#prop:LWP">#</a>
     
-    <a class="icon proof" href="sect0003.html#a0000000030"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0003.html#a0000000035"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1124,17 +1139,17 @@
   <p>    Suppose Assumption <a href="sect0003.html#ass:contraction">1</a> holds. Then the following statements hold: </p>
 <ol class="enumerate">
   <li><p>For any \(\omega =(A,F)\in \Omega _{\rm eq}\), there exists a unique solution operator \(\mathcal G_{\omega } : U_{0,R} \to U_M\) to the mild formulation such that </p>
-<div class="displaymath" id="a0000000031">
+<div class="displaymath" id="a0000000036">
   \[  \| \mathcal G_{\omega } (u_0) - \mathcal G_{\omega }(v_0)\| _{L^\infty (Q_T)} \le \frac{C_S}{1-\delta } \| u_0 - v_0\| _{L^\infty (D)}  \]
 </div>
 <p> for any \(u_0, v_0 \in U_{0,R}\). </p>
 </li>
   <li><p>For each \(\omega =(A,F)\in \Omega _{\rm eq}\) and \(u_0 \in U_{0,R}\), the Picard iteration </p>
-<div class="displaymath" id="a0000000032">
+<div class="displaymath" id="a0000000037">
   \[  u^{(\ell )} := \mathcal T_{\omega ,u_0}^{[\ell ]}[0] = (\underbrace{\mathcal T_{\omega ,u_0}\circ \cdots \circ \mathcal T_{\omega ,u_0}}_{ \ell \text{ times}})[0],\quad \ell =1,2,\cdots ,  \]
 </div>
 <p> converges to the solution \(u := \mathcal G_{\omega } (u_0)\) in \(L^\infty (Q_T)\) as \(\ell \to \infty \) with </p>
-<div class="displaymath" id="a0000000033">
+<div class="displaymath" id="a0000000038">
   \[  \mathrm{d}(u^{(\ell )}, u) \le \frac{\delta ^\ell }{1-\delta } \mathrm{d}(u^{(1)}, 0), \quad \ell = 1,2,\cdots .  \]
 </div>
 </li>
@@ -1143,7 +1158,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000030">
+<div class="proof_wrapper" id="a0000000035">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof

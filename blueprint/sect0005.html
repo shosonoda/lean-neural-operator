@@ -72,40 +72,55 @@
 <li class="">
   <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
  </li>
-
-  </ul>
- </li>
 <li class="">
-  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
-  <span class="expand-toc">▶</span>
-  <ul class="sub-toc-1">
-     <li class="">
-  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
- </li>
-<li class="">
-  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
- </li>
-<li class="">
-  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
- </li>
-<li class="">
-  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
- </li>
-<li class="">
-  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+  <a href="sect0014.html"><span class="toc_ref">13</span> <span class="toc_entry">Extensions beyond the paper</span></a>
  </li>
 
   </ul>
  </li>
 <li class="">
-  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <a href="sect0015.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
  </li>
 <li class="">
-  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Finite horizons, entry into the local region and transfer between laws</span></a>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">18</span> <span class="toc_entry">A finite-sample bound from uniform covers</span></a>
+ </li>
+<li class="">
+  <a href="sect0021.html"><span class="toc_ref">19</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">20</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0023.html"><span class="toc_ref">21</span> <span class="toc_entry">The heat semigroup and the true flow on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0024.html"><span class="toc_ref">22</span> <span class="toc_entry">The Allen–Cahn equation</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0025.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0026.html"><span class="toc_ref">23</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0027.html"><span class="toc_ref">24</span> <span class="toc_entry">Lemmas for FoML</span></a>
  </li>
 
   </ul>
@@ -120,12 +135,102 @@
 
 <div class="main-text">
 <h1 id="a0000000006">4 Picard truncation and reconstruction errors</h1>
-<div class="theorem_thmwrapper theorem-style-plain" id="lem:picard_error1">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-truncation-contraction">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
     <span class="theorem_thmlabel">52</span>
+    <span class="theorem_thmtitle">Contraction of the truncation error</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0005.html#lem:no-truncation-contraction">#</a>
+    
+    <a class="icon proof" href="sect0005.html#a0000000051"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0003.html#prop:LWP">Theorem 16</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.dist_iterate_solution_le" class="lean_decl">NeuralOperator.PicardSystem.dist_iterate_solution_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that Assumption <a href="sect0003.html#ass:contraction">1</a> holds. Then for any \(\omega \in \Omega _{\rm eq}\), \(\ell \in \mathbb N\) and \(v\in U_{0,R}\), </p>
+<div class="displaymath" id="a0000000052">
+  \[  \left\| \mathcal T_{\omega ,v}^{[\ell ]}[0]-\mathcal G_\omega [v]\right\| _{L^\infty (Q_T)} \le \delta ^\ell \left\| 0-\mathcal G_\omega [v]\right\| _{L^\infty (Q_T)} =\delta ^\ell \left\| \mathcal G_\omega [v]\right\| _{L^\infty (Q_T)} .  \]
+</div>
+<p> (In the abstract setting the norms are the distances of the state space and \(0\) is the base point.) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000051">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. By Proposition <a href="sect0003.html#prop:LWP">16</a> (i), \(\mathcal G_\omega [v]\) is a fixed point of \(\mathcal T_{\omega ,v}\), hence \(\mathcal G_\omega [v]=\mathcal T_{\omega ,v}^{[\ell ]}[\mathcal G_\omega [v]]\). </p>
+<p>Step 2. \(\mathcal T_{\omega ,v}\) is \(\delta \)-Lipschitz, so \(\mathcal T_{\omega ,v}^{[\ell ]}\) is \(\delta ^\ell \)-Lipschitz; apply this to the points \(0\) and \(\mathcal G_\omega [v]\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:picard_error1">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">53</span>
     <span class="theorem_thmtitle">Picard truncation error</span>
     <div class="thm_header_extras">
 
@@ -136,7 +241,449 @@
 
     <a class="icon proof" href="sect0005.html#lem:picard_error1">#</a>
     
-    <a class="icon proof" href="sect0005.html#a0000000046"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0005.html#a0000000053"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#eq:ideal-risk">Definition 20</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-class">Definition 5</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0005.html#lem:no-truncation-contraction">Theorem 52</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error1" class="lean_decl">NeuralOperator.lem_picard_error1</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error1_eval" class="lean_decl">NeuralOperator.lem_picard_error1_eval</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error1_risk" class="lean_decl">NeuralOperator.lem_picard_error1_risk</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error1_oracle" class="lean_decl">NeuralOperator.lem_picard_error1_oracle</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that Assumption <a href="sect0003.html#ass:contraction">1</a> holds. Then, for any \(\omega \in \Omega _{\rm eq}\) and \(\ell \in \mathbb N\), we have </p>
+<div class="displaymath" id="a0000000054">
+  \[  \sup _{v\in U_{0,R}} \| b_{\omega , \ell }(v,\cdot )-\mathcal G_{\omega }[v]\| _{L^\infty (Q_T)} \le M\delta ^\ell .  \]
+</div>
+<p> Consequently, \(\inf _{b \in \mathcal B^{\Omega _{\rm eq}}_{\ell }} L[b]\le M^2\delta ^{2\ell }\). </p>
+<p><em>Formalization.</em> The first part is stated for every \(v\in U_{0,R}\), in the state space \(U_M\) and at every query point, under the hypothesis \(d(\mathcal G_\omega [v],0)\le M\). In the paper \(U_M\) is the closed ball of radius \(M\) around \(0\) and the hypothesis always holds (Lemma <a href="sect0005.html#lem:no-carrier-ball">59</a>); the abstract form of Assumption <a href="sect0003.html#ass:contraction">1</a> does not contain this, and without the hypothesis the bound is \(M\delta ^\ell /(1-\delta )\) (Lemma <a href="sect0005.html#lem:picard-error1-geom">57</a>). The second part assumes the hypothesis for \(\omega _\ast \) and every \(v\), realizability \(\mathcal G_\ast =\mathcal G_{\omega _\ast }\) with \(\omega _\ast \in \Omega _{\rm eq}\) and joint measurability of \((u_0,z)\mapsto b_{\omega ,\ell }(u_0,z)\) and \((u_0,z)\mapsto \mathcal G_\ast (u_0)(z)\); it is proved in the form \(L[b_{\omega _\ast ,\ell }]\le M^2\delta ^{2\ell }\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000053">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Fix \(\omega \in \Omega _{\rm eq}\) and \(v\in U_{0,R}\). By Proposition&#160;<a href="sect0003.html#prop:LWP">16</a> (i), \(u:=\mathcal G_\omega [v]\in U_M\) is a fixed point of \(\mathcal T_{\omega ,v}\). Assumption&#160;<a href="sect0003.html#ass:contraction">1</a> (a) therefore gives (Lemma <a href="sect0005.html#lem:no-truncation-contraction">52</a>) \(\| b_{\omega ,\ell }(v,\cdot )-u\| _\infty =\| \mathcal T_{\omega ,v}^{[\ell ]}[0]-\mathcal T_{\omega ,v}^{[\ell ]}[u]\| _\infty \le \delta ^\ell \| u\| _\infty \). </p>
+<p>Step 2. Since \(u\in U_M\), \(\| u\| _\infty \le M\); hence \(\| b_{\omega ,\ell }(v,\cdot )-u\| _\infty \le M\delta ^\ell \). Taking the supremum over \(v\in U_{0,R}\) gives the first part. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-perturbed-iterate">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">54</span>
+    <span class="theorem_thmtitle">Picard iterates with perturbed initial data</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0005.html#lem:no-perturbed-iterate">#</a>
+    
+    <a class="icon proof" href="sect0005.html#a0000000055"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0026.html#lem:tm-iterate-perturb">Theorem 946</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.dist_iterate_perturbed_le" class="lean_decl">NeuralOperator.PicardSystem.dist_iterate_perturbed_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that Assumption <a href="sect0003.html#ass:contraction">1</a> holds. Then for any \(\omega \in \Omega _{\rm eq}\), \(\ell \in \mathbb N\), \(v,v'\in U_{0,R}\) and \(u,u'\in U_M\), </p>
+<div class="displaymath" id="a0000000056">
+  \[  \left\| \mathcal T_{\omega ,v}^{[\ell ]}[u]-\mathcal T_{\omega ,v'}^{[\ell ]}[u']\right\|  \le \delta ^\ell \| u-u'\| +\frac{1-\delta ^\ell }{1-\delta }\, C_S\| v-v'\|  .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000055">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The map \(\mathcal T_{\omega ,v}\) is \(\delta \)-Lipschitz and \(\| \mathcal T_{\omega ,v}[a]-\mathcal T_{\omega ,v'}[a]\| \le C_S\| v-v'\| \) for every \(a\); apply the perturbation lemma for iterates of two nearby maps (Lemma <a href="sect0026.html#lem:tm-iterate-perturb">946</a>) and sum the geometric series \(\sum _{i{\lt}\ell }\delta ^i=\frac{1-\delta ^\ell }{1-\delta }\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:picard_error2">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">55</span>
+    <span class="theorem_thmtitle">Picard truncation error, finite observations</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0005.html#lem:picard_error2">#</a>
+    
+    <a class="icon proof" href="sect0005.html#a0000000057"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0004.html#def:no-rec-error-fixed">Definition 32</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-fo-picard-class">Definition 6</a></li>
+          
+          <li><a href="sect0004.html#def:no-rec-error">Definition 33</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-eval">Definition 4</a></li>
+          
+          <li><a href="sect0004.html#eq:clean-risk">Definition 26</a></li>
+          
+          <li><a href="sect0004.html#def:no-lift">Definition 25</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#prop:LWP">Theorem 16</a></li>
+          
+          <li><a href="sect0005.html#lem:no-perturbed-iterate">Theorem 54</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
+          
+          <li><a href="sect0004.html#def:no-sq-loss">Definition 17</a></li>
+          
+          <li><a href="sect0004.html#def:no-rec-error-fixed">Definition 32</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error2" class="lean_decl">NeuralOperator.lem_picard_error2</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error2_eval" class="lean_decl">NeuralOperator.lem_picard_error2_eval</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error2_risk" class="lean_decl">NeuralOperator.lem_picard_error2_risk</a></li>
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error2_oracle" class="lean_decl">NeuralOperator.lem_picard_error2_oracle</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Suppose that Assumption <a href="sect0003.html#ass:contraction">1</a> holds. Then, for any \(\omega \in \Omega _{\rm eq}\), \(E\in \mathcal E_m\), \(u_0 \in U_0\) and \(\ell \in \mathbb N\), we have </p>
+<div class="displaymath" id="a0000000058">
+  \[  \| b_{\omega ,E,\ell }(P_m u_0,\cdot )-\mathcal G_{\omega }[u_0]\| _{L^\infty (Q_T)} \le M\delta ^\ell +\frac{C_S}{1-\delta }\| E(P_m u_0)-u_0\| _{L^\infty (D)}.  \]
+</div>
+<p> Consequently, \(\inf _{b \in \mathcal B^{\Omega _{\rm eq}}_{m,\ell }} L_m(b) \le 2M^2\delta ^{2\ell } + 2C_S^2\varepsilon _{\rm rec}^2(m)/(1-\delta )^2\). </p>
+<p><em>Formalization.</em> The first part holds for every map \(E:\mathbb R^m\to U_{0,R}\) and every \(u_0\in U_{0,R}\) with \(d(\mathcal G_\omega [u_0],0)\le M\); in the paper \(U_M\) is the closed ball of radius \(M\) around \(0\) and this always holds (Lemma <a href="sect0005.html#lem:no-carrier-ball">59</a>), and without it the first term is \(M\delta ^\ell /(1-\delta )\) (Lemma <a href="sect0005.html#lem:picard-error2-geom">58</a>). The second part assumes the hypothesis for \(\omega _\ast \) and every \(u_0\) and is proved for a fixed \(E\), in the form \(L_m[b_{\omega _\ast ,E,\ell }]\le 2M^2\delta ^{2\ell } +\frac{2C_S^2}{(1-\delta )^2}\mathbb E_{u_0\sim \Pi }\| E(P_m u_0)-u_0\| ^2_{L^\infty (D)}\), assuming realizability, joint measurability of the model and of the target, and integrability of \(u_0\mapsto \| E(P_m u_0)-u_0\| ^2\); the form with \(\varepsilon _{\rm rec}^2(m)\) follows for a nonempty class \(\mathcal E_m\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000057">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. Fix \(\omega \in \Omega _{\rm eq}\), \(E\in \mathcal E_m\) and \(u_0\in U_0\), and put \(\widetilde u_0:=E(P_m u_0)\in U_{0,R}\). By the definition of the finite-observation Picard model, \(b_{\omega ,E,\ell }(P_m u_0,\cdot )=\mathcal T_{\omega ,\widetilde u_0}^{[\ell ]}[0]\), and \(u:=\mathcal G_\omega [u_0]=\mathcal T_{\omega ,u_0}^{[\ell ]}[u]\) by Proposition <a href="sect0003.html#prop:LWP">16</a> (i). </p>
+<p>Step 2. By the two conditions of Assumption <a href="sect0003.html#ass:contraction">1</a> (Lemma <a href="sect0005.html#lem:no-perturbed-iterate">54</a> with the initial data \(\widetilde u_0\), \(u_0\) and the starting points \(0\), \(u\)), \(\| b_{\omega ,E,\ell }(P_m u_0,\cdot )-u\|  \le \delta ^\ell \| u\| +\frac{1-\delta ^\ell }{1-\delta }\, C_S\| \widetilde u_0-u_0\| \). (The paper passes through \(\mathcal G_\omega [\widetilde u_0]\): by Lemma <a href="sect0005.html#lem:picard_error1">53</a> with initial data \(\widetilde u_0\) and the continuous dependence on initial data of Proposition <a href="sect0003.html#prop:LWP">16</a>; this uses \(\| \mathcal G_\omega [\widetilde u_0]\| \le M\) in place of \(\| u\| \le M\).) </p>
+<p>Step 3. Since \(\| u\| \le M\) and \(0\le 1-\delta ^\ell \le 1\), the right-hand side is at most \(M\delta ^\ell +\frac{C_S}{1-\delta }\| E(P_m u_0)-u_0\| _{L^\infty (D)}\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-truncation-le-geom">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">56</span>
+    <span class="theorem_thmtitle">The truncation terms are at most the a posteriori ones</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0005.html#lem:no-truncation-le-geom">#</a>
+    
+    <a class="icon proof" href="sect0005.html#a0000000059"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.PicardSystem.truncation_le_geom" class="lean_decl">NeuralOperator.PicardSystem.truncation_le_geom</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For \(0\le \delta {\lt}1\), \(M\ge 0\) and \(\ell \in \mathbb N\), \(M\delta ^\ell \le \frac{M\delta ^\ell }{1-\delta }\) and \(M^2\delta ^{2\ell }\le \frac{M^2\delta ^{2\ell }}{(1-\delta )^2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000059">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Both numerators are nonnegative and \(0{\lt}1-\delta \le 1\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:picard-error1-geom">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">57</span>
+    <span class="theorem_thmtitle">Picard truncation error, a posteriori form</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0005.html#lem:picard-error1-geom">#</a>
+    
+    <a class="icon proof" href="sect0005.html#a0000000060"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -212,13 +759,13 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error1" class="lean_decl">NeuralOperator.lem_picard_error1</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error1_geom" class="lean_decl">NeuralOperator.lem_picard_error1_geom</a></li>
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error1_eval" class="lean_decl">NeuralOperator.lem_picard_error1_eval</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error1_geom_eval" class="lean_decl">NeuralOperator.lem_picard_error1_geom_eval</a></li>
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error1_risk" class="lean_decl">NeuralOperator.lem_picard_error1_risk</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error1_geom_risk" class="lean_decl">NeuralOperator.lem_picard_error1_geom_risk</a></li>
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error1_oracle" class="lean_decl">NeuralOperator.lem_picard_error1_oracle</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error1_geom_oracle" class="lean_decl">NeuralOperator.lem_picard_error1_geom_oracle</a></li>
           
         </ul>
     
@@ -230,15 +777,16 @@
   </div>
   <div class="theorem_thmcontent">
   <p>    Suppose that Assumption <a href="sect0003.html#ass:contraction">1</a> holds. Then, for any \(\omega \in \Omega _{\rm eq}\) and \(\ell \in \mathbb N\), we have </p>
-<div class="displaymath" id="a0000000047">
+<div class="displaymath" id="a0000000061">
   \[  \sup _{v\in U_{0,R}} \| b_{\omega , \ell }(v,\cdot )-\mathcal G_{\omega }[v]\| _{L^\infty (Q_T)} \le \frac{M\delta ^\ell }{1-\delta }.  \]
 </div>
 <p> Consequently, \(\inf _{b \in \mathcal B^{\Omega _{\rm eq}}_{\ell }} L[b]\le M^2\delta ^{2\ell }/(1-\delta )^2\). </p>
+<p>This is the a posteriori form of Lemma <a href="sect0005.html#lem:picard_error1">53</a>, with \(M\delta ^\ell /(1-\delta )\) in place of \(M\delta ^\ell \); it is what an earlier version of the paper stated. It uses only \(\| \mathcal T_{\omega ,v}[0]\| \le M\) and is valid without the hypothesis \(d(\mathcal G_\omega [v],0)\le M\) of the formal Lemma <a href="sect0005.html#lem:picard_error1">53</a>. Under that hypothesis it is weaker than Lemma <a href="sect0005.html#lem:picard_error1">53</a> (Lemma <a href="sect0005.html#lem:no-truncation-le-geom">56</a>). </p>
 <p><em>Formalization.</em> The first part is stated for every \(v\in U_{0,R}\), in the state space \(U_M\) and at every query point. The second part assumes realizability \(\mathcal G_\ast =\mathcal G_{\omega _\ast }\) with \(\omega _\ast \in \Omega _{\rm eq}\) and joint measurability of \((u_0,z)\mapsto b_{\omega ,\ell }(u_0,z)\) and \((u_0,z)\mapsto \mathcal G_\ast (u_0)(z)\); it is proved in the form \(L[b_{\omega _\ast ,\ell }]\le M^2\delta ^{2\ell }/(1-\delta )^2\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000046">
+<div class="proof_wrapper" id="a0000000060">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -251,13 +799,13 @@
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="lem:picard_error2">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:picard-error2-geom">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">53</span>
-    <span class="theorem_thmtitle">Picard truncation error, finite observations</span>
+    <span class="theorem_thmlabel">58</span>
+    <span class="theorem_thmtitle">Picard truncation error, finite observations, a posteriori form</span>
     <div class="thm_header_extras">
 
     
@@ -265,9 +813,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0005.html#lem:picard_error2">#</a>
+    <a class="icon proof" href="sect0005.html#lem:picard-error2-geom">#</a>
     
-    <a class="icon proof" href="sect0005.html#a0000000048"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0005.html#a0000000062"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -321,7 +869,7 @@
           
           <li><a href="sect0003.html#prop:LWP">Theorem 16</a></li>
           
-          <li><a href="sect0005.html#lem:picard_error1">Theorem 52</a></li>
+          <li><a href="sect0005.html#lem:picard-error1-geom">Theorem 57</a></li>
           
           <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
           
@@ -355,13 +903,13 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error2" class="lean_decl">NeuralOperator.lem_picard_error2</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error2_geom" class="lean_decl">NeuralOperator.lem_picard_error2_geom</a></li>
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error2_eval" class="lean_decl">NeuralOperator.lem_picard_error2_eval</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error2_geom_eval" class="lean_decl">NeuralOperator.lem_picard_error2_geom_eval</a></li>
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error2_risk" class="lean_decl">NeuralOperator.lem_picard_error2_risk</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error2_geom_risk" class="lean_decl">NeuralOperator.lem_picard_error2_geom_risk</a></li>
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error2_oracle" class="lean_decl">NeuralOperator.lem_picard_error2_oracle</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.lem_picard_error2_geom_oracle" class="lean_decl">NeuralOperator.lem_picard_error2_geom_oracle</a></li>
           
         </ul>
     
@@ -373,15 +921,16 @@
   </div>
   <div class="theorem_thmcontent">
   <p>    Suppose that Assumption <a href="sect0003.html#ass:contraction">1</a> holds. Then, for any \(\omega \in \Omega _{\rm eq}\), \(E\in \mathcal E_m\), \(u_0 \in U_0\) and \(\ell \in \mathbb N\), we have </p>
-<div class="displaymath" id="a0000000049">
+<div class="displaymath" id="a0000000063">
   \[  \| b_{\omega ,E,\ell }(P_m u_0,\cdot )-\mathcal G_{\omega }[u_0]\| _{L^\infty (Q_T)} \le \frac{M\delta ^\ell }{1-\delta } +\frac{C_S}{1-\delta }\| E(P_m u_0)-u_0\| _{L^\infty (D)}.  \]
 </div>
 <p> Consequently, \(\inf _{b \in \mathcal B^{\Omega _{\rm eq}}_{m,\ell }} L_m(b) \le 2M^2\delta ^{2\ell }/(1-\delta )^2 + 2C_S^2\varepsilon _{\rm rec}^2(m)/(1-\delta )^2\). </p>
+<p>This is the a posteriori form of Lemma <a href="sect0005.html#lem:picard_error2">55</a>, with \(M\delta ^\ell /(1-\delta )\) in place of \(M\delta ^\ell \); it is what an earlier version of the paper stated. It is valid without the hypothesis \(d(\mathcal G_\omega [u_0],0)\le M\) of the formal Lemma <a href="sect0005.html#lem:picard_error2">55</a>. </p>
 <p><em>Formalization.</em> The first part holds for every map \(E:\mathbb R^m\to U_{0,R}\) and every \(u_0\in U_{0,R}\). The second part is proved for a fixed \(E\), in the form \(L_m[b_{\omega _\ast ,E,\ell }]\le \frac{2M^2\delta ^{2\ell }}{(1-\delta )^2} +\frac{2C_S^2}{(1-\delta )^2}\mathbb E_{u_0\sim \Pi }\| E(P_m u_0)-u_0\| ^2_{L^\infty (D)}\), assuming realizability, joint measurability of the model and of the target, and integrability of \(u_0\mapsto \| E(P_m u_0)-u_0\| ^2\); the form with \(\varepsilon _{\rm rec}^2(m)\) follows for a nonempty class \(\mathcal E_m\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000048">
+<div class="proof_wrapper" id="a0000000062">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -389,8 +938,87 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. Put \(\widetilde u_0:=E(P_m u_0)\in U_{0,R}\). By the definition of the finite-observation Picard model, \(b_{\omega ,E,\ell }(P_m u_0,\cdot )=\mathcal T_{\omega ,\widetilde u_0}^{[\ell ]}[0]\), and Lemma <a href="sect0005.html#lem:picard_error1">52</a> with initial data \(\widetilde u_0\) gives \(\| b_{\omega ,E,\ell }(P_m u_0,\cdot )-\mathcal G_\omega [\widetilde u_0]\|  \le \frac{M\delta ^\ell }{1-\delta }\). </p>
+  <p> Step 1. Put \(\widetilde u_0:=E(P_m u_0)\in U_{0,R}\). By the definition of the finite-observation Picard model, \(b_{\omega ,E,\ell }(P_m u_0,\cdot )=\mathcal T_{\omega ,\widetilde u_0}^{[\ell ]}[0]\), and Lemma <a href="sect0005.html#lem:picard-error1-geom">57</a> with initial data \(\widetilde u_0\) gives \(\| b_{\omega ,E,\ell }(P_m u_0,\cdot )-\mathcal G_\omega [\widetilde u_0]\|  \le \frac{M\delta ^\ell }{1-\delta }\). </p>
 <p>Step 2. By the continuous dependence on initial data in Proposition <a href="sect0003.html#prop:LWP">16</a>, \(\| \mathcal G_\omega [\widetilde u_0]-\mathcal G_\omega [u_0]\|  \le \frac{C_S}{1-\delta }\| \widetilde u_0-u_0\| \). Conclude by the triangle inequality. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-carrier-ball">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">59</span>
+    <span class="theorem_thmtitle">The solution space is the ball around the base point</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0005.html#lem:no-carrier-ball">#</a>
+    
+    <a class="icon proof" href="sect0005.html#a0000000064"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.SolutionSpace.dist_zero_le" class="lean_decl">NeuralOperator.SolutionSpace.dist_zero_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    For every \(u\in U_M=\{ u\in C([0,T];C(X)):\| u\| _{L^\infty (Q_T)}\le M\} \), \(\| u-0\| _{L^\infty (Q_T)}\le M\). Hence every Picard system on the concrete carrier \((U_{0,R},U_M,Q_T)\) with the base point \(0\) and the radius \(M\) satisfies the hypothesis \(d(\mathcal G_\omega [v],0)\le M\) of the formal Lemmas <a href="sect0005.html#lem:picard_error1">53</a> and <a href="sect0005.html#lem:picard_error2">55</a> for all \(\omega \) and \(v\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000064">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
 
   </div>
 </div>

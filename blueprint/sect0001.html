@@ -72,40 +72,55 @@
 <li class="">
   <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
  </li>
-
-  </ul>
- </li>
 <li class="">
-  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
-  <span class="expand-toc">▶</span>
-  <ul class="sub-toc-1">
-     <li class="">
-  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
- </li>
-<li class="">
-  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
- </li>
-<li class="">
-  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
- </li>
-<li class="">
-  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
- </li>
-<li class="">
-  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+  <a href="sect0014.html"><span class="toc_ref">13</span> <span class="toc_entry">Extensions beyond the paper</span></a>
  </li>
 
   </ul>
  </li>
 <li class="">
-  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <a href="sect0015.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
  </li>
 <li class="">
-  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Finite horizons, entry into the local region and transfer between laws</span></a>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">18</span> <span class="toc_entry">A finite-sample bound from uniform covers</span></a>
+ </li>
+<li class="">
+  <a href="sect0021.html"><span class="toc_ref">19</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">20</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0023.html"><span class="toc_ref">21</span> <span class="toc_entry">The heat semigroup and the true flow on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0024.html"><span class="toc_ref">22</span> <span class="toc_entry">The Allen–Cahn equation</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0025.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0026.html"><span class="toc_ref">23</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0027.html"><span class="toc_ref">24</span> <span class="toc_entry">Lemmas for FoML</span></a>
  </li>
 
   </ul>
@@ -121,7 +136,7 @@
 <div class="main-text">
 <h1 id="a0000000002">1 Introduction</h1>
 <p>This blueprint is generated from the <span class="ttfamily">@[blueprint]</span> annotations in the Lean sources. Edit the Lean files, then run <span class="ttfamily">./script/generate.sh</span>. </p>
-<p>Part I (the library <span class="ttfamily">NeuralOperator</span>) follows the camera-ready version of “Generalization Error Bounds for Picard-Type Operator Learning in Nonlinear Parabolic PDEs” (NeurIPS 2026; arXiv:2605.10277). Part II (the library <span class="ttfamily">LongTime</span>) follows a draft on long-time prediction with learned solution operators. Labels are the labels of the manuscripts; labels starting with <span class="ttfamily">def:no-</span>, <span class="ttfamily">lem:no-</span>, <span class="ttfamily">def:tm-</span>, <span class="ttfamily">lem:tm-</span>, <span class="ttfamily">lem:tf-</span>, <span class="ttfamily">def:torus-</span>, <span class="ttfamily">lem:torus-</span>, <span class="ttfamily">lem:fejer-</span>, <span class="ttfamily">def:lt-</span> and <span class="ttfamily">claim:lt-</span> were introduced by the formalization. </p>
+<p>Part I (the library <span class="ttfamily">NeuralOperator</span>) follows the camera-ready version of “Generalization Error Bounds for Picard-Type Operator Learning in Nonlinear Parabolic PDEs” (NeurIPS 2026; arXiv:2605.10277). Part II (the library <span class="ttfamily">LongTime</span>) follows a draft on long-time prediction with learned solution operators. Labels are the labels of the manuscripts; labels starting with <span class="ttfamily">def:no-</span>, <span class="ttfamily">lem:no-</span>, <span class="ttfamily">def:tm-</span>, <span class="ttfamily">lem:tm-</span>, <span class="ttfamily">lem:tf-</span>, <span class="ttfamily">def:torus-</span>, <span class="ttfamily">lem:torus-</span>, <span class="ttfamily">lem:fejer-</span>, <span class="ttfamily">def:lt-</span>, <span class="ttfamily">lem:lt-</span> and <span class="ttfamily">claim:lt-</span>, and the labels of the chapter “Extensions beyond the paper” (<span class="ttfamily">def:ext-</span>, <span class="ttfamily">lem:ext-</span>, <span class="ttfamily">thm:ext-</span>), were introduced by the formalization. </p>
 
 </div> <!--main-text -->
 </div> <!-- content-wrapper -->

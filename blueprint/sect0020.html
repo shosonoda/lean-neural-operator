@@ -12,10 +12,10 @@
 <meta name="generator" content="plasTeX" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>General-purpose lemmas</title>
-<link rel="next" href="sect0021.html" title="Lemmas for Mathlib" />
-<link rel="prev" href="sect0019.html" title="Picard-type and ETD-type models on a grid" />
-<link rel="up" href="index.html" title="Generalization Error Bounds for Neural Operator" />
+<title>A finite-sample bound from uniform covers</title>
+<link rel="next" href="sect0021.html" title="Order and the limiting error" />
+<link rel="prev" href="sect0019.html" title="Finite horizons, entry into the local region and transfer between laws" />
+<link rel="up" href="sect0015.html" title="Long-time prediction with learned solution operators" />
 <link rel="stylesheet" href="styles/theme-white.css" />
 <link rel="stylesheet" href="styles/amsthm.css" />
 <link rel="stylesheet" href="styles/showmore.css" />
@@ -72,40 +72,55 @@
 <li class="">
   <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
  </li>
-
-  </ul>
- </li>
 <li class="">
-  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
-  <span class="expand-toc">▶</span>
-  <ul class="sub-toc-1">
-     <li class="">
-  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
- </li>
-<li class="">
-  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
- </li>
-<li class="">
-  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
- </li>
-<li class="">
-  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
- </li>
-<li class="">
-  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+  <a href="sect0014.html"><span class="toc_ref">13</span> <span class="toc_entry">Extensions beyond the paper</span></a>
  </li>
 
   </ul>
  </li>
-<li class=" active current">
-  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+<li class=" active">
+  <a href="sect0015.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
   <span class="expand-toc">▼</span>
   <ul class="sub-toc-1 active">
      <li class="">
-  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
  </li>
 <li class="">
-  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Finite horizons, entry into the local region and transfer between laws</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0020.html"><span class="toc_ref">18</span> <span class="toc_entry">A finite-sample bound from uniform covers</span></a>
+ </li>
+<li class="">
+  <a href="sect0021.html"><span class="toc_ref">19</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">20</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0023.html"><span class="toc_ref">21</span> <span class="toc_entry">The heat semigroup and the true flow on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0024.html"><span class="toc_ref">22</span> <span class="toc_entry">The Allen–Cahn equation</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0025.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0026.html"><span class="toc_ref">23</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0027.html"><span class="toc_ref">24</span> <span class="toc_entry">Lemmas for FoML</span></a>
  </li>
 
   </ul>
@@ -119,19 +134,1333 @@
 
 
 <div class="main-text">
-<h1 id="a0000000021">3 General-purpose lemmas</h1>
+<h1 id="a0000000021">18 A finite-sample bound from uniform covers</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-c0">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">530</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#def:lt-c0">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.c₀" class="lean_decl">LongTime.c₀</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  \(c_0=(1-e^{-1})^{-1}\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-emp-mean">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">531</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#def:lt-emp-mean">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.empMean" class="lean_decl">LongTime.empMean</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For inputs \(u_{0,1},\dots ,u_{0,n}\) and a function \(g\), </p>
+<div class="displaymath" id="a0000000813">
+  \[  \Pi ^{(n)}g=\frac1n\sum _{i=1}^n g(u_{0,i}) .  \]
+</div>
+<p> The empirical mean of the square is \(\Pi ^{(n)}g^2\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-dyadic-scale">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">532</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#def:lt-dyadic-scale">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.dyadicScale" class="lean_decl">LongTime.dyadicScale</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For \(B\in \mathbb R\) and an integer \(k\ge 0\), \(r_k=B2^{-k}\). The bound from uniform covers uses the scales \(k\ge 1\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-dyadic-D">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">533</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#def:lt-dyadic-D">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.dyadicD" class="lean_decl">LongTime.dyadicD</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  For log-cardinality bounds \(H_k\) and a confidence parameter \(\zeta \), </p>
+<div class="displaymath" id="a0000000814">
+  \[  D_k=H_k+k\log 2+\log (1/\zeta ).  \]
+</div>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-dyadic-penalty">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">534</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#def:lt-dyadic-penalty">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-dyadic-scale">Definition 532</a></li>
+          
+          <li><a href="sect0020.html#def:lt-dyadic-D">Definition 533</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.dyadicPenalty" class="lean_decl">LongTime.dyadicPenalty</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   With \(r_k=B2^{-k}\) and \(D_k=H_k+k\log 2+\log (1/\zeta )\), the penalty series is </p>
+<div class="displaymath" id="a0000000815">
+  \[  \sum _{k\ge 1}r_k^2D_k .  \]
+</div>
+<p> In Lean this is an unconditional sum; statements that use it assume or prove that the series is summable. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-sample-const">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">535</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#def:lt-sample-const">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-c0">Definition 530</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.sampleConst" class="lean_decl">LongTime.sampleConst</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   For the envelope \(B\) and the covering parameters \(A_0,A_1\), </p>
+<div class="displaymath" id="a0000000816">
+  \[  C=c_0\max \left\{ 16,\  B^2,\  B^2\left(A_0+\tfrac 43\log 2\right)+3BA_1\right\} .  \]
+</div>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-dyadic-layer">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">536</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#lem:lt-dyadic-layer">#</a>
+    
+    <a class="icon proof" href="sect0020.html#a0000000817"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-dyadic-scale">Definition 532</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.sq_le_dyadic_sum" class="lean_decl">LongTime.sq_le_dyadic_sum</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(r_k=B2^{-k}\) and \(0\le x\le B\). For every integer \(K\ge 0\), </p>
+<div class="displaymath" id="a0000000818">
+  \[  x^2\le 3\sum _{k=1}^{K}r_k^2\, \mathbf1\{ x\ge r_k\} +r_K^2 .  \]
+</div>
+<p> Integrating in \(x=g(u)\) gives the layer-cake bound \(\Pi g^2\le 3\sum _{k=1}^K r_k^2\, \Pi (g\ge r_k)+r_K^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000817">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Induction on \(K\). For \(K=0\) the claim is \(x^2\le B^2\). For the step use \(r_K^2=4r_{K+1}^2\): if \(x\ge r_{K+1}\) the new term \(3r_{K+1}^2\) and the new remainder \(r_{K+1}^2\) add up to the old remainder \(r_K^2\); if \(x{\lt}r_{K+1}\) then \(x^2\le r_{K+1}^2\) and the sum is nonnegative. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-dyadic-level-sum">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">537</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#lem:lt-dyadic-level-sum">#</a>
+    
+    <a class="icon proof" href="sect0020.html#a0000000819"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-dyadic-scale">Definition 532</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.dyadic_sum_half_le" class="lean_decl">LongTime.dyadic_sum_half_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(r_k=B2^{-k}\) with \(B\ge 0\) and let \(x\ge 0\). For every integer \(K\ge 0\), </p>
+<div class="displaymath" id="a0000000820">
+  \[  3\sum _{k=1}^{K}r_k^2\, \mathbf1\{ x\ge r_k/2\} \le 16x^2 .  \]
+</div>
+<p> (For \(x{\gt}0\) and \(k_0\) the first index with \(r_{k_0}\le 2x\), the full series equals \(4r_{k_0}^2/3\le 16x^2/3\); the sum is zero for \(x=0\) and \(B{\gt}0\).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000819">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>By induction on \(K\), with \(r_K^2=4r_{K+1}^2\), </p>
+<div class="displaymath" id="a0000000821">
+  \[  3\sum _{k=1}^{K}r_k^2\, \mathbf1\{ x\ge r_k/2\} +r_K^2\le \max \{ 16x^2,r_K^2\} :  \]
+</div>
+<p> if \(x\ge r_{K+1}/2\) then \(r_K^2=4r_{K+1}^2\le 16x^2\) and the maximum is \(16x^2\); otherwise \(16x^2{\lt}r_K^2\), the induction hypothesis says that the sum up to \(K\) vanishes, and the new term vanishes too. Subtract \(r_K^2\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:penalty">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">538</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#eq:penalty">#</a>
+    
+    <a class="icon proof" href="sect0020.html#a0000000822"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-dyadic-penalty">Definition 534</a></li>
+          
+          <li><a href="sect0020.html#def:lt-dyadic-scale">Definition 532</a></li>
+          
+          <li><a href="sect0020.html#def:lt-dyadic-D">Definition 533</a></li>
+          
+          <li><a href="sect0020.html#def:lt-c0">Definition 530</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_penalty" class="lean_decl">LongTime.eq_penalty</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(r_k=B2^{-k}\) and \(D_k=H_k+k\log 2+\log (1/\zeta )\). If \(0\le H_k\le A_0+A_1/r_k\) for \(k\ge 1\), then \(\sum _{k\ge 1}r_k^2D_k\) converges and </p>
+<div class="displaymath" id="a0000000823">
+  \[  \frac{3c_0}{n}\sum _{k\ge 1}r_k^2 D_k \le \frac{c_0}{n} \left[B^2\left(A_0+\frac{4}{3}\log 2+\log (1/\zeta )\right)+3BA_1\right].  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000822">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1. \(\sum _{k\ge 1}r_k=B\), \(\sum _{k\ge 1}r_k^2=B^2/3\) and \(\sum _{k\ge 1}kr_k^2=4B^2/9\) (geometric series with ratios \(1/2\) and \(1/4\)). </p>
+<p>Step 2. Since \(0\le r_k^2H_k\le A_0r_k^2+A_1r_k\), the series \(\sum _kr_k^2H_k\) converges by comparison; hence so does \(\sum _kr_k^2D_k\). </p>
+<p>Step 3. Termwise, \(r_k^2D_k\le (A_0+\log (1/\zeta ))r_k^2+A_1r_k+(\log 2)\, kr_k^2\); summing, \(3\sum _{k\ge 1}r_k^2D_k\le B^2(A_0+\log (1/\zeta ))+3BA_1+\frac43B^2\log 2\). Multiply by \(c_0/n\ge 0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-dyadic-event">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">539</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#lem:lt-dyadic-event">#</a>
+    
+    <a class="icon proof" href="sect0020.html#a0000000824"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-dyadic-D">Definition 533</a></li>
+          
+          <li><a href="sect0020.html#def:lt-c0">Definition 530</a></li>
+          
+          <li><a href="sect0026.html#lem:tm-bernoulli-one-sided">Theorem 968</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.exists_dyadic_event" class="lean_decl">LongTime.exists_dyadic_event</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(u_{0,1},\dots ,u_{0,n}\) be independent with laws \(P_1,\dots ,P_n\), and let \(V\) be a measurable set with \(P_i(V)=1\) for all \(i\). For \(k\ge 1\) let \(\mathcal H_k\) be a finite set of measurable functions with \(\log |\mathcal H_k|\le H_k\) and let \(c_k\in \mathbb R\). Let \(\zeta {\gt}0\), \(c_0=(1-e^{-1})^{-1}\) and \(D_k=H_k+k\log 2+\log (1/\zeta )\). Then there is a measurable event of probability at least \(1-\zeta \) on which every input lies in \(V\) and, for all \(k\ge 1\) and \(f\in \mathcal H_k\), </p>
+<div class="displaymath" id="a0000000825">
+  \[  \sum _{i=1}^nP_i(f\ge c_k){\lt}c_0\Bigl(\# \{ i:f(u_{0,i})\ge c_k\} +D_k\Bigr).  \]
+</div>
+<p> For identically distributed inputs this reads \(\Pi (f\ge c_k){\lt}c_0(\Pi ^{(n)}(f\ge c_k)+D_k/n)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000824">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1. For \(k\ge 1\) and \(f\in \mathcal H_k\) put \(A=\{ f\ge c_k\} \) and \(Z_i=\mathbf1_A(u_{0,i})\). The \(Z_i\) are independent, and the one-sided bound <span class="ttfamily">lem:tm-bernoulli-one-sided</span> (Markov’s inequality for \(\exp (\sum _iP_i(A)/c_0-\sum _iZ_i)\), whose expectation is at most \(1\)) gives </p>
+<div class="displaymath" id="a0000000826">
+  \[  \mathbb P\Bigl\{ c_0\Bigl(\sum _iZ_i+D_k\Bigr)\le \sum _iP_i(A)\Bigr\} \le e^{-D_k}.  \]
+</div>
+<p>Step 2. Union bound over \(f\in \mathcal H_k\): since \(|\mathcal H_k|\le e^{H_k}\), the failure probability at the scale \(k\) is at most \(e^{H_k-D_k}=\zeta 2^{-k}\). </p>
+<p>Step 3. Union bound over \(k\ge 1\): the total failure probability is at most \(\sum _{k\ge 1}\zeta 2^{-k}=\zeta \). </p>
+<p>Step 4. The event that every input lies in the common set \(V\) is measurable and has probability one. Intersect it with the complement of the union of the failure events: this is a single measurable event, built from countably many functions, of probability at least \(1-\zeta \). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-dyadic-stratified-truncated">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">540</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#lem:lt-dyadic-stratified-truncated">#</a>
+    
+    <a class="icon proof" href="sect0020.html#a0000000827"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-dyadic-scale">Definition 532</a></li>
+          
+          <li><a href="sect0020.html#def:lt-dyadic-D">Definition 533</a></li>
+          
+          <li><a href="sect0020.html#def:lt-c0">Definition 530</a></li>
+          
+          <li><a href="sect0020.html#def:lt-emp-mean">Definition 531</a></li>
+          
+          <li><a href="sect0020.html#lem:lt-dyadic-level-sum">Theorem 537</a></li>
+          
+          <li><a href="sect0020.html#lem:lt-dyadic-event">Theorem 539</a></li>
+          
+          <li><a href="sect0020.html#lem:lt-dyadic-layer">Theorem 536</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.dyadic_stratified_truncated" class="lean_decl">LongTime.dyadic_stratified_truncated</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(n\ge 1\) and let \(u_{0,1},\dots ,u_{0,n}\) be independent with laws \(P_1,\dots ,P_n\); put \(\Pi =n^{-1}\sum _iP_i\), so that \(\Pi f=n^{-1}\sum _i\int f\, dP_i\). Let \(V\) be a measurable set with \(P_i(V)=1\) for all \(i\), and let \(\mathcal H\) be a class of measurable functions with \(0\le g\le B\) on \(V\) for every \(g\in \mathcal H\). For \(k\ge 1\), set \(r_k=B2^{-k}\) and let \(\mathcal H_k\) be a finite set of measurable functions with \(\log |\mathcal H_k|\le H_k\) such that every \(g\in \mathcal H\) is within \(r_k/4\) of some \(f\in \mathcal H_k\) uniformly on \(V\). For \(\zeta {\gt}0\), set \(c_0=(1-e^{-1})^{-1}\) and \(D_k=H_k+k\log 2+\log (1/\zeta )\). With probability at least \(1-\zeta \), simultaneously for every \(g\in \mathcal H\) and every integer \(K\ge 0\), </p>
+<div class="displaymath" id="a0000000828">
+  \[  \Pi g^2\le 16c_0\Pi ^{(n)}g^2+\frac{3c_0}{n}\sum _{k=1}^{K}r_k^2D_k+r_K^2 .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000827">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 0. Take the event of <span class="ttfamily">lem:lt-dyadic-event</span> with the thresholds \(c_k=3r_k/4\): every input lies in \(V\) and, for all \(k\ge 1\) and \(f\in \mathcal H_k\) with \(A_f=\{ f\ge 3r_k/4\} \), \(\sum _iP_i(A_f){\lt}c_0(\# \{ i:u_{0,i}\in A_f\} +D_k)\). It is a single measurable event for the whole class. Fix a sample in it, \(g\in \mathcal H\) and \(K\). Since \(n\ge 1\), the envelope at the first input gives \(B\ge 0\). </p>
+<p>Step 1. For each \(k\ge 1\) choose \(f\in \mathcal H_k\) within \(r_k/4\) of \(g\) on \(V\). There \(\{ g\ge r_k\} \subseteq A_f\subseteq \{ g\ge r_k/2\} \). Since \(P_i(V)=1\) and the inputs lie in \(V\), </p>
+<div class="displaymath" id="a0000000829">
+  \[  \sum _iP_i(g\ge r_k)\le \sum _iP_i(A_f) \le c_0\Bigl(\# \{ i:g(u_{0,i})\ge r_k/2\} +D_k\Bigr).  \]
+</div>
+<p>Step 2. Integrate the pointwise bound <span class="ttfamily">lem:lt-dyadic-layer</span>, which holds \(P_i\)-almost everywhere because \(0\le g\le B\) on \(V\): </p>
+<div class="displaymath" id="a0000000830">
+  \[  \int g^2\, dP_i\le 3\sum _{k=1}^{K}r_k^2P_i(g\ge r_k)+r_K^2 .  \]
+</div>
+<p> This replaces the layer-cake formula \(\Pi g^2=\int _0^B2t\, \Pi (g\ge t)\, dt\le 3\sum _{k\ge 1}r_k^2\Pi (g\ge r_k)\). </p>
+<p>Step 3. Apply <span class="ttfamily">lem:lt-dyadic-level-sum</span> at each \(x=g(u_{0,i})\ge 0\): \(3\sum _{k=1}^Kr_k^2\mathbf1\{ g(u_{0,i})\ge r_k/2\} \le 16g(u_{0,i})^2\). </p>
+<p>Step 4. Sum Step 2 over \(i\), exchange the two finite sums, and insert Steps 1 and 3: </p>
+<div class="displaymath" id="a0000000831">
+  \[  \begin{aligned}  \sum _i\int g^2\, dP_i & \le 3\sum _{k=1}^Kr_k^2\sum _iP_i(g\ge r_k)+nr_K^2\\ & \le 3c_0\sum _{k=1}^Kr_k^2\Bigl(\# \{ i:g(u_{0,i})\ge r_k/2\} +D_k\Bigr)+nr_K^2\\ & \le 16c_0\sum _ig(u_{0,i})^2+3c_0\sum _{k=1}^Kr_k^2D_k+nr_K^2 . \end{aligned}  \]
+</div>
+<p> Divide by \(n\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-dyadic-stratified">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">541</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#lem:lt-dyadic-stratified">#</a>
+    
+    <a class="icon proof" href="sect0020.html#a0000000832"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-dyadic-penalty">Definition 534</a></li>
+          
+          <li><a href="sect0020.html#def:lt-dyadic-scale">Definition 532</a></li>
+          
+          <li><a href="sect0020.html#def:lt-dyadic-D">Definition 533</a></li>
+          
+          <li><a href="sect0020.html#def:lt-c0">Definition 530</a></li>
+          
+          <li><a href="sect0020.html#def:lt-emp-mean">Definition 531</a></li>
+          
+          <li><a href="sect0020.html#lem:lt-dyadic-stratified-truncated">Theorem 540</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.thm_dyadic_stratified" class="lean_decl">LongTime.thm_dyadic_stratified</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   <span class="ttfamily">thm:dyadic</span> also holds for independent inputs with prescribed laws \(P_i\) if \(\Pi =n^{-1}\sum _iP_i\) and the common set has full measure under each \(P_i\): under the hypotheses of <span class="ttfamily">lem:lt-dyadic-stratified-truncated</span>, if \(\sum _{k\ge 1}r_k^2D_k\) converges, then with probability at least \(1-\zeta \), simultaneously for every \(g\in \mathcal H\), </p>
+<div class="displaymath" id="a0000000833">
+  \[  \Pi g^2\le 16c_0\Pi ^{(n)}g^2+\frac{3c_0}{n}\sum _{k\ge 1}r_k^2D_k .  \]
+</div>
+<p> This includes fixed proportions of constant and nonconstant training inputs. The nets need not be contained in \(\mathcal H\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000832">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> On the event of <span class="ttfamily">lem:lt-dyadic-stratified-truncated</span> the bound with the finite sum \(\sum _{k=1}^K\) and the remainder \(r_K^2\) holds for every \(K\). Let \(K\to \infty \): the partial sums converge to the series and \(r_K^2=B^24^{-K}\to 0\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:dyadic">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">542</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#thm:dyadic">#</a>
+    
+    <a class="icon proof" href="sect0020.html#a0000000834"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-dyadic-penalty">Definition 534</a></li>
+          
+          <li><a href="sect0020.html#def:lt-dyadic-scale">Definition 532</a></li>
+          
+          <li><a href="sect0020.html#def:lt-dyadic-D">Definition 533</a></li>
+          
+          <li><a href="sect0020.html#def:lt-c0">Definition 530</a></li>
+          
+          <li><a href="sect0020.html#def:lt-emp-mean">Definition 531</a></li>
+          
+          <li><a href="sect0020.html#lem:lt-dyadic-stratified">Theorem 541</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.thm_dyadic" class="lean_decl">LongTime.thm_dyadic</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Fix a class \(\mathcal H\) of measurable functions before sampling, and take \(n\ge 1\) independent inputs \(u_{0,i}\sim \Pi \). Write \(\Pi f=\int f\, d\Pi \) and \(\Pi ^{(n)}f=n^{-1}\sum _{i=1}^nf(u_{0,i})\). On a common measurable set of \(\Pi \)-probability one, assume \(0\le g\le B\) for every \(g\in \mathcal H\). For \(k\ge 1\), set \(r_k=B2^{-k}\). Suppose \(\mathcal H\) has a finite \(r_k/4\)-net \(\mathcal H_k\subseteq \mathcal H\) in the uniform norm on this set, with \(\log |\mathcal H_k|\le H_k\). For \(\zeta {\gt}0\), set \(c_0=(1-e^{-1})^{-1}\) and \(D_k=H_k+k\log 2+\log (1/\zeta )\), and suppose that \(\sum _{k\ge 1}r_k^2D_k\) converges. With probability at least \(1-\zeta \), simultaneously for every \(g\in \mathcal H\), </p>
+<div class="displaymath" id="a0000000835">
+  \[  \Pi g^2\le 16c_0\Pi ^{(n)}g^2+\frac{3c_0}{n}\sum _{k\ge 1}r_k^2D_k.  \]
+</div>
+<p> The event is measurable and depends only on the inputs, the nets and the fixed parameters. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000834">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Step 1 (<span class="ttfamily">lem:lt-dyadic-event</span>). For each \(f\in \mathcal H_k\), set \(A=\{ f\ge 3r_k/4\} \), \(p=\Pi (A)\) and \(Z_i=\mathbf1_A(u_{0,i})\). Independence and \(1-x\le e^{-x}\) give \(\mathbb E\exp (np/c_0-\sum _iZ_i)\le 1\). By Markov’s inequality, \(p\le c_0(\Pi ^{(n)}(A)+D_k/n)\) except on an event of probability at most \(e^{-D_k}\). A union bound over \(k\) and \(f\) costs at most \(\sum _{k\ge 1}e^{H_k-D_k}=\zeta \). Intersect the resulting event with the event that every sample lies in the common set. </p>
+<p>Step 2 (<span class="ttfamily">lem:lt-dyadic-stratified-truncated</span>). For each \(g\in \mathcal H\) and each \(k\), choose \(f\in \mathcal H_k\) within \(r_k/4\) of \(g\) on the common set; there \(\{ g\ge r_k\} \subseteq A\subseteq \{ g\ge r_k/2\} \). With \(\Pi g^2\le 3\sum _{k=1}^Kr_k^2\Pi (g\ge r_k)+r_K^2\) and \(3\sum _{k=1}^Kr_k^2\mathbf1\{ x\ge r_k/2\} \le 16x^2\) at each \(x=g(u_{0,i})\), </p>
+<div class="displaymath" id="a0000000836">
+  \[  \Pi g^2\le 16c_0\Pi ^{(n)}g^2+\frac{3c_0}{n}\sum _{k=1}^Kr_k^2D_k+r_K^2 .  \]
+</div>
+<p>Step 3 (<span class="ttfamily">lem:lt-dyadic-stratified</span>). Let \(K\to \infty \). The statement for identically distributed inputs is the case \(P_i=\Pi \); the elements of the nets are measurable because \(\mathcal H_k\subseteq \mathcal H\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-dyadic-penalty">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">543</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#lem:lt-dyadic-penalty">#</a>
+    
+    <a class="icon proof" href="sect0020.html#a0000000837"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-dyadic-scale">Definition 532</a></li>
+          
+          <li><a href="sect0020.html#def:lt-c0">Definition 530</a></li>
+          
+          <li><a href="sect0020.html#def:lt-emp-mean">Definition 531</a></li>
+          
+          <li><a href="sect0020.html#eq:penalty">Theorem 538</a></li>
+          
+          <li><a href="sect0020.html#def:lt-dyadic-penalty">Definition 534</a></li>
+          
+          <li><a href="sect0020.html#thm:dyadic">Theorem 542</a></li>
+          
+          <li><a href="sect0020.html#def:lt-dyadic-D">Definition 533</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.thm_dyadic_penalty" class="lean_decl">LongTime.thm_dyadic_penalty</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Under the hypotheses of <span class="ttfamily">thm:dyadic</span> on the class, the common set and the nets, suppose \(\log |\mathcal H_k|\le A_0+A_1/r_k\) for \(k\ge 1\). Then for \(\zeta {\gt}0\), with probability at least \(1-\zeta \), simultaneously for every \(g\in \mathcal H\), </p>
+<div class="displaymath" id="a0000000838">
+  \[  \Pi g^2\le 16c_0\Pi ^{(n)}g^2+\frac{c_0}{n} \left[B^2\left(A_0+\frac{4}{3}\log 2+\log (1/\zeta )\right)+3BA_1\right].  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000837">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Take \(H_k=\log |\mathcal H_k|\ge 0\). By <span class="ttfamily">eq:penalty</span> the series \(\sum _{k\ge 1}r_k^2D_k\) converges and is bounded as stated; apply <span class="ttfamily">thm:dyadic</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-sample-const">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">544</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#lem:lt-sample-const">#</a>
+    
+    <a class="icon proof" href="sect0020.html#a0000000839"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-sample-const">Definition 535</a></li>
+          
+          <li><a href="sect0020.html#def:lt-c0">Definition 530</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.sample_bound_le" class="lean_decl">LongTime.sample_bound_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(n\ge 1\), \(0{\lt}\zeta \le 1\), \(L\ge 0\) and \(C=c_0\max \{ 16,B^2,B^2(A_0+\frac43\log 2)+3BA_1\} \). Then </p>
+<div class="displaymath" id="a0000000840">
+  \[  16c_0L+\frac{c_0}{n} \left[B^2\left(A_0+\frac{4}{3}\log 2+\log (1/\zeta )\right)+3BA_1\right] \le C\left(L+\frac{1+\log (1/\zeta )}{n}\right).  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000839">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>With \(M=\max \{ 16,B^2,B^2(A_0+\frac43\log 2)+3BA_1\} \) and \(\log (1/\zeta )\ge 0\): \(16L\le ML\) and \(B^2(A_0+\frac43\log 2)+3BA_1+B^2\log (1/\zeta )\le M(1+\log (1/\zeta ))\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-sample-explicit">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">545</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#lem:lt-sample-explicit">#</a>
+    
+    <a class="icon proof" href="sect0020.html#a0000000841"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-dyadic-scale">Definition 532</a></li>
+          
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
+          
+          <li><a href="sect0020.html#def:lt-c0">Definition 530</a></li>
+          
+          <li><a href="sect0016.html#def:lt-emp-risk">Definition 443</a></li>
+          
+          <li><a href="sect0020.html#lem:lt-dyadic-penalty">Theorem 543</a></li>
+          
+          <li><a href="sect0020.html#def:lt-emp-mean">Definition 531</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_sample_explicit" class="lean_decl">LongTime.eq_sample_explicit</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Apply <span class="ttfamily">thm:dyadic</span> and <span class="ttfamily">eq:penalty</span> to \(\mathcal H=\{ e_1(\Phi ;\cdot ):\Phi \text{ in the model class}\} \) with a fixed target \(\Phi _\ast \), where the model class is a family \(\Phi _\theta \), \(\theta \in M\). Let \(n\ge 1\) and \(u_{0,i}\sim \Pi _{\mathrm{train}}\) be i.i.d. Suppose that the one-step errors \(e_1(\Phi _\theta ;\cdot )\) are measurable and at most \(B\) on a common measurable set of full training probability, and that for every \(k\ge 1\) there is a finite subset \(M_k\subseteq M\) with \(\log |M_k|\le A_0+A_1/r_k\), \(r_k=B2^{-k}\), such that for every \(\theta \in M\) some \(\vartheta \in M_k\) satisfies \(|e_1(\Phi _\theta ;u)-e_1(\Phi _\vartheta ;u)|\le r_k/4\) on the common set. Then for \(\zeta {\gt}0\), with probability at least \(1-\zeta \), every \(\Phi =\Phi _\theta \), \(\theta \in M\), satisfies </p>
+<div class="displaymath" id="a0000000842">
+  \[  L[\Phi ,\Pi _{\mathrm{train}}]\le 16c_0\widehat L_n[\Phi ] +\frac{c_0}{n}\left[ B^2\left(A_0+\frac{4}{3}\log 2+\log (1/\zeta )\right)+3BA_1\right].  \]
+</div>
+<p> The covering condition holds if \(\| \Phi _\theta (u)-\Phi _\vartheta (u)\| _X\le r_k/4\) on the common set: the target cancels. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000841">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Apply <span class="ttfamily">lem:lt-dyadic-penalty</span> to the class \(\mathcal H=\{ e_1(\Phi _\theta ;\cdot ):\theta \in M\} \) with the nets \(\mathcal H_k=\{ e_1(\Phi _\vartheta ;\cdot ):\vartheta \in M_k\} \): \(0\le e_1\le B\) on the common set, \(|\mathcal H_k|\le |M_k|\), and \(\Pi e_1(\Phi ;\cdot )^2=L[\Phi ,\Pi ]\), \(\Pi ^{(n)}e_1(\Phi ;\cdot )^2=\widehat L_n[\Phi ]\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:sample">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">546</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0020.html#eq:sample">#</a>
+    
+    <a class="icon proof" href="sect0020.html#a0000000843"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0020.html#def:lt-sample-const">Definition 535</a></li>
+          
+          <li><a href="sect0020.html#def:lt-dyadic-scale">Definition 532</a></li>
+          
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
+          
+          <li><a href="sect0016.html#def:lt-emp-risk">Definition 443</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
+          
+          <li><a href="sect0020.html#def:lt-c0">Definition 530</a></li>
+          
+          <li><a href="sect0020.html#lem:lt-sample-const">Theorem 544</a></li>
+          
+          <li><a href="sect0020.html#lem:lt-sample-explicit">Theorem 545</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_sample" class="lean_decl">LongTime.eq_sample</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Apply <span class="ttfamily">thm:dyadic</span> and <span class="ttfamily">eq:penalty</span> to \(\mathcal H=\{ e_1(\Phi ;\cdot ):\Phi \text{ in the model class}\} \) with a fixed target. If the envelope and covering conditions of <span class="ttfamily">lem:lt-sample-explicit</span> hold and \(0{\lt}\zeta _n\le 1\), then with probability at least \(1-\zeta _n\) every \(\Phi \) in the class satisfies \(L[\Phi ,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\) with </p>
+<div class="displaymath" id="a0000000844">
+  \[  \varepsilon _n^2=C\left(\widehat L_n[\Phi ]+ \frac{1+\log (1/\zeta _n)}{n}\right),\qquad C=c_0\max \left\{ 16,\  B^2,\  B^2\left(A_0+\tfrac 43\log 2\right)+3BA_1\right\} ,  \]
+</div>
+<p> where \(C\) depends only on \(B,A_0,A_1\). In particular any fit \(\widehat\Phi _n\) in the class satisfies \(\mathbb P\{ L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\} \ge 1-\zeta _n\). This is a one-sided bound. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000843">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> On the event of <span class="ttfamily">lem:lt-sample-explicit</span>, \(L[\Phi ,\Pi ]\le 16c_0\widehat L_n[\Phi ]+\frac{c_0}{n}[\dots ]\); conclude by <span class="ttfamily">lem:lt-sample-const</span> with \(L=\widehat L_n[\Phi ]\ge 0\). </p>
+
+  </div>
+</div>
 
 </div> <!--main-text -->
-<nav class=local_toc>
-<ul>
-  <li>  
-  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
-  </li>
-  <li>  
-  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
-  </li>
-</ul>
-</nav>
 </div> <!-- content-wrapper -->
 </div> <!-- content -->
 </div> <!-- wrapper -->
@@ -141,11 +1470,11 @@
 
   <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
 
-  <a href="sect0019.html" title="Picard-type and ETD-type models on a grid"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+  <a href="sect0019.html" title="Finite horizons, entry into the local region and transfer between laws"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
 </a>
-  <a href="index.html" title="Generalization Error Bounds for Neural Operator"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+  <a href="sect0015.html" title="Long-time prediction with learned solution operators"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
 </a>
-  <a href="sect0021.html" title="Lemmas for Mathlib"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+  <a href="sect0021.html" title="Order and the limiting error"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
 </a>
 </nav>
 

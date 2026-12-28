@@ -72,40 +72,55 @@
 <li class="">
   <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
  </li>
-
-  </ul>
- </li>
 <li class="">
-  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
-  <span class="expand-toc">▶</span>
-  <ul class="sub-toc-1">
-     <li class="">
-  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
- </li>
-<li class="">
-  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
- </li>
-<li class="">
-  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
- </li>
-<li class="">
-  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
- </li>
-<li class="">
-  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+  <a href="sect0014.html"><span class="toc_ref">13</span> <span class="toc_entry">Extensions beyond the paper</span></a>
  </li>
 
   </ul>
  </li>
 <li class="">
-  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <a href="sect0015.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
  </li>
 <li class="">
-  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Finite horizons, entry into the local region and transfer between laws</span></a>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">18</span> <span class="toc_entry">A finite-sample bound from uniform covers</span></a>
+ </li>
+<li class="">
+  <a href="sect0021.html"><span class="toc_ref">19</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">20</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0023.html"><span class="toc_ref">21</span> <span class="toc_entry">The heat semigroup and the true flow on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0024.html"><span class="toc_ref">22</span> <span class="toc_entry">The Allen–Cahn equation</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0025.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0026.html"><span class="toc_ref">23</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0027.html"><span class="toc_ref">24</span> <span class="toc_entry">Lemmas for FoML</span></a>
  </li>
 
   </ul>
@@ -246,7 +261,7 @@
 
     <a class="icon proof" href="sect0004.html#lem:no-clipped-loss-eq">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000034"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000039"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -300,7 +315,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000034">
+<div class="proof_wrapper" id="a0000000039">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -373,7 +388,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>    Let \(\Gamma :U_0\to U_M\) be a candidate operator model for the target solution operator \(\mathcal G_{\ast }:U_0\to U_M\). Let \(\mu \) be a probability measure on \(Q_T\) describing the distribution of output query points, and let the initial data \(u_0\) be sampled from a probability measure \(\Pi \). We define the ideal population risk by </p>
-<div class="displaymath" id="a0000000035">
+<div class="displaymath" id="a0000000040">
   \[  L[\Gamma ]:=\mathbb E_{u_0\sim \Pi , z\sim \mu } \left[\left|\Gamma (u_0)(z)-\mathcal G_{\ast }(u_{0})(z)\right|^2\right].  \]
 </div>
 <p>We extend this definition to predictors \(\Gamma :U_0\to \{ f:Q_T\to \mathbb R\} \) for which \((u_0,z)\mapsto \Gamma (u_0)(z)\) is measurable and square integrable with respect to \(\Pi \otimes \mu \). </p>
@@ -552,7 +567,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>    Given i.i.d. trajectory blocks \((u_{0,i},z_{i,1},\ldots ,z_{i,q})\sim \Pi \otimes \mu ^{\otimes q}\), the corresponding empirical risk is defined by </p>
-<div class="displaymath" id="a0000000036">
+<div class="displaymath" id="a0000000041">
   \[  \widehat L_{n,q}[\Gamma ] := \frac1n\sum _{i=1}^n\frac1q\sum _{j=1}^q \ell _{\Lambda _{\mathrm{clip}}} \left( \Gamma (u_{0,i})(z_{i,j}), \mathcal G_{\ast }(u_{0,i})(z_{i,j}) \right),  \]
 </div>
 <p> where \(\ell _{\Lambda _{\mathrm{clip}}}\) is the clipped squared loss (Definition <a href="sect0004.html#def:no-clipped-loss">18</a>). </p>
@@ -576,7 +591,7 @@
 
     <a class="icon proof" href="sect0004.html#lem:no-emp-risk-clipped">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000037"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000042"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -635,7 +650,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000037">
+<div class="proof_wrapper" id="a0000000042">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -753,7 +768,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>    For a finite-observation model \(\Gamma _m:\mathbb R^m\times Q_T\to \mathbb R\), the finite-observation population risk is defined by </p>
-<div class="displaymath" id="a0000000038">
+<div class="displaymath" id="a0000000043">
   \[  L_{m}[\Gamma _m]:=\mathbb E_{u_0\sim \Pi , z\sim \mu } \left[\left|\Gamma _m(P_m u_0,z)-\mathcal G_{\ast }(u_{0})(z)\right|^2\right].  \]
 </div>
 
@@ -822,7 +837,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>    The finite-observation empirical risk is defined by </p>
-<div class="displaymath" id="a0000000039">
+<div class="displaymath" id="a0000000044">
   \[  \widehat L_{m, n,q}[\Gamma _m]:=\frac1n\sum _{i=1}^n\frac1q\sum _{j=1}^q \ell _{\Lambda _{\mathrm{clip}}}\left(\Gamma _m(P_m u_{0,i},z_{i,j}), \mathcal G_{\ast }(u_{0,i})(z_{i,j})\right).  \]
 </div>
 <p><em>Formalization.</em> The loss is the squared loss: for predictions and targets in \([-M,M]\) and \(\Lambda _{\mathrm{clip}}\ge 4M^2\) this is the empirical risk of the paper (Lemma <a href="sect0004.html#lem:no-emp-risk-obs-clipped">28</a>). </p>
@@ -845,7 +860,7 @@
 
     <a class="icon proof" href="sect0004.html#lem:no-emp-risk-obs-clipped">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000040"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000045"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -904,7 +919,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000040">
+<div class="proof_wrapper" id="a0000000045">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -931,7 +946,7 @@
 
     <a class="icon proof" href="sect0004.html#lem:no-risk-lift">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000041"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000046"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -987,7 +1002,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000041">
+<div class="proof_wrapper" id="a0000000046">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1518,7 +1533,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>    Let \(\mathcal X\) be an input space and let \(\mathcal B\subset \{ b:\mathcal X\times Q_T\to \mathbb R\} \). For a trajectory-level sample \(\mathcal S_{n,q}^{\mathcal X}=\{ (a_i,\{ z_{i,j}\} _{j=1}^q)\} _{i=1}^n\), define the pointwise empirical Rademacher complexity by </p>
-<div class="displaymath" id="a0000000042">
+<div class="displaymath" id="a0000000047">
   \[  \widehat{\mathfrak R}^{\rm pt}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B) :=\mathbb E_\sigma \left[\sup _{b\in \mathcal B}\frac1{nq}\sum _{i=1}^n\sum _{j=1}^q \sigma _{i,j} b(a_i,z_{i,j})\right],  \]
 </div>
 <p> where \(\{ \sigma _{i,j}:1\le i\le n,1\le j\le q\} \) are independent Rademacher variables. </p>
@@ -1589,7 +1604,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>    In the bounds we use the trajectory-normalized version </p>
-<div class="displaymath" id="a0000000043">
+<div class="displaymath" id="a0000000048">
   \[  \widehat{\mathfrak R}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B) :=\sqrt q\, \widehat{\mathfrak R}^{\rm pt}_{\mathcal S_{n,q}^{\mathcal X}}(\mathcal B) =\mathbb E_\sigma \left[\sup _{b\in \mathcal B}\frac1{n\sqrt q}\sum _{i=1}^n\sum _{j=1}^q \sigma _{i,j} b(a_i,z_{i,j})\right].  \]
 </div>
 <p> We use the following shorthand: \(\widehat{\mathfrak R}^{\Omega _{\rm eq}} :=\widehat{\mathfrak R}_{\mathcal S_{n,q}^{U_0}}(\mathcal B^{\Omega _{\rm eq}}_{\ell })\) and \(\widehat{\mathfrak R}_{m}^{\Omega _{\rm eq}} :=\widehat{\mathfrak R}_{\mathcal S_{n,q}^{P_m(U_0)}}(\mathcal B^{\Omega _{\rm eq}}_{m,\ell })\), with \(\nu _{U_0}=\Pi \) and \(\nu _{P_m(U_0)}=(P_m)_{\# }\Pi \). </p>
@@ -1657,7 +1672,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>    The empirical pointwise metric is </p>
-<div class="displaymath" id="a0000000044">
+<div class="displaymath" id="a0000000049">
   \[  d_{\mathcal S,2}(b,b'):=\left(\frac1{nq}\sum _{i=1}^n\sum _{j=1}^q |b(a_i,z_{i,j})-b'(a_i,z_{i,j})|^2\right)^{1/2}.  \]
 </div>
 
@@ -2031,7 +2046,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>    For \(\theta =(\omega ,E)\) and \(\theta '=(\omega ',E')\) in \(\Theta _m:=\Omega _{\rm eq}\times \mathcal E_m\), define the pseudometric </p>
-<div class="displaymath" id="a0000000045">
+<div class="displaymath" id="a0000000050">
   \[  d_{\Omega ,m}(\theta ,\theta ') :=d_\Omega (\omega ,\omega ')+C_S\sup _{a\in P_m(U_0)}\| E(a)-E'(a)\| _{L^\infty (D)} .  \]
 </div>
 <p><em>Formalization.</em> The supremum is over all points \(a\) of the observation space, which is an arbitrary set in the formal statements (the paper’s distance is the case where the observation space is \(P_m(U_0)\); on \(\mathbb R^m\) the formal distance is larger). The suprema are taken in \([0,\infty ]\), and \(C_S\) is the constant of Assumption <a href="sect0003.html#ass:contraction">1</a>. </p>

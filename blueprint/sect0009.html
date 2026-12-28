@@ -72,40 +72,55 @@
 <li class="">
   <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
  </li>
-
-  </ul>
- </li>
 <li class="">
-  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
-  <span class="expand-toc">▶</span>
-  <ul class="sub-toc-1">
-     <li class="">
-  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
- </li>
-<li class="">
-  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
- </li>
-<li class="">
-  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
- </li>
-<li class="">
-  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
- </li>
-<li class="">
-  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+  <a href="sect0014.html"><span class="toc_ref">13</span> <span class="toc_entry">Extensions beyond the paper</span></a>
  </li>
 
   </ul>
  </li>
 <li class="">
-  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <a href="sect0015.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
  </li>
 <li class="">
-  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Deterministic error propagation</span></a>
+ </li>
+<li class="">
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Statistical generalization bounds</span></a>
+ </li>
+<li class="">
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Finite horizons, entry into the local region and transfer between laws</span></a>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">18</span> <span class="toc_entry">A finite-sample bound from uniform covers</span></a>
+ </li>
+<li class="">
+  <a href="sect0021.html"><span class="toc_ref">19</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">20</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0023.html"><span class="toc_ref">21</span> <span class="toc_entry">The heat semigroup and the true flow on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0024.html"><span class="toc_ref">22</span> <span class="toc_entry">The Allen–Cahn equation</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0025.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0026.html"><span class="toc_ref">23</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+ </li>
+<li class="">
+  <a href="sect0027.html"><span class="toc_ref">24</span> <span class="toc_entry">Lemmas for FoML</span></a>
  </li>
 
   </ul>
@@ -125,7 +140,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">121</span>
+    <span class="definition_thmlabel">139</span>
     <span class="definition_thmtitle">Semilinear Picard map</span>
     <div class="thm_header_extras">
 
@@ -153,9 +168,9 @@
           
           <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
           
-          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          <li><a href="sect0026.html#def:tm-superposition">Definition 1067</a></li>
           
-          <li><a href="sect0021.html#def:tm-picard-ball">Definition 459</a></li>
+          <li><a href="sect0026.html#def:tm-picard-ball">Definition 1057</a></li>
           
         </ul>
     
@@ -187,11 +202,11 @@
   </div>
   <div class="definition_thmcontent">
   <p>    For \(\omega =(A,F)\in \Omega _{\rm eq}\) and \(u_0\in U_{0,R}\), define the Picard map \(\mathcal T_{\omega ,u_0}\) by </p>
-<div class="displaymath" id="a0000000155">
+<div class="displaymath" id="a0000000188">
   \[  \mathcal T_{\omega ,u_0}[v](t):=S_A(t)u_0+\int _0^t S_A(t-\tau )F(v(\tau ))\, d\tau ,  \]
 </div>
 <p> where \(S_A(t)\) is the semigroup generated by \(A\) and \(F(v(\tau ))\) is the function \(x\mapsto F(v(\tau )(x))\). </p>
-<p><em>Formalization.</em> \(S_A\) is a family \(S:\mathbb R\to \mathcal L(C(X))\) of bounded operators on \(C(X,\mathbb R)\), \(F:\mathbb R\to \mathbb R\), and the map is defined on the ball \(U_M\) with values in \(U_M\). The definition is total: if the right-hand side is not a continuous function of \(t\) with sup norm at most \(M\), the value is a junk value; under the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">123</a> this does not happen. </p>
+<p><em>Formalization.</em> \(S_A\) is a family \(S:\mathbb R\to \mathcal L(C(X))\) of bounded operators on \(C(X,\mathbb R)\), \(F:\mathbb R\to \mathbb R\), and the map is defined on the ball \(U_M\) with values in \(U_M\). The definition is total: if the right-hand side is not a continuous function of \(t\) with sup norm at most \(M\), the value is a junk value; under the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">141</a> this does not happen. </p>
 
   </div>
 </div>
@@ -200,7 +215,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">122</span>
+    <span class="definition_thmlabel">140</span>
     <span class="definition_thmtitle">Hypotheses of Proposition B.1</span>
     <div class="thm_header_extras">
 
@@ -224,7 +239,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          <li><a href="sect0026.html#def:tm-bounded-strongly-continuous">Definition 1048</a></li>
           
         </ul>
     
@@ -255,7 +270,7 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    Let \(\Omega _{\rm eq}\) be a class of equations \(\omega =(S_\omega ,F_\omega )\), and let \(R\in \mathbb R\), \(M,T\ge 0\), \(C,L\ge 0\) and \(0\le \delta {\lt}1\). The class satisfies the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">123</a> if </p>
+  <p>    Let \(\Omega _{\rm eq}\) be a class of equations \(\omega =(S_\omega ,F_\omega )\), and let \(R\in \mathbb R\), \(M,T\ge 0\), \(C,L\ge 0\) and \(0\le \delta {\lt}1\). The class satisfies the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">141</a> if </p>
 <ul class="itemize">
   <li><p>for every \(\omega \), \((S_\omega (t))_t\) is a family of bounded operators on \(C(X,\mathbb R)\) with \(\| S_\omega (t)\| \le C\) for \(0\le t\le T\) which is strongly continuous on \([0,T]\) (the paper: the restriction of \(S_A(t)\) to \(C_b(D):=C(D)\cap L^\infty (D)\) is a \(C_0\)-semigroup on \(C_b(D)\), and \(C_{\mathcal A}(T):=\sup _{A\in \mathcal A}\sup _{0{\lt}t\le T} \| S_A(t)\| _{L^\infty (D)\to L^\infty (D)}{\lt}\infty \)); </p>
 </li>
@@ -272,7 +287,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">123</span>
+    <span class="theorem_thmlabel">141</span>
     <span class="theorem_thmtitle">A sufficient condition for Assumption 3.1</span>
     <div class="thm_header_extras">
 
@@ -283,7 +298,7 @@
 
     <a class="icon proof" href="sect0009.html#prop:ass_app">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000156"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000189"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -299,61 +314,61 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
           
-          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          <li><a href="sect0026.html#def:tm-superposition">Definition 1067</a></li>
           
-          <li><a href="sect0021.html#def:tm-picard-map">Definition 458</a></li>
+          <li><a href="sect0026.html#def:tm-picard-map">Definition 1056</a></li>
           
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
-          
-          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
-          
-          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
-          
-          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
-          
-          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
-          
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
           
           <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
           
           <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
           
-          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 139</a></li>
           
-          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          <li><a href="sect0026.html#def:tm-superposition">Definition 1067</a></li>
           
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
-          
-          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
-          
-          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
-          
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
           
           <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
           
           <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
           
-          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 139</a></li>
           
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          <li><a href="sect0026.html#def:tm-superposition">Definition 1067</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0026.html#def:tm-superposition">Definition 1067</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
           
           <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
           
           <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
           
-          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 139</a></li>
           
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
           
           <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
           
           <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
           
-          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 139</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 139</a></li>
           
           <li><a href="sect0003.html#def:no-picard-concrete">Definition 15</a></li>
           
@@ -363,61 +378,61 @@
           
           <li><a href="sect0003.html#def:no-point-eval">Definition 13</a></li>
           
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
           
           <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
           
           <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
           
-          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          <li><a href="sect0026.html#def:tm-superposition">Definition 1067</a></li>
           
           <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
           
           <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
           
-          <li><a href="sect0021.html#lem:tm-superposition-lipschitz">Theorem 472</a></li>
+          <li><a href="sect0026.html#lem:tm-superposition-lipschitz">Theorem 1070</a></li>
           
-          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          <li><a href="sect0026.html#def:tm-bounded-strongly-continuous">Definition 1048</a></li>
           
-          <li><a href="sect0021.html#lem:tm-picard-self-map">Theorem 465</a></li>
+          <li><a href="sect0026.html#lem:tm-picard-self-map">Theorem 1063</a></li>
           
-          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 142</a></li>
           
-          <li><a href="sect0021.html#lem:tm-superposition-zero">Theorem 471</a></li>
+          <li><a href="sect0026.html#lem:tm-superposition-zero">Theorem 1069</a></li>
           
-          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          <li><a href="sect0026.html#def:tm-bounded-strongly-continuous">Definition 1048</a></li>
           
-          <li><a href="sect0021.html#lem:tm-picard-self-map">Theorem 465</a></li>
+          <li><a href="sect0026.html#lem:tm-picard-self-map">Theorem 1063</a></li>
           
-          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 142</a></li>
           
-          <li><a href="sect0021.html#lem:tm-superposition-zero">Theorem 471</a></li>
+          <li><a href="sect0026.html#lem:tm-superposition-zero">Theorem 1069</a></li>
           
-          <li><a href="sect0021.html#lem:tm-superposition-apply">Theorem 470</a></li>
+          <li><a href="sect0026.html#lem:tm-superposition-apply">Theorem 1068</a></li>
           
-          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 142</a></li>
           
-          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          <li><a href="sect0026.html#def:tm-bounded-strongly-continuous">Definition 1048</a></li>
           
-          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 142</a></li>
           
-          <li><a href="sect0021.html#lem:tm-superposition-zero">Theorem 471</a></li>
+          <li><a href="sect0026.html#lem:tm-superposition-zero">Theorem 1069</a></li>
           
-          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          <li><a href="sect0026.html#def:tm-superposition">Definition 1067</a></li>
           
-          <li><a href="sect0021.html#def:tm-picard-ball">Definition 459</a></li>
+          <li><a href="sect0026.html#def:tm-picard-ball">Definition 1057</a></li>
           
-          <li><a href="sect0021.html#lem:tm-picard-ball-lipschitz">Theorem 466</a></li>
+          <li><a href="sect0026.html#lem:tm-picard-ball-lipschitz">Theorem 1064</a></li>
           
-          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          <li><a href="sect0026.html#def:tm-bounded-strongly-continuous">Definition 1048</a></li>
           
-          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 142</a></li>
           
-          <li><a href="sect0021.html#lem:tm-superposition-zero">Theorem 471</a></li>
+          <li><a href="sect0026.html#lem:tm-superposition-zero">Theorem 1069</a></li>
           
-          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          <li><a href="sect0026.html#def:tm-superposition">Definition 1067</a></li>
           
-          <li><a href="sect0021.html#lem:tm-picard-ball-init">Theorem 467</a></li>
+          <li><a href="sect0026.html#lem:tm-picard-ball-init">Theorem 1065</a></li>
           
         </ul>
     
@@ -466,7 +481,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000156">
+<div class="proof_wrapper" id="a0000000189">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -483,7 +498,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">124</span>
+    <span class="theorem_thmlabel">142</span>
     <div class="thm_header_extras">
 
     
@@ -493,7 +508,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:no-carrier-norm-le">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000157"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000190"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -552,7 +567,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000157">
+<div class="proof_wrapper" id="a0000000190">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -569,7 +584,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">125</span>
+    <span class="theorem_thmlabel">143</span>
     <span class="theorem_thmtitle">The solution operator gives mild solutions</span>
     <div class="thm_header_extras">
 
@@ -580,7 +595,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:no-semilinear-mild">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000158"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000191"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -596,29 +611,29 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
           
           <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
           
           <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
           
-          <li><a href="sect0009.html#prop:ass_app">Theorem 123</a></li>
+          <li><a href="sect0009.html#prop:ass_app">Theorem 141</a></li>
           
-          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          <li><a href="sect0026.html#def:tm-superposition">Definition 1067</a></li>
           
           <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
           
           <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
           
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
           
           <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
           
           <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
           
-          <li><a href="sect0009.html#prop:ass_app">Theorem 123</a></li>
+          <li><a href="sect0009.html#prop:ass_app">Theorem 141</a></li>
           
-          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          <li><a href="sect0026.html#def:tm-superposition">Definition 1067</a></li>
           
           <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
           
@@ -626,17 +641,17 @@
           
           <li><a href="sect0003.html#prop:LWP">Theorem 16</a></li>
           
-          <li><a href="sect0009.html#prop:ass_app">Theorem 123</a></li>
+          <li><a href="sect0009.html#prop:ass_app">Theorem 141</a></li>
           
-          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 139</a></li>
           
           <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
           
           <li><a href="sect0003.html#prop:LWP">Theorem 16</a></li>
           
-          <li><a href="sect0009.html#prop:ass_app">Theorem 123</a></li>
+          <li><a href="sect0009.html#prop:ass_app">Theorem 141</a></li>
           
-          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 139</a></li>
           
           <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
           
@@ -671,15 +686,15 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    Under the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">123</a>, for every \(\omega \) and \(u_0\in U_{0,R}\) the function \(u:=\mathcal G_\omega (u_0)\in U_M\) satisfies the mild formulation </p>
-<div class="displaymath" id="a0000000159">
+  <p>    Under the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">141</a>, for every \(\omega \) and \(u_0\in U_{0,R}\) the function \(u:=\mathcal G_\omega (u_0)\in U_M\) satisfies the mild formulation </p>
+<div class="displaymath" id="a0000000192">
   \[  u(t) = S_\omega (t) u_0 + \int _0^t S_\omega (t-\tau ) F_\omega (u(\tau ))\,  d\tau , \qquad t\in [0,T],  \]
 </div>
 <p> and it is the only element of \(U_M\) with this property. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000158">
+<div class="proof_wrapper" id="a0000000191">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -691,13 +706,13 @@
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-semilinear-param">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-semilinear-ball">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">126</span>
-    <span class="theorem_thmtitle">Dependence of the Picard map on the nonlinearity</span>
+    <span class="theorem_thmlabel">144</span>
+    <span class="theorem_thmtitle">The solutions of a semilinear class lie in the ball around the base point</span>
     <div class="thm_header_extras">
 
     
@@ -705,9 +720,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0009.html#lem:no-semilinear-param">#</a>
+    <a class="icon proof" href="sect0009.html#lem:no-semilinear-ball">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000160"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000193"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -723,15 +738,104 @@
         
         <ul class="uses">
           
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
           
           <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
           
           <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
           
-          <li><a href="sect0009.html#eq:picard-map-omega">Definition 121</a></li>
+          <li><a href="sect0009.html#prop:ass_app">Theorem 141</a></li>
           
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
+          
+          <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/NeuralOperator.dist_semilinear_base_le" class="lean_decl">NeuralOperator.dist_semilinear_base_le</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    Under the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">141</a>, the base point of the semilinear Picard system is the zero function and every state \(u\in U_M\) satisfies \(\| u-0\| _{L^\infty (Q_T)}\le M\). In particular \(\| \mathcal G_\omega (u_0)\| _{L^\infty (Q_T)}\le M\) for all \(\omega \) and \(u_0\in U_{0,R}\): the hypothesis \(d(\mathcal G_\omega [v],0)\le M\) of the formal Lemmas <a href="sect0005.html#lem:picard_error1">53</a> and <a href="sect0005.html#lem:picard_error2">55</a> holds for every semilinear class. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000193">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>\(U_M\) is by definition the closed ball of radius \(M\) around \(0\) in \(C([0,T];C(X))\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:no-semilinear-param">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">145</span>
+    <span class="theorem_thmtitle">Dependence of the Picard map on the nonlinearity</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:no-semilinear-param">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000194"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
+          
+          <li><a href="sect0003.html#def:no-initial-data">Definition 10</a></li>
+          
+          <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
+          
+          <li><a href="sect0009.html#eq:picard-map-omega">Definition 139</a></li>
+          
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
           
           <li><a href="sect0003.html#def:no-param-dist">Definition 7</a></li>
           
@@ -739,23 +843,23 @@
           
           <li><a href="sect0003.html#def:no-solution-space">Definition 11</a></li>
           
-          <li><a href="sect0009.html#prop:ass_app">Theorem 123</a></li>
+          <li><a href="sect0009.html#prop:ass_app">Theorem 141</a></li>
           
           <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
           
-          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          <li><a href="sect0026.html#def:tm-bounded-strongly-continuous">Definition 1048</a></li>
           
-          <li><a href="sect0021.html#lem:tm-picard-ball-nonlin">Theorem 468</a></li>
+          <li><a href="sect0026.html#lem:tm-picard-ball-nonlin">Theorem 1066</a></li>
           
-          <li><a href="sect0021.html#lem:tm-superposition-sub">Theorem 473</a></li>
+          <li><a href="sect0026.html#lem:tm-superposition-sub">Theorem 1071</a></li>
           
-          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 124</a></li>
+          <li><a href="sect0009.html#lem:no-carrier-norm-le">Theorem 142</a></li>
           
-          <li><a href="sect0009.html#prop:ass_app">Theorem 123</a></li>
+          <li><a href="sect0009.html#prop:ass_app">Theorem 141</a></li>
           
-          <li><a href="sect0021.html#lem:tm-superposition-zero">Theorem 471</a></li>
+          <li><a href="sect0026.html#lem:tm-superposition-zero">Theorem 1069</a></li>
           
-          <li><a href="sect0021.html#def:tm-superposition">Definition 469</a></li>
+          <li><a href="sect0026.html#def:tm-superposition">Definition 1067</a></li>
           
           <li><a href="sect0003.html#ass:contraction">Definition 1</a></li>
           
@@ -790,11 +894,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    Under the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">123</a>, let \(\omega ,\omega '\) have the same linear part \(S_\omega =S_{\omega '}\) and \(|F_\omega (r)-F_{\omega '}(r)|\le \eta \) for \(r\in [-M,M]\). Then for all \(u_0\in U_{0,R}\) and \(u\in U_M\), \(\| \mathcal T_{\omega ,u_0}[u]-\mathcal T_{\omega ',u_0}[u]\| _{L^\infty (Q_T)}\le T\, C\, \eta \): the initial-data terms cancel. Consequently \(d_\Omega (\omega ,\omega ')\le T\, C\, \| F_\omega -F_{\omega '}\| _{L^\infty ([-M,M])}\). </p>
+  <p>    Under the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">141</a>, let \(\omega ,\omega '\) have the same linear part \(S_\omega =S_{\omega '}\) and \(|F_\omega (r)-F_{\omega '}(r)|\le \eta \) for \(r\in [-M,M]\). Then for all \(u_0\in U_{0,R}\) and \(u\in U_M\), \(\| \mathcal T_{\omega ,u_0}[u]-\mathcal T_{\omega ',u_0}[u]\| _{L^\infty (Q_T)}\le T\, C\, \eta \): the initial-data terms cancel. Consequently \(d_\Omega (\omega ,\omega ')\le T\, C\, \| F_\omega -F_{\omega '}\| _{L^\infty ([-M,M])}\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000160">
+<div class="proof_wrapper" id="a0000000194">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -811,7 +915,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">127</span>
+    <span class="theorem_thmlabel">146</span>
     <span class="theorem_thmtitle">Choice of a common local time</span>
     <div class="thm_header_extras">
 
@@ -822,7 +926,7 @@
 
     <a class="icon proof" href="sect0009.html#rem:B:common-local-time">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000161"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000195"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -850,19 +954,19 @@
   </div>
   <div class="theorem_thmcontent">
   <p>   Fix \(R,M{\gt}0\) and \(\delta \in (0,1)\). Suppose that </p>
-<div class="displaymath" id="a0000000162">
+<div class="displaymath" id="a0000000196">
   \[  C_{\mathcal A}(T_0)\leq C_S,\quad L_{\mathcal F}(M)\leq L,\quad C_SR{\lt}M  \]
 </div>
-<p> for some \(T_0,C_S,L{\gt}0\). Then the conditions \(C_{\mathcal A}(T)R+TC_{\mathcal A}(T)L_{\mathcal F}(M)M\le M\) and \(TC_{\mathcal A}(T)L_{\mathcal F}(M)\le \delta \) of Proposition <a href="sect0009.html#prop:ass_app">123</a> hold whenever </p>
-<div class="displaymath" id="a0000000163">
+<p> for some \(T_0,C_S,L{\gt}0\). Then the conditions \(C_{\mathcal A}(T)R+TC_{\mathcal A}(T)L_{\mathcal F}(M)M\le M\) and \(TC_{\mathcal A}(T)L_{\mathcal F}(M)\le \delta \) of Proposition <a href="sect0009.html#prop:ass_app">141</a> hold whenever </p>
+<div class="displaymath" id="a0000000197">
   \[  0{\lt}T\leq \min \left\{ T_0,\, \frac{M-C_SR}{C_SLM},\, \frac{\delta }{C_SL}\right\} .  \]
 </div>
 <p> Thus, these common bounds give a common local time for all equations in the class. If \(L_{\mathcal F}(M)=0\), any \(0{\lt}T\leq T_0\) is allowed. If the semigroups are \(L^\infty \)-contractive, we can take \(C_S=1\), so the condition \(C_SR{\lt}M\) becomes \(R{\lt}M\). </p>
-<p><em>Formalization.</em> For real numbers \(C_S,L,M{\gt}0\), \(\delta {\gt}0\) and \(R\) with \(C_SR{\lt}M\): the minimum of \((M-C_SR)/(C_SLM)\) and \(\delta /(C_SL)\) is positive, and every real \(T\) below it satisfies \(C_SR+TC_SLM\le M\) and \(TC_SL\le \delta \). These are the conditions of the formal Proposition <a href="sect0009.html#prop:ass_app">123</a>, which is stated with upper bounds \(C\), \(L\) in place of \(C_{\mathcal A}(T)\), \(L_{\mathcal F}(M)\); the bound \(T\le T_0\) is used only for \(C_{\mathcal A}(T)\le C_{\mathcal A}(T_0)\) (Corollary <a href="sect0009.html#cor:no-common-local-time-class">129</a>). The positivity of \(C_S\), \(L\) and \(M\) excludes a division by zero; the case \(L=0\) is Lemma <a href="sect0009.html#lem:no-common-local-time-zero">128</a>. </p>
+<p><em>Formalization.</em> For real numbers \(C_S,L,M{\gt}0\), \(\delta {\gt}0\) and \(R\) with \(C_SR{\lt}M\): the minimum of \((M-C_SR)/(C_SLM)\) and \(\delta /(C_SL)\) is positive, and every real \(T\) below it satisfies \(C_SR+TC_SLM\le M\) and \(TC_SL\le \delta \). These are the conditions of the formal Proposition <a href="sect0009.html#prop:ass_app">141</a>, which is stated with upper bounds \(C\), \(L\) in place of \(C_{\mathcal A}(T)\), \(L_{\mathcal F}(M)\); the bound \(T\le T_0\) is used only for \(C_{\mathcal A}(T)\le C_{\mathcal A}(T_0)\) (Corollary <a href="sect0009.html#cor:no-common-local-time-class">148</a>). The positivity of \(C_S\), \(L\) and \(M\) excludes a division by zero; the case \(L=0\) is Lemma <a href="sect0009.html#lem:no-common-local-time-zero">147</a>. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000161">
+<div class="proof_wrapper" id="a0000000195">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -881,7 +985,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">128</span>
+    <span class="theorem_thmlabel">147</span>
     <span class="theorem_thmtitle">Common local time, the case \(L=0\)</span>
     <div class="thm_header_extras">
 
@@ -892,7 +996,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:no-common-local-time-zero">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000164"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000198"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -924,7 +1028,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000164">
+<div class="proof_wrapper" id="a0000000198">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -941,7 +1045,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">129</span>
+    <span class="theorem_thmlabel">148</span>
     <span class="theorem_thmtitle">The equation class of a common local time</span>
     <div class="thm_header_extras">
 
@@ -952,7 +1056,7 @@
 
     <a class="icon proof" href="sect0009.html#cor:no-common-local-time-class">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000165"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000199"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -968,13 +1072,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          <li><a href="sect0026.html#def:tm-bounded-strongly-continuous">Definition 1048</a></li>
           
-          <li><a href="sect0009.html#def:no-semilinear-class">Definition 122</a></li>
+          <li><a href="sect0009.html#def:no-semilinear-class">Definition 140</a></li>
           
-          <li><a href="sect0021.html#def:tm-bounded-strongly-continuous">Definition 450</a></li>
+          <li><a href="sect0026.html#def:tm-bounded-strongly-continuous">Definition 1048</a></li>
           
-          <li><a href="sect0009.html#rem:B:common-local-time">Theorem 127</a></li>
+          <li><a href="sect0009.html#rem:B:common-local-time">Theorem 146</a></li>
           
         </ul>
     
@@ -1006,14 +1110,14 @@
   </div>
   <div class="theorem_thmcontent">
   <p>    Let \(T_0\in \mathbb R\), \(C,L{\gt}0\), \(M{\gt}0\), \(R\) with \(CR{\lt}M\) and \(0{\lt}\delta {\lt}1\). Assume that every \((S_\omega (t))_t\) is a family of bounded operators on \(C(X,\mathbb R)\) that is bounded by \(C\) and strongly continuous on \([0,T_0]\), and that every \(F_\omega \) satisfies \(F_\omega (0)=0\) and \({\rm Lip}_{[-M,M]}(F_\omega )\le L\). Then for every </p>
-<div class="displaymath" id="a0000000166">
+<div class="displaymath" id="a0000000200">
   \[  0\le T\le \min \left\{ T_0,\, \frac{M-CR}{CLM},\, \frac{\delta }{CL}\right\}   \]
 </div>
-<p> the class satisfies the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">123</a> with the constants \(T\), \(R\), \(M\), \(C\), \(L\), \(\delta \); in particular it is an abstract Picard system with \(C_S=C\). The bound on \(T\) is positive (Remark <a href="sect0009.html#rem:B:common-local-time">127</a>). </p>
+<p> the class satisfies the hypotheses of Proposition <a href="sect0009.html#prop:ass_app">141</a> with the constants \(T\), \(R\), \(M\), \(C\), \(L\), \(\delta \); in particular it is an abstract Picard system with \(C_S=C\). The bound on \(T\) is positive (Remark <a href="sect0009.html#rem:B:common-local-time">146</a>). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000165">
+<div class="proof_wrapper" id="a0000000199">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1021,7 +1125,7 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> The two conditions on \(T\) are Remark <a href="sect0009.html#rem:B:common-local-time">127</a>; boundedness and strong continuity on \([0,T_0]\) restrict to \([0,T]\). </p>
+  <p> The two conditions on \(T\) are Remark <a href="sect0009.html#rem:B:common-local-time">146</a>; boundedness and strong continuity on \([0,T_0]\) restrict to \([0,T]\). </p>
 
   </div>
 </div>
@@ -1030,7 +1134,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">130</span>
+    <span class="theorem_thmlabel">149</span>
     <span class="theorem_thmtitle">Joint continuity of the point evaluation</span>
     <div class="thm_header_extras">
 
@@ -1041,7 +1145,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:no-eval-continuous">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000167"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000201"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1096,7 +1200,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000167">
+<div class="proof_wrapper" id="a0000000201">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1113,7 +1217,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">131</span>
+    <span class="theorem_thmlabel">150</span>
     <span class="theorem_thmtitle">Joint continuity of the Picard models</span>
     <div class="thm_header_extras">
 
@@ -1124,7 +1228,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:no-picard-model-continuous">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000168"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000202"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1164,15 +1268,15 @@
           
           <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
           
-          <li><a href="sect0009.html#lem:no-eval-continuous">Theorem 130</a></li>
+          <li><a href="sect0009.html#lem:no-eval-continuous">Theorem 149</a></li>
           
-          <li><a href="sect0006.html#lem:no-picard-init-lipschitz">Theorem 58</a></li>
+          <li><a href="sect0006.html#lem:no-picard-init-lipschitz">Theorem 64</a></li>
           
           <li><a href="sect0003.html#def:no-picard-iterate">Definition 2</a></li>
           
           <li><a href="sect0003.html#prop:LWP">Theorem 16</a></li>
           
-          <li><a href="sect0009.html#lem:no-eval-continuous">Theorem 130</a></li>
+          <li><a href="sect0009.html#lem:no-eval-continuous">Theorem 149</a></li>
           
           <li><a href="sect0003.html#def:no-solution-operator">Definition 3</a></li>
           
@@ -1211,7 +1315,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000168">
+<div class="proof_wrapper" id="a0000000202">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1219,7 +1323,7 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> \(u_0\mapsto \mathcal T^{[\ell ]}_{\omega ,u_0}[0]\) is Lipschitz from \(U_{0,R}\) to \(U_M\) (Lemma <a href="sect0006.html#lem:no-picard-init-lipschitz">58</a>), hence continuous; compose with the jointly continuous point evaluation. </p>
+  <p> \(u_0\mapsto \mathcal T^{[\ell ]}_{\omega ,u_0}[0]\) is Lipschitz from \(U_{0,R}\) to \(U_M\) (Lemma <a href="sect0006.html#lem:no-picard-init-lipschitz">64</a>), hence continuous; compose with the jointly continuous point evaluation. </p>
 
   </div>
 </div>
@@ -1228,7 +1332,7 @@
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">132</span>
+    <span class="theorem_thmlabel">151</span>
     <span class="theorem_thmtitle">Joint measurability of the Picard models</span>
     <div class="thm_header_extras">
 
@@ -1239,7 +1343,7 @@
 
     <a class="icon proof" href="sect0009.html#lem:no-picard-model-measurable">#</a>
     
-    <a class="icon proof" href="sect0009.html#a0000000169"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0009.html#a0000000203"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1279,9 +1383,9 @@
           
           <li><a href="sect0003.html#def:no-query-space">Definition 12</a></li>
           
-          <li><a href="sect0009.html#lem:no-picard-model-continuous">Theorem 131</a></li>
+          <li><a href="sect0009.html#lem:no-picard-model-continuous">Theorem 150</a></li>
           
-          <li><a href="sect0009.html#lem:no-picard-model-continuous">Theorem 131</a></li>
+          <li><a href="sect0009.html#lem:no-picard-model-continuous">Theorem 150</a></li>
           
         </ul>
     
@@ -1318,7 +1422,7 @@
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000169">
+<div class="proof_wrapper" id="a0000000203">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof

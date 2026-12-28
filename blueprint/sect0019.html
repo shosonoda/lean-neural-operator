@@ -12,10 +12,10 @@
 <meta name="generator" content="plasTeX" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Picard-type and ETD-type models on a grid</title>
-<link rel="next" href="sect0020.html" title="General-purpose lemmas" />
-<link rel="prev" href="sect0018.html" title="Order and the limiting error" />
-<link rel="up" href="sect0014.html" title="Long-time prediction with learned solution operators" />
+<title>Finite horizons, entry into the local region and transfer between laws</title>
+<link rel="next" href="sect0020.html" title="A finite-sample bound from uniform covers" />
+<link rel="prev" href="sect0018.html" title="Statistical generalization bounds" />
+<link rel="up" href="sect0015.html" title="Long-time prediction with learned solution operators" />
 <link rel="stylesheet" href="styles/theme-white.css" />
 <link rel="stylesheet" href="styles/amsthm.css" />
 <link rel="stylesheet" href="styles/showmore.css" />
@@ -72,40 +72,55 @@
 <li class="">
   <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Long-time rollout of the Picard-type Fourier neural operator</span></a>
  </li>
+<li class="">
+  <a href="sect0014.html"><span class="toc_ref">13</span> <span class="toc_entry">Extensions beyond the paper</span></a>
+ </li>
 
   </ul>
  </li>
 <li class=" active">
-  <a href="sect0014.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
+  <a href="sect0015.html"><span class="toc_ref">2</span> <span class="toc_entry">Long-time prediction with learned solution operators</span></a>
   <span class="expand-toc">▼</span>
   <ul class="sub-toc-1 active">
      <li class="">
-  <a href="sect0015.html"><span class="toc_ref">13</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
+  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Rollout errors and assumptions</span></a>
  </li>
 <li class="">
-  <a href="sect0016.html"><span class="toc_ref">14</span> <span class="toc_entry">Deterministic error propagation</span></a>
+  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Deterministic error propagation</span></a>
  </li>
 <li class="">
-  <a href="sect0017.html"><span class="toc_ref">15</span> <span class="toc_entry">Statistical generalization bounds</span></a>
- </li>
-<li class="">
-  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Order and the limiting error</span></a>
+  <a href="sect0018.html"><span class="toc_ref">16</span> <span class="toc_entry">Statistical generalization bounds</span></a>
  </li>
 <li class=" active current">
-  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+  <a href="sect0019.html"><span class="toc_ref">17</span> <span class="toc_entry">Finite horizons, entry into the local region and transfer between laws</span></a>
+ </li>
+<li class="">
+  <a href="sect0020.html"><span class="toc_ref">18</span> <span class="toc_entry">A finite-sample bound from uniform covers</span></a>
+ </li>
+<li class="">
+  <a href="sect0021.html"><span class="toc_ref">19</span> <span class="toc_entry">Order and the limiting error</span></a>
+ </li>
+<li class="">
+  <a href="sect0022.html"><span class="toc_ref">20</span> <span class="toc_entry">Picard-type and ETD-type models on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0023.html"><span class="toc_ref">21</span> <span class="toc_entry">The heat semigroup and the true flow on a grid</span></a>
+ </li>
+<li class="">
+  <a href="sect0024.html"><span class="toc_ref">22</span> <span class="toc_entry">The Allen–Cahn equation</span></a>
  </li>
 
   </ul>
  </li>
 <li class="">
-  <a href="sect0020.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
+  <a href="sect0025.html"><span class="toc_ref">3</span> <span class="toc_entry">General-purpose lemmas</span></a>
   <span class="expand-toc">▶</span>
   <ul class="sub-toc-1">
      <li class="">
-  <a href="sect0021.html"><span class="toc_ref">18</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
+  <a href="sect0026.html"><span class="toc_ref">23</span> <span class="toc_entry">Lemmas for Mathlib</span></a>
  </li>
 <li class="">
-  <a href="sect0022.html"><span class="toc_ref">19</span> <span class="toc_entry">Lemmas for FoML</span></a>
+  <a href="sect0027.html"><span class="toc_ref">24</span> <span class="toc_entry">Lemmas for FoML</span></a>
  </li>
 
   </ul>
@@ -119,13 +134,13 @@
 
 
 <div class="main-text">
-<h1 id="a0000000020">17 Picard-type and ETD-type models on a grid</h1>
-<div class="definition_thmwrapper theorem-style-definition" id="def:lt-picard-stage">
+<h1 id="a0000000020">17 Finite horizons, entry into the local region and transfer between laws</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-visited-set">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">322</span>
+    <span class="definition_thmlabel">506</span>
     <div class="thm_header_extras">
 
     
@@ -133,7 +148,7 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#def:lt-picard-stage">#</a>
+    <a class="icon proof" href="sect0019.html#def:lt-visited-set">#</a>
     
     
     
@@ -148,7 +163,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.picardStage" class="lean_decl">LongTime.picardStage</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.visitedSet" class="lean_decl">LongTime.visitedSet</a></li>
           
         </ul>
     
@@ -159,20 +174,20 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>  Set \(u_i^{(0)}=S_\tau ^i u_0\) and \(u_0^{(k)}=u_0\). For \(k\ge 0\) and \(i\ge 0\), </p>
-<div class="displaymath" id="a0000000484">
-  \[  u_{i+1}^{(k+1)}=S_\tau u_i^{(k+1)}+\mathcal B_\tau \rho (u_i^{(k)}),  \]
+  <p>  For \(\mathcal C\subseteq U_0\) and an integer \(J_0\ge 0\), </p>
+<div class="displaymath" id="a0000000775">
+  \[  \mathcal K=\bigcup _{j=0}^{J_0-1}\Phi _\ast ^j(\mathcal C)  \]
 </div>
-<p> where \(\rho \) acts pointwise. In Lean \(S_\tau \) and \(\mathcal B_\tau \) are two arbitrary real matrices on a finite grid and the array is defined for all \(k,i\ge 0\). </p>
+<p> is the set of the true states visited from \(\mathcal C\) before step \(J_0\) (empty for \(J_0=0\)). </p>
 
   </div>
 </div>
-<div class="definition_thmwrapper theorem-style-definition" id="def:fno-picard">
+<div class="definition_thmwrapper theorem-style-definition" id="def:lt-inf-ball-mass">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">323</span>
+    <span class="definition_thmlabel">507</span>
     <div class="thm_header_extras">
 
     
@@ -180,28 +195,8 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#def:fno-picard">#</a>
+    <a class="icon proof" href="sect0019.html#def:lt-inf-ball-mass">#</a>
     
-    
-    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
-</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Uses</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
     
     
     <button class="modal lean">L∃∀N</button>
@@ -215,7 +210,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.picardMap" class="lean_decl">LongTime.picardMap</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.infBallMass" class="lean_decl">LongTime.infBallMass</a></li>
           
         </ul>
     
@@ -226,293 +221,21 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   Set \(u_i^{(0)}=S_\tau ^i u_0\) and \(u_0^{(k)}=u_0\). For \(0\le k{\lt}K\), use </p>
-<div class="displaymath" id="a0000000485">
-  \[  u_{i+1}^{(k+1)}=S_\tau u_i^{(k+1)}+\mathcal B_\tau \rho (u_i^{(k)})\quad (0\le i{\lt}M).  \]
+  <p>  For a law \(\Pi \) on \(U_0\), a set \(\mathcal K\subseteq U_0\) and a radius \(r\), </p>
+<div class="displaymath" id="a0000000776">
+  \[  p(r)=\inf _{u\in \mathcal K}\Pi (B_r(u))\in [0,\infty ],  \]
 </div>
-<p> Define \(\Gamma ^{\rm P}_{h,M,K,\rho }[u_0]=\mathcal I_\tau (u_0^{(K)},\ldots ,u_M^{(K)})\) and \(\Phi ^{\rm P}_{h,M,K,\rho }(u_0)=u_M^{(K)}\). </p>
-<p>In Lean only the time map \(\Phi ^{\rm P}\) and the node values \(u_i^{(K)}\) are defined; the interpolation \(\mathcal I_\tau \) is determined by the node values. </p>
+<p> where \(B_r(u)\) is the open ball in \(U_0\) (the infimum of the empty family is \(\infty \)). </p>
 
   </div>
 </div>
-<div class="definition_thmwrapper theorem-style-definition" id="def:lt-etd-step">
-  <div class="definition_thmheading">
-    <span class="definition_thmcaption">
-    Definition
-    </span>
-    <span class="definition_thmlabel">324</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0019.html#def:lt-etd-step">#</a>
-    
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.etdStep" class="lean_decl">LongTime.etdStep</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="definition_thmcontent">
-  <p>  One step of first-order exponential time differencing (ETD1, exponential Euler): </p>
-<div class="displaymath" id="a0000000486">
-  \[  u\mapsto S_\tau u+\mathcal B_\tau \rho (u),  \]
-</div>
-<p> where \(\rho \) acts pointwise. </p>
-
-  </div>
-</div>
-<div class="definition_thmwrapper theorem-style-definition" id="def:fno-etd">
-  <div class="definition_thmheading">
-    <span class="definition_thmcaption">
-    Definition
-    </span>
-    <span class="definition_thmlabel">325</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0019.html#def:fno-etd">#</a>
-    
-    
-    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
-</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Uses</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="sect0019.html#def:lt-etd-step">Definition 324</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.etdMap" class="lean_decl">LongTime.etdMap</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="definition_thmcontent">
-  <p>   We use first-order exponential time differencing (ETD1), also called exponential Euler. Set \(u_0^{\rm E}=u_0\) and compute </p>
-<div class="displaymath" id="a0000000487">
-  \[  u_{i+1}^{\rm E}=S_\tau u_i^{\rm E}+\mathcal B_\tau \rho (u_i^{\rm E})\quad (0\le i{\lt}M).  \]
-</div>
-<p> Define \(\Gamma ^{\rm E}_{h,M,\rho }[u_0]=\mathcal I_\tau (u_0^{\rm E},\ldots ,u_M^{\rm E})\) and \(\Phi ^{\rm E}_{h,M,\rho }(u_0)=u_M^{\rm E}\). </p>
-<p>In Lean only the time map \(\Phi ^{\rm E}\) and the node values \(u_i^{\rm E}\) are defined. </p>
-
-  </div>
-</div>
-<div class="definition_thmwrapper theorem-style-definition" id="def:lt-grid-pair">
-  <div class="definition_thmheading">
-    <span class="definition_thmcaption">
-    Definition
-    </span>
-    <span class="definition_thmlabel">326</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0019.html#def:lt-grid-pair">#</a>
-    
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.GridPair" class="lean_decl">LongTime.GridPair</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="definition_thmcontent">
-  <p>  The pair \((S_\tau ,\mathcal B_\tau )\) of matrices on the grid satisfies, with all matrix inequalities taken entrywise, </p>
-<div class="displaymath" id="a0000000488">
-  \[  S_\tau \ge 0,\quad \mathcal B_\tau \ge 0,\quad S_\tau \mathbf1=\mathbf1,\quad \mathcal B_\tau \mathbf1=\tau \mathbf1,\quad \mathcal B_\tau \le \gamma S_\tau .  \]
-</div>
-<p> For the heat pair \(S_\tau =e^{-\tau A_h}\), \(\mathcal B_\tau =\int _0^\tau e^{-sA_h}\, ds\) these hold with any \(\gamma \ge \gamma _\tau \), where \(\gamma _\tau =\min \{ \gamma \ge 0:\mathcal B_\tau \le \gamma S_\tau \} \) and \(\tau \le \gamma _\tau \le \int _0^\tau e^{\lambda _h s}\, ds\). </p>
-
-  </div>
-</div>
-<div class="definition_thmwrapper theorem-style-definition" id="def:lt-scalar-picard-stage">
-  <div class="definition_thmheading">
-    <span class="definition_thmcaption">
-    Definition
-    </span>
-    <span class="definition_thmlabel">327</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0019.html#def:lt-scalar-picard-stage">#</a>
-    
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.scalarPicardStage" class="lean_decl">LongTime.scalarPicardStage</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="definition_thmcontent">
-  <p>  For a constant initial state \(c\mathbf1\) all stages are constant, with values </p>
-<div class="displaymath" id="a0000000489">
-  \[  y_i^{(0)}=c,\quad y_0^{(k)}=c,\quad y_{i+1}^{(k+1)}=y_i^{(k+1)}+\tau \rho (y_i^{(k)}),  \]
-</div>
-<p> that is \(y_i^{(k+1)}=c+\tau \sum _{j{\lt}i}\rho (y_j^{(k)})\). </p>
-
-  </div>
-</div>
-<div class="definition_thmwrapper theorem-style-definition" id="def:lt-scalar-picard-map">
-  <div class="definition_thmheading">
-    <span class="definition_thmcaption">
-    Definition
-    </span>
-    <span class="definition_thmlabel">328</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0019.html#def:lt-scalar-picard-map">#</a>
-    
-    
-    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
-</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Uses</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="sect0019.html#def:lt-scalar-picard-stage">Definition 327</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.scalarPicardMap" class="lean_decl">LongTime.scalarPicardMap</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="definition_thmcontent">
-  <p>   The learned update on constant inputs is \(\widehat Y_T(c)=y_M^{(K)}\), so that \(\Phi ^{\rm P}_{h,M,K,\rho }(c\mathbf1)=\widehat Y_T(c)\mathbf1\) when \(S_\tau \mathbf1=\mathbf1\) and \(\mathcal B_\tau \mathbf1=\tau \mathbf1\). </p>
-
-  </div>
-</div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-stage-eq-etd">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-risk-iterates-l2">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">329</span>
+    <span class="theorem_thmlabel">508</span>
+    <span class="theorem_thmtitle">Propagation of risks for square integrable one-step errors</span>
     <div class="thm_header_extras">
 
     
@@ -520,9 +243,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#claim:lt-stage-eq-etd">#</a>
+    <a class="icon proof" href="sect0019.html#lem:lt-risk-iterates-l2">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000490"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000777"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -538,9 +261,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0019.html#def:lt-etd-step">Definition 324</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
+          
+          <li><a href="sect0017.html#eq:propagation">Theorem 453</a></li>
+          
+          <li><a href="sect0026.html#lem:tm-l2-sqrt-sum">Theorem 1242</a></li>
           
         </ul>
     
@@ -560,7 +287,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.picardStage_eq_iterate_etdStep" class="lean_decl">LongTime.picardStage_eq_iterate_etdStep</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.sqrt_risk_le_sum_of_memLp" class="lean_decl">LongTime.sqrt_risk_le_sum_of_memLp</a></li>
           
         </ul>
     
@@ -571,11 +298,15 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Use the same \(u_0\), \(S_\tau \), \(\mathcal B_\tau \) and \(\rho \) in both models. Then \(u_i^{(k)}=u_i^{\rm E}\) for all \(k\ge 0\) and \(0\le i\le k\). </p>
+  <p>    Let \(\Pi \) be a measure on a separable metric space \(U_0\) with its Borel \(\sigma \)-algebra, let \(\Phi _\ast ,\widehat\Phi :U_0\to U_0\) be Borel measurable, and let \(K_k\) be a Lipschitz bound of \(\widehat\Phi ^k\) for \(k{\lt}J\). Put \(\Pi _j=(\Phi _\ast ^j)_\# \Pi \) and suppose \(u_0\mapsto e_1(\widehat\Phi ;\Phi _\ast ^j(u_0))\) belongs to \(L^2(\Pi )\) for \(j{\lt}J\). Then </p>
+<div class="displaymath" id="a0000000778">
+  \[  \sqrt{L_J[\widehat\Phi ,\Pi ]} \le \sum _{j=0}^{J-1}K_{J-1-j}\sqrt{L[\widehat\Phi ,\Pi _j]}.  \]
+</div>
+<p> Neither boundedness of \(U_0\) nor finiteness of \(\Pi \) is assumed. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000490">
+<div class="proof_wrapper" id="a0000000777">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -583,17 +314,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p>Step 1. At \(k=0\) (so \(i=0\)) the two initial states agree. </p>
-<p>Step 2. Suppose the claim holds at \(k\). At \(k+1\), start at \(i=0\) and proceed in time. If \(i\le k\) and \(u_i^{(k+1)}=u_i^{\rm E}\), then \(u_i^{(k)}=u_i^{\rm E}\) by the outer induction. Both terms in the Picard update therefore agree with the ETD1 update, giving \(u_{i+1}^{(k+1)}=u_{i+1}^{\rm E}\). </p>
+  <p> Step 1. Since \(u_j=\Phi _\ast ^j(u_0)\) has law \(\Pi _j\) when \(u_0\) has law \(\Pi \), the change of variables formula gives \(L[\widehat\Phi ,\Pi _j]=\int e_1(\widehat\Phi ;\Phi _\ast ^j(u_0))^2\, d\Pi (u_0)\). </p>
+<p>Step 2. By <span class="ttfamily">eq:propagation</span>, \(e_J(\widehat\Phi ;u_0)\le \sum _{j{\lt}J}K_{J-1-j}\, e_1(\widehat\Phi ;u_j)\) for every \(u_0\). Monotonicity of the \(L^2(\Pi )\) norm and the triangle inequality in \(L^2(\Pi )\) (<span class="ttfamily">lem:tm-l2-sqrt-sum</span>) give the claim. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="prop:fno-equivalence">
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:risk-iterates">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">330</span>
+    <span class="theorem_thmlabel">509</span>
     <div class="thm_header_extras">
 
     
@@ -601,9 +332,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#prop:fno-equivalence">#</a>
+    <a class="icon proof" href="sect0019.html#eq:risk-iterates">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000491"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000779"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -619,15 +350,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0019.html#def:lt-etd-step">Definition 324</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0019.html#def:fno-picard">Definition 323</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
-          <li><a href="sect0019.html#def:fno-etd">Definition 325</a></li>
-          
-          <li><a href="sect0019.html#claim:lt-stage-eq-etd">Theorem 329</a></li>
+          <li><a href="sect0019.html#lem:lt-risk-iterates-l2">Theorem 508</a></li>
           
         </ul>
     
@@ -647,7 +376,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.prop_fno_equivalence" class="lean_decl">LongTime.prop_fno_equivalence</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_risk_iterates" class="lean_decl">LongTime.eq_risk_iterates</a></li>
           
         </ul>
     
@@ -658,15 +387,15 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Use the same \(u_0\), \(S_\tau \), \(\mathcal B_\tau \), \(M\) and \(\rho \) in both models. Then \(u_i^{(k)}=u_i^{\rm E}\) for \(0\le k\le K\) and \(0\le i\le \min \{ k,M\} \). In particular, if \(K\ge M\), then </p>
-<div class="displaymath" id="a0000000492">
-  \[  \Gamma ^{\rm P}_{h,M,K,\rho }=\Gamma ^{\rm E}_{h,M,\rho },\quad (\Phi ^{\rm P}_{h,M,K,\rho })^J=(\Phi ^{\rm E}_{h,M,\rho })^J  \]
+  <p>   Let <span class="ttfamily">ass:stat</span> hold, let \(\Pi _j=(\Phi _\ast ^j)_\# \Pi _{\mathrm{test}}\) and let \(\widehat\Phi _n\) be Lipschitz. Then </p>
+<div class="displaymath" id="a0000000780">
+  \[  \sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} \le \sum _{j=0}^{J-1}\operatorname {Lip}_{U_0}(\widehat\Phi _n^{J-1-j}) \sqrt{L[\widehat\Phi _n,\Pi _j]}.  \]
 </div>
-<p> for every integer \(J\ge 1\) for which the rollout is defined. In Lean the equality of the interpolated paths is the equality of their node values. </p>
+<p> In Lean \(\operatorname {Lip}_{U_0}(\widehat\Phi _n^{k})\) is replaced by any Lipschitz bound \(K_k\) of \(\widehat\Phi _n^k\), \(k{\lt}J\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000491">
+<div class="proof_wrapper" id="a0000000779">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -674,16 +403,16 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> The stage identity is <span class="ttfamily">claim:lt-stage-eq-etd</span>. For \(K\ge M\) it gives equal node values, hence equal interpolated paths and equal endpoint maps; repeating the same endpoint map gives equal rollouts. </p>
+  <p> Apply the triangle inequality in \(L^2(\Pi _{\mathrm{test}})\) to <span class="ttfamily">eq:propagation</span>; \(u_j\) has law \(\Pi _j\). The one-step errors are measurable and bounded by \(\operatorname {diam}(U_0)\), hence square integrable (<span class="ttfamily">lem:lt-risk-iterates-l2</span>). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-rd-internal-abs">
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:risk-propagation">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">331</span>
+    <span class="theorem_thmlabel">510</span>
     <div class="thm_header_extras">
 
     
@@ -691,9 +420,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#claim:lt-rd-internal-abs">#</a>
+    <a class="icon proof" href="sect0019.html#eq:risk-propagation">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000493"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000781"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -709,7 +438,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
+          
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0019.html#eq:risk-iterates">Theorem 509</a></li>
           
         </ul>
     
@@ -729,7 +462,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.picardStage_sub_abs_le" class="lean_decl">LongTime.picardStage_sub_abs_le</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_risk_propagation" class="lean_decl">LongTime.eq_risk_propagation</a></li>
           
         </ul>
     
@@ -740,15 +473,15 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Let \(S_\tau ,\mathcal B_\tau \ge 0\) entrywise, let \(\rho \) be globally \(L_\rho \)-Lipschitz, and let \(\theta \ge 0\) satisfy \(L_\rho \mathcal B_\tau \le \theta S_\tau \) entrywise and \(2M\theta \le 1\). For \(u_0\le w_0\), \(z=w_0-u_0\) and \(D_i^{(k)}=u_i^{(k)}(w_0)-u_i^{(k)}(u_0)\), </p>
-<div class="displaymath" id="a0000000494">
-  \[  |D_i^{(k)}-S_\tau ^i z|\le 2i\theta \, S_\tau ^i z \quad (0\le i\le M,\  k\ge 0),  \]
+  <p>   Let <span class="ttfamily">ass:stat</span> hold and \(\Pi _j=(\Phi _\ast ^j)_\# \Pi _{\mathrm{test}}\). If \(\operatorname {Lip}_{U_0}(\widehat\Phi _n)\le L_{\rm global}{\lt}\infty \), then for \(J\ge 1\), </p>
+<div class="displaymath" id="a0000000782">
+  \[  \sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} \le \sum _{j=0}^{J-1}L_{\rm global}^{J-1-j} \sqrt{L[\widehat\Phi _n,\Pi _j]}.  \]
 </div>
-<p> with componentwise absolute values. With \(\theta =L_\rho \gamma \) this is <span class="ttfamily">eq:rd-internal</span>; with \(\theta =1/(2M)\) the hypotheses are the matrix test \(2ML_\rho \mathcal B_\tau \le S_\tau \). </p>
+<p> We use \(0^0=1\); for \(J=0\) both sides are zero. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000493">
+<div class="proof_wrapper" id="a0000000781">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -756,22 +489,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p>Step 1. At \(k=0\), \(u_i^{(0)}=S_\tau ^iu_0\), so \(D_i^{(0)}=S_\tau ^i z\), and \(S_\tau ^iz\ge 0\) because \(S_\tau \ge 0\) entrywise and \(z\ge 0\). </p>
-<p>Step 2. Suppose the bound holds at \(k\) for all \(j\le M\). At \(k+1\) argue by induction on the time index \(i\); at \(i=0\) both stages are the inputs and \(D_0^{(k+1)}=z\). </p>
-<p>Step 3. For \(i+1\le M\): by the bound at \(k\) and \(2i\theta \le 2M\theta \le 1\), \(0\le D_i^{(k)}\le 2S_\tau ^iz\), so \(r_i=\rho (u_i^{(k)}(w_0))-\rho (u_i^{(k)}(u_0))\) satisfies \(|r_i|\le 2L_\rho S_\tau ^iz\). </p>
-<p>Step 4. The recursion gives \(D_{i+1}^{(k+1)}-S_\tau ^{i+1}z=S_\tau (D_i^{(k+1)}-S_\tau ^iz)+\mathcal B_\tau r_i\). With componentwise absolute values, the induction hypothesis in \(i\), \(S_\tau ,\mathcal B_\tau \ge 0\) and \(L_\rho \mathcal B_\tau v\le \theta S_\tau v\) for \(v\ge 0\) (no commutation is needed), </p>
-<div class="displaymath" id="a0000000495">
-  \[  |D_{i+1}^{(k+1)}-S_\tau ^{i+1}z| \le 2i\theta S_\tau S_\tau ^iz+2L_\rho \mathcal B_\tau S_\tau ^iz \le 2(i+1)\theta S_\tau ^{i+1}z .  \]
-</div>
+  <p> Use \(\operatorname {Lip}_{U_0}(\widehat\Phi _n^k)\le L_{\rm global}^k\) in <span class="ttfamily">eq:risk-iterates</span>. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="eq:rd-internal">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-risk-density">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">332</span>
+    <span class="theorem_thmlabel">511</span>
+    <span class="theorem_thmtitle">Risks under a density bound</span>
     <div class="thm_header_extras">
 
     
@@ -779,9 +507,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#eq:rd-internal">#</a>
+    <a class="icon proof" href="sect0019.html#lem:lt-risk-density">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000496"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000783"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -797,9 +525,11 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0019.html#claim:lt-rd-internal-abs">Theorem 331</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
         </ul>
     
@@ -819,7 +549,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_rd_internal" class="lean_decl">LongTime.eq_rd_internal</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.risk_le_of_measure_le" class="lean_decl">LongTime.risk_le_of_measure_le</a></li>
           
         </ul>
     
@@ -830,14 +560,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Let \(S_\tau ,\mathcal B_\tau \ge 0\) entrywise, \(\mathcal B_\tau \le \gamma S_\tau \) entrywise with \(\gamma \ge 0\), let \(\rho \) be globally \(L_\rho \)-Lipschitz and assume \(2ML_\rho \gamma \le 1\). For \(u_0\le w_0\), set \(z=w_0-u_0\) and \(D_i^{(k)}=u_i^{(k)}(w_0)-u_i^{(k)}(u_0)\), where the argument specifies the initial state. For \(0\le i\le M\) and \(k\ge 0\), </p>
-<div class="displaymath" id="a0000000497">
-  \[  (1-2iL_\rho \gamma )S_\tau ^i z \le D_i^{(k)}\le (1+2iL_\rho \gamma )S_\tau ^i z .  \]
-</div>
+  <p>    Let <span class="ttfamily">ass:stat</span> hold, let \(\Pi \) be a finite measure and \(\Pi '\) a measure on \(U_0\) with \(\Pi '(B)\le c\, \Pi (B)\) for every Borel set \(B\), where \(c{\lt}\infty \). Then \(L_J[\widehat\Phi _n,\Pi ']\le c\, L_J[\widehat\Phi _n,\Pi ]\) for every \(J\ge 0\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000496">
+<div class="proof_wrapper" id="a0000000783">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -845,17 +572,16 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. Put \(\theta =L_\rho \gamma \). Then \(\theta \ge 0\), \(L_\rho \mathcal B_\tau \le \theta S_\tau \) entrywise and \(2M\theta \le 1\), so <span class="ttfamily">claim:lt-rd-internal-abs</span> applies: its proof is the induction on \(k\) (at \(k=0\), \(D_i^{(0)}=S_\tau ^iz\); in the step, \(0\le D_j^{(k)}\le 2S_\tau ^jz\) for \(j\le M\) and the recursion is expanded in the time index, without commuting \(S_\tau \) and \(\mathcal B_\tau \)), and it gives \(|D_i^{(k)}-S_\tau ^iz|\le 2iL_\rho \gamma S_\tau ^iz\) componentwise. </p>
-<p>Step 2. Componentwise, \(|D-v|\le cv\) is \((1-c)v\le D\le (1+c)v\). </p>
+  <p> The hypothesis says \(\Pi '\le c\, \Pi \) as measures. The integrand \(e_J^2\) is nonnegative and integrable with respect to \(c\, \Pi \), so \(\int e_J^2\, d\Pi '\le \int e_J^2\, d(c\, \Pi )=c\int e_J^2\, d\Pi \). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="prop:rd-order">
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:density">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">333</span>
+    <span class="theorem_thmlabel">512</span>
     <div class="thm_header_extras">
 
     
@@ -863,9 +589,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#prop:rd-order">#</a>
+    <a class="icon proof" href="sect0019.html#eq:density">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000498"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000784"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -881,11 +607,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0019.html#def:fno-picard">Definition 323</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0019.html#eq:rd-internal">Theorem 332</a></li>
+          <li><a href="sect0019.html#eq:risk-propagation">Theorem 510</a></li>
+          
+          <li><a href="sect0019.html#lem:lt-risk-density">Theorem 511</a></li>
           
         </ul>
     
@@ -905,7 +633,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.prop_rd_order" class="lean_decl">LongTime.prop_rd_order</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_density" class="lean_decl">LongTime.eq_density</a></li>
           
         </ul>
     
@@ -916,16 +644,14 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Consider all grid inputs in a box of componentwise intervals. On an interval containing all input and internal values, let \(\operatorname {Lip}(\rho )\le L_\rho \) and assume \(2ML_\rho \mathcal B_\tau \le S_\tau \). For \(u_0\le w_0\) in this box, set \(z=w_0-u_0\) and \(D_i^{(k)}=u_i^{(k)}(w_0)-u_i^{(k)}(u_0)\), where the argument specifies the initial state. For \(0\le i\le M\) and \(0\le k\le K\), </p>
-<div class="displaymath" id="a0000000499">
-  \[  (1-2iL_\rho \gamma _\tau )S_\tau ^i z \le D_i^{(k)}\le (1+2iL_\rho \gamma _\tau )S_\tau ^i z .  \]
+  <p>   Let <span class="ttfamily">ass:stat</span> hold, \(\Pi _j=(\Phi _\ast ^j)_\# \Pi _{\mathrm{test}}\) and \(\operatorname {Lip}_{U_0}(\widehat\Phi _n)\le L_{\rm global}{\lt}\infty \). If \(\Pi _j(B)\le C_j\Pi _{\mathrm{train}}(B)\) for every Borel set \(B\) and \(0\le j{\lt}J\), with \(C_j{\lt}\infty \), then on the event \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\), </p>
+<div class="displaymath" id="a0000000785">
+  \[  \sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} \le \varepsilon _n\sum _{j=0}^{J-1}L_{\rm global}^{J-1-j}\sqrt{C_j}.  \]
 </div>
-<p> In particular, \(\Phi _\rho \) preserves order on the box. </p>
-<p>In Lean: \(\rho \) is globally \(L_\rho \)-Lipschitz (so the box is the whole space), \(S_\tau ,\mathcal B_\tau \ge 0\) entrywise, and \(\gamma _\tau \) is replaced by any \(\gamma \ge 0\) with \(\mathcal B_\tau \le \gamma S_\tau \) entrywise and \(2ML_\rho \gamma \le 1\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000498">
+<div class="proof_wrapper" id="a0000000784">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -933,17 +659,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. The bounds are <span class="ttfamily">eq:rd-internal</span>. </p>
-<p>Step 2. At \(i=M\) and \(k=K\) the lower bound is \((1-2ML_\rho \gamma )S_\tau ^Mz\ge 0\), because \(S_\tau ^M\ge 0\) entrywise and \(z\ge 0\); so \(\Phi _\rho (u_0)\le \Phi _\rho (w_0)\). </p>
+  <p> Step 1. If \(\Pi _j\le C_j\Pi _{\mathrm{train}}\), then \(L[\widehat\Phi _n,\Pi _j]\le C_jL[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le C_j\varepsilon _n^2\) (<span class="ttfamily">lem:lt-risk-density</span>), hence \(\sqrt{L[\widehat\Phi _n,\Pi _j]}\le \varepsilon _n\sqrt{C_j}\). </p>
+<p>Step 2. Insert this bound into <span class="ttfamily">eq:risk-propagation</span>. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-stage-mono">
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:finite-risk">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">334</span>
+    <span class="theorem_thmlabel">513</span>
     <div class="thm_header_extras">
 
     
@@ -951,9 +677,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#claim:lt-stage-mono">#</a>
+    <a class="icon proof" href="sect0019.html#thm:finite-risk">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000500"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000786"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -969,9 +695,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0019.html#claim:lt-rd-internal-abs">Theorem 331</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0019.html#eq:density">Theorem 512</a></li>
+          
+          <li><a href="sect0019.html#eq:risk-propagation">Theorem 510</a></li>
           
         </ul>
     
@@ -991,7 +721,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.picardStage_mono_of_matrix_test" class="lean_decl">LongTime.picardStage_mono_of_matrix_test</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.thm_finite_risk" class="lean_decl">LongTime.thm_finite_risk</a></li>
           
         </ul>
     
@@ -1002,11 +732,19 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Let \(S_\tau ,\mathcal B_\tau \ge 0\) entrywise, let \(\rho \) be globally \(L_\rho \)-Lipschitz and assume the matrix test \(2ML_\rho \mathcal B_\tau \le S_\tau \) entrywise. Then \(u_0\le w_0\) implies \(u_i^{(k)}(u_0)\le u_i^{(k)}(w_0)\) for \(0\le i\le M\) and \(k\ge 0\). </p>
+  <p>   Let <span class="ttfamily">ass:stat</span> hold and \(\Pi _j=(\Phi _\ast ^j)_\# \Pi _{\mathrm{test}}\). If \(\operatorname {Lip}_{U_0}(\widehat\Phi _n)\le L_{\rm global}{\lt}\infty \), then for \(J\ge 1\), </p>
+<div class="displaymath" id="a0000000787">
+  \[  \sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} \le \sum _{j=0}^{J-1}L_{\rm global}^{J-1-j} \sqrt{L[\widehat\Phi _n,\Pi _j]}.  \]
+</div>
+<p> If \(\Pi _j(B)\le C_j\Pi _{\mathrm{train}}(B)\) for every Borel set \(B\) and \(0\le j{\lt}J\), with \(C_j{\lt}\infty \), then on the event \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\), </p>
+<div class="displaymath" id="a0000000788">
+  \[  \sqrt{L_J[\widehat\Phi _n,\Pi _{\mathrm{test}}]} \le \varepsilon _n\sum _{j=0}^{J-1}L_{\rm global}^{J-1-j}\sqrt{C_j}.  \]
+</div>
+<p> In Lean \(J\ge 0\) is arbitrary and the laws are finite measures. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000500">
+<div class="proof_wrapper" id="a0000000786">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1014,17 +752,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. If \(M=0\) then \(i=0\) and the stages are the inputs. </p>
-<p>Step 2. If \(M\ge 1\), the matrix test is \(L_\rho \mathcal B_\tau \le \theta S_\tau \) with \(\theta =1/(2M)\), and \(2M\theta =1\). By <span class="ttfamily">claim:lt-rd-internal-abs</span>, \(|D_i^{(k)}-S_\tau ^iz|\le (i/M)S_\tau ^iz\le S_\tau ^iz\), hence \(D_i^{(k)}\ge 0\). </p>
+  <p> The two displays are <span class="ttfamily">eq:risk-propagation</span> and <span class="ttfamily">eq:density</span>. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-const-stage">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-miss-markov">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">335</span>
+    <span class="theorem_thmlabel">514</span>
+    <span class="theorem_thmtitle">The fraction of predictions outside the ball, from the risk</span>
     <div class="thm_header_extras">
 
     
@@ -1032,9 +770,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#claim:lt-const-stage">#</a>
+    <a class="icon proof" href="sect0019.html#lem:lt-miss-markov">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000501"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000789"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1050,9 +788,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0019.html#def:lt-scalar-picard-stage">Definition 327</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0016.html#def:lt-true-radius">Definition 441</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
         </ul>
     
@@ -1072,7 +814,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.picardStage_const" class="lean_decl">LongTime.picardStage_const</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.measureReal_miss_le" class="lean_decl">LongTime.measureReal_miss_le</a></li>
           
         </ul>
     
@@ -1083,11 +825,14 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Since \(S_\tau \mathbf1=\mathbf1\) and \(\mathcal B_\tau \mathbf1=\tau \mathbf1\), for a constant initial state \(c\mathbf1\) all stages are constant, \(u_i^{(k)}=y_i^{(k)}\mathbf1\), with values \(y_i^{(0)}=c\) and \(y_i^{(k+1)}=c+\tau \sum _{j{\lt}i}\rho (y_j^{(k)})\). In particular \(\Phi _\rho (c\mathbf1)=\widehat Y_T(c)\mathbf1\). </p>
+  <p>    Let <span class="ttfamily">ass:stat</span> hold, \(\Pi _{\mathrm{test}}(\mathcal C)=1\) and \(R_{\mathcal C}(J_0T){\lt}R\). Then </p>
+<div class="displaymath" id="a0000000790">
+  \[  \Pi _{\mathrm{test}}\{ u_0:\widehat\Phi _n^{J_0}(u_0)\notin \overline B_R(u_\ast )\}  \le \frac{L_{J_0}[\widehat\Phi _n,\Pi _{\mathrm{test}}]}{(R-R_{\mathcal C}(J_0T))^2}.  \]
+</div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000501">
+<div class="proof_wrapper" id="a0000000789">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1095,17 +840,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p>Induction on \(k\) and, inside, on \(i\), using linearity: \(S_\tau (y\mathbf1)=y\mathbf1\) and \(\mathcal B_\tau (\rho (y)\mathbf1)=\tau \rho (y)\mathbf1\). The recursions of \(u_i^{(k)}\) and of \(y_i^{(k)}\) then agree term by term. </p>
+  <p> Step 1. For \(u_0\in \mathcal C\) the true state satisfies \(\| u_{J_0}-u_\ast \| \le R_{\mathcal C}(J_0T)\). If the prediction is outside the ball, then \(R{\lt}\| \widehat u_{J_0}-u_\ast \| \le e_{J_0}(\widehat\Phi _n;u_0)+R_{\mathcal C}(J_0T)\), so \(e_{J_0}(\widehat\Phi _n;u_0){\gt}R-R_{\mathcal C}(J_0T){\gt}0\). </p>
+<p>Step 2. Markov’s inequality for \(e_{J_0}^2\) under \(\Pi _{\mathrm{test}}\): \((R-R_{\mathcal C}(J_0T))^2\, \Pi _{\mathrm{test}}\{ e_{J_0}\ge R-R_{\mathcal C}(J_0T)\}  \le L_{J_0}[\widehat\Phi _n,\Pi _{\mathrm{test}}]\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-known-constant">
+<div class="theorem_thmwrapper theorem-style-plain" id="eq:miss">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">336</span>
-    <span class="theorem_thmtitle">A zero of the reaction is a fixed point of both grid models</span>
+    <span class="theorem_thmlabel">515</span>
     <div class="thm_header_extras">
 
     
@@ -1113,9 +858,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#claim:lt-known-constant">#</a>
+    <a class="icon proof" href="sect0019.html#eq:miss">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000502"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000791"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1131,13 +876,17 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0019.html#def:fno-picard">Definition 323</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0019.html#def:fno-etd">Definition 325</a></li>
+          <li><a href="sect0016.html#def:lt-true-radius">Definition 441</a></li>
           
-          <li><a href="sect0019.html#def:lt-etd-step">Definition 324</a></li>
+          <li><a href="sect0019.html#lem:lt-miss-markov">Theorem 514</a></li>
+          
+          <li><a href="sect0019.html#eq:density">Theorem 512</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
         </ul>
     
@@ -1157,7 +906,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.picardStage_const_of_zero" class="lean_decl">LongTime.picardStage_const_of_zero</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_miss" class="lean_decl">LongTime.eq_miss</a></li>
           
         </ul>
     
@@ -1168,15 +917,15 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    A finite iteration or a numerical method must also preserve \(p\) for <span class="ttfamily">rem:known</span> to apply. If the heat semigroup preserves constants and \(p=c\mathbf1\), it is enough to impose \(\rho (c)=0\). The initial Picard iterate is then \(p\) at every internal time, and the recursion of <span class="ttfamily">def:fno-picard</span> gives the same value at every later stage by induction. The same argument applies to exponential Euler. </p>
-<p><em>Formalization.</em> Let \(S_\tau \mathbf1=\mathbf1\) and \(\rho (c)=0\) (no hypothesis on \(\mathcal B_\tau \)). Then \(u_i^{(k)}=c\mathbf1\) for all \(k,i\ge 0\) when \(u_0=c\mathbf1\), and for all \(M,K\ge 0\) </p>
-<div class="displaymath" id="a0000000503">
-  \[  \Phi ^{\rm P}_{h,M,K,\rho }(c\mathbf1)=c\mathbf1,\qquad \Phi ^{\rm E}_{h,M,\rho }(c\mathbf1)=c\mathbf1 .  \]
+  <p>   Let \(J_0\ge 1\), \(\Pi _{\mathrm{test}}(\mathcal C)=1\) and \(R_{\mathcal C}(J_0T){\lt}R\). A prediction outside the ball has error greater than \(R-R_{\mathcal C}(J_0T)\). Under the conditions of <span class="ttfamily">eq:density</span>, </p>
+<div class="displaymath" id="a0000000792">
+  \[  \Pi _{\mathrm{test}}\{ u_0:\widehat\Phi _n^{J_0}(u_0)\notin \overline B_R(u_\ast )\}  \le \frac{\varepsilon _n^2 \left(\sum _{j=0}^{J_0-1}L_{\rm global}^{J_0-1-j}\sqrt{C_j}\right)^2}{(R-R_{\mathcal C}(J_0T))^2}.  \]
 </div>
+<p> In Lean \(J_0\ge 0\) is arbitrary and \(\Pi _{\mathrm{test}}(\mathcal C)=1\) means that \(\Pi _{\mathrm{test}}\)-almost every input lies in \(\mathcal C\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000502">
+<div class="proof_wrapper" id="a0000000791">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1184,18 +933,18 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. \(S_\tau (c\mathbf1)=c\mathbf1\) by linearity, and \(\mathcal B_\tau \rho (c\mathbf1)=\mathcal B_\tau 0=0\). </p>
-<p>Step 2. Induction on \(k\) and, inside, on \(i\): \(u_0^{(k)}=c\mathbf1\), \(u_{i+1}^{(0)}=S_\tau u_i^{(0)}=c\mathbf1\) and \(u_{i+1}^{(k+1)}=S_\tau u_i^{(k+1)}+\mathcal B_\tau \rho (u_i^{(k)})=c\mathbf1+0\). </p>
-<p>Step 3. One ETD1 step maps \(c\mathbf1\) to \(S_\tau (c\mathbf1)+\mathcal B_\tau \rho (c\mathbf1)=c\mathbf1\), hence so do \(M\) steps. </p>
+  <p> Step 1. By Markov’s inequality (<span class="ttfamily">lem:lt-miss-markov</span>) the probability is at most \(L_{J_0}[\widehat\Phi _n,\Pi _{\mathrm{test}}]/(R-R_{\mathcal C}(J_0T))^2\). </p>
+<p>Step 2. By <span class="ttfamily">eq:density</span>, \(L_{J_0}[\widehat\Phi _n,\Pi _{\mathrm{test}}]\le \varepsilon _n^2 \bigl(\sum _{j{\lt}J_0}L_{\rm global}^{J_0-1-j}\sqrt{C_j}\bigr)^2\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-scalar-stage-bound">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-entry-one-step">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">337</span>
+    <span class="theorem_thmlabel">516</span>
+    <span class="theorem_thmtitle">Entry from a uniform bound of the one-step error</span>
     <div class="thm_header_extras">
 
     
@@ -1203,9 +952,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#claim:lt-scalar-stage-bound">#</a>
+    <a class="icon proof" href="sect0019.html#lem:lt-entry-one-step">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000504"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000793"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1221,7 +970,15 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-scalar-picard-stage">Definition 327</a></li>
+          <li><a href="sect0019.html#def:lt-visited-set">Definition 506</a></li>
+          
+          <li><a href="sect0016.html#def:lt-sup-rollout-error">Definition 440</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
+          
+          <li><a href="sect0016.html#def:lt-true-radius">Definition 441</a></li>
+          
+          <li><a href="sect0017.html#eq:entry-propagated">Theorem 458</a></li>
           
         </ul>
     
@@ -1241,7 +998,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.scalarPicardStage_sub_abs_le" class="lean_decl">LongTime.scalarPicardStage_sub_abs_le</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.entry_of_one_step_le" class="lean_decl">LongTime.entry_of_one_step_le</a></li>
           
         </ul>
     
@@ -1252,14 +1009,15 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Let \(\rho \) be globally \(L_\rho \)-Lipschitz, \(T=M\tau \) with \(\tau \ge 0\) and \(TL_\rho \le 1/2\). The scalar stages \(y_i^{(0)}=c\), \(y_i^{(k+1)}=c+\tau \sum _{j{\lt}i}\rho (y_j^{(k)})\) satisfy </p>
-<div class="displaymath" id="a0000000505">
-  \[  |y_i^{(k)}-c|\le \frac{i\tau |\rho (c)|}{1-TL_\rho }\quad (0\le i\le M,\  k\ge 0).  \]
+  <p>    Let \(\operatorname {Lip}_{U_0}(\widehat\Phi )\le L_{\rm global}{\lt}\infty \), \(\mathcal K=\bigcup _{j{\lt}J_0}\Phi _\ast ^j(\mathcal C)\) and suppose \(e_1(\widehat\Phi ;w)\le c\) for every \(w\in \mathcal K\). If </p>
+<div class="displaymath" id="a0000000794">
+  \[  R_{\mathcal C}(J_0T)+c\sum _{j=0}^{J_0-1}L_{\rm global}^{j}\le R ,  \]
 </div>
+<p> then \(R_{\mathcal C}(J_0T)+E_{J_0}[\widehat\Phi ,\mathcal C]\le R\), which is <span class="ttfamily">eq:entry</span>. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000504">
+<div class="proof_wrapper" id="a0000000793">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1267,17 +1025,18 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p>Step 1. At \(k=0\), \(y_i^{(0)}=c\). </p>
-<p>Step 2. Put \(q=|\rho (c)|/(1-TL_\rho )\), so that \(|\rho (c)|+TL_\rho q=q\). If the bound holds at \(k\), then for \(j{\lt}i\le M\), \(|\rho (y_j^{(k)})|\le |\rho (c)|+L_\rho j\tau q\le |\rho (c)|+TL_\rho q=q\), hence \(|y_i^{(k+1)}-c|=\tau |\sum _{j{\lt}i}\rho (y_j^{(k)})|\le i\tau q\). </p>
+  <p> Step 1. For \(j{\lt}J_0\) the set \(\Phi _\ast ^j(\mathcal C)\) lies in \(\mathcal K\), so \(E_1[\widehat\Phi ,\Phi _\ast ^j(\mathcal C)]\le c\). </p>
+<p>Step 2. Hence \(\sum _{j{\lt}J_0}L_{\rm global}^{J_0-1-j}E_1[\widehat\Phi ,\Phi _\ast ^j(\mathcal C)] \le c\sum _{j{\lt}J_0}L_{\rm global}^{J_0-1-j}=c\sum _{j{\lt}J_0}L_{\rm global}^{j}\), and <span class="ttfamily">eq:entry-propagated</span> applies. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="eq:rd-sign">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-one-step-mass">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">338</span>
+    <span class="theorem_thmlabel">517</span>
+    <span class="theorem_thmtitle">One-step error from the training risk and the mass of a ball</span>
     <div class="thm_header_extras">
 
     
@@ -1285,9 +1044,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#eq:rd-sign">#</a>
+    <a class="icon proof" href="sect0019.html#lem:lt-one-step-mass">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000506"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000795"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1303,11 +1062,13 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-scalar-picard-map">Definition 328</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0019.html#claim:lt-scalar-stage-bound">Theorem 337</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
-          <li><a href="sect0019.html#def:lt-scalar-picard-stage">Definition 327</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0018.html#lem:ball">Theorem 473</a></li>
           
         </ul>
     
@@ -1327,7 +1088,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.eq_rd_sign" class="lean_decl">LongTime.eq_rd_sign</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.one_step_le_of_le_mass" class="lean_decl">LongTime.one_step_le_of_le_mass</a></li>
           
         </ul>
     
@@ -1338,14 +1099,14 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Let \(\rho \) be globally \(L_\rho \)-Lipschitz, \(T=M\tau \) with \(\tau \ge 0\), \(K\ge 1\) and \(TL_\rho \le 1/2\). Then </p>
-<div class="displaymath" id="a0000000507">
-  \[  |\widehat Y_T(c)-c-T\rho (c)| \le T|\rho (c)|\frac{T L_\rho (1-1/M)}{2(1-T L_\rho )} \le \frac{1}{2} T|\rho (c)|.  \]
+  <p>    Let <span class="ttfamily">ass:stat</span> hold and \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\). If \(e_1(\widehat\Phi _n;u)\le e_1(\widehat\Phi _n;w)+\eta \| u-w\| _X\) for all \(w\in B_r(u)\), where \(\eta \ge 0\), and \(\Pi _{\mathrm{train}}(B_r(u))\ge p{\gt}0\), then </p>
+<div class="displaymath" id="a0000000796">
+  \[  e_1(\widehat\Phi _n;u)\le \eta r+\frac{\varepsilon _n}{\sqrt p}.  \]
 </div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000506">
+<div class="proof_wrapper" id="a0000000795">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1353,19 +1114,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. The stages are \(y_i^{(0)}=c\) and \(y_i^{(k+1)}=c+\tau \sum _{j{\lt}i}\rho (y_j^{(k)})\), and by <span class="ttfamily">claim:lt-scalar-stage-bound</span> (induction on \(k\)) \(|y_i^{(k)}-c|\le i\tau |\rho (c)|/(1-TL_\rho )\) for \(i\le M\). </p>
-<p>Step 2. If \(M=0\) then \(T=0\), \(\widehat Y_T(c)=c\) and both sides vanish. </p>
-<p>Step 3. If \(M\ge 1\): in the last iteration (this needs \(K\ge 1\)), \(\widehat Y_T(c)-c-T\rho (c)=\tau \sum _{j{\lt}M}(\rho (y_j^{(K-1)})-\rho (c))\), so its absolute value is at most \(\tau L_\rho \sum _{j{\lt}M}|y_j^{(K-1)}-c| \le \tau ^2L_\rho |\rho (c)|(1-TL_\rho )^{-1}\sum _{j{\lt}M}j\). Summing the integers, \(\sum _{j{\lt}M}j=M(M-1)/2\), gives the first inequality. </p>
-<p>Step 4. \(0\le TL_\rho \le 1/2\) and \(1-1/M\le 1\) give \(TL_\rho (1-1/M)\le TL_\rho \le 1-TL_\rho \), hence the second inequality. </p>
+  <p> Apply <span class="ttfamily">lem:ball</span> to \(h=e_1(\widehat\Phi _n;\cdot )\), which is measurable and bounded by \(\operatorname {diam}(U_0)\); then \(\| h\| _{L^2(\Pi _{\rm train})}=\sqrt{L[\widehat\Phi _n,\Pi _{\rm train}]}\le \varepsilon _n\) and \(\sqrt{\Pi _{\mathrm{train}}(B_r(u))}\ge \sqrt p\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-rd-sign-sign">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-entry-mass">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">339</span>
+    <span class="theorem_thmlabel">518</span>
+    <span class="theorem_thmtitle">Uniform entry with an explicit lower bound of the masses</span>
     <div class="thm_header_extras">
 
     
@@ -1373,9 +1132,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#claim:lt-rd-sign-sign">#</a>
+    <a class="icon proof" href="sect0019.html#lem:lt-entry-mass">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000508"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000797"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1391,9 +1150,19 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-scalar-picard-map">Definition 328</a></li>
+          <li><a href="sect0019.html#def:lt-visited-set">Definition 506</a></li>
           
-          <li><a href="sect0019.html#eq:rd-sign">Theorem 338</a></li>
+          <li><a href="sect0016.html#def:lt-sup-rollout-error">Definition 440</a></li>
+          
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
+          
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0016.html#def:lt-true-radius">Definition 441</a></li>
+          
+          <li><a href="sect0019.html#lem:lt-one-step-mass">Theorem 517</a></li>
+          
+          <li><a href="sect0019.html#lem:lt-entry-one-step">Theorem 516</a></li>
           
         </ul>
     
@@ -1413,7 +1182,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.scalarPicardMap_sub_sign" class="lean_decl">LongTime.scalarPicardMap_sub_sign</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.prop_entry_of_le_mass" class="lean_decl">LongTime.prop_entry_of_le_mass</a></li>
           
         </ul>
     
@@ -1424,11 +1193,14 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of the displacement bound with \(T=M\tau {\gt}0\), \(\widehat Y_T(c)-c\) and \(\rho (c)\) have the same sign, including zero. </p>
+  <p>    Let <span class="ttfamily">ass:stat</span> hold, \(\operatorname {Lip}_{U_0}(\widehat\Phi _n)\le L_{\rm global}{\lt}\infty \) and \(\mathcal K=\bigcup _{j{\lt}J_0}\Phi _\ast ^j(\mathcal C)\). Let \(\eta \ge 0\), \(r\) and \(p{\gt}0\) satisfy \(e_1(\widehat\Phi _n;u)\le e_1(\widehat\Phi _n;w)+\eta \| u-w\| _X\) and \(\Pi _{\mathrm{train}}(B_r(u))\ge p\) for \(u\in \mathcal K\), \(w\in B_r(u)\). On the event \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\), <span class="ttfamily">eq:entry</span> holds if </p>
+<div class="displaymath" id="a0000000798">
+  \[  R_{\mathcal C}(J_0T)+\left(\eta r+\frac{\varepsilon _n}{\sqrt{p}}\right) \sum _{j=0}^{J_0-1}L_{\rm global}^{j}\le R .  \]
+</div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000508">
+<div class="proof_wrapper" id="a0000000797">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1436,16 +1208,16 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> By the displacement bound, \(\widehat Y_T(c)-c\) lies within \(\frac12T|\rho (c)|\) of \(T\rho (c)\), and \(T{\gt}0\): if \(\rho (c){\gt}0\) then \(\widehat Y_T(c)-c\ge \frac12T\rho (c){\gt}0\), if \(\rho (c){\lt}0\) then \(\widehat Y_T(c)-c\le \frac12T\rho (c){\lt}0\), and if \(\rho (c)=0\) then \(\widehat Y_T(c)=c\). </p>
+  <p> By <span class="ttfamily">lem:lt-one-step-mass</span>, \(e_1(\widehat\Phi _n;u)\le \eta r+\varepsilon _n/\sqrt p\) for \(u\in \mathcal K\); apply <span class="ttfamily">lem:lt-entry-one-step</span>. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="lem:rd-sign">
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:entry">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">340</span>
+    <span class="theorem_thmlabel">519</span>
     <div class="thm_header_extras">
 
     
@@ -1453,9 +1225,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#lem:rd-sign">#</a>
+    <a class="icon proof" href="sect0019.html#prop:entry">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000509"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000799"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1471,15 +1243,23 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-scalar-picard-map">Definition 328</a></li>
+          <li><a href="sect0019.html#def:lt-inf-ball-mass">Definition 507</a></li>
           
-          <li><a href="sect0019.html#def:fno-picard">Definition 323</a></li>
+          <li><a href="sect0019.html#def:lt-visited-set">Definition 506</a></li>
           
-          <li><a href="sect0019.html#claim:lt-rd-sign-sign">Theorem 339</a></li>
+          <li><a href="sect0016.html#def:lt-sup-rollout-error">Definition 440</a></li>
           
-          <li><a href="sect0019.html#claim:lt-const-stage">Theorem 335</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0019.html#eq:rd-sign">Theorem 338</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0016.html#def:lt-true-radius">Definition 441</a></li>
+          
+          <li><a href="sect0019.html#lem:lt-one-step-mass">Theorem 517</a></li>
+          
+          <li><a href="sect0019.html#lem:lt-entry-one-step">Theorem 516</a></li>
+          
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
         </ul>
     
@@ -1499,7 +1279,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.lem_rd_sign" class="lean_decl">LongTime.lem_rd_sign</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.prop_entry" class="lean_decl">LongTime.prop_entry</a></li>
           
         </ul>
     
@@ -1510,16 +1290,19 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   For a constant initial state \(c\mathbf1\), write \(\Phi _\rho (c\mathbf1)=\widehat Y_T(c)\mathbf1\). If \(T L_\rho \le 1/2\) on an interval containing the input and its internal values, then </p>
-<div class="displaymath" id="a0000000510">
-  \[  |\widehat Y_T(c)-c-T\rho (c)| \le T|\rho (c)|\frac{T L_\rho (1-1/M)}{2(1-T L_\rho )} \le \frac{1}{2} T|\rho (c)|.  \]
+  <p>   Let \(J_0\ge 1\), \(\operatorname {Lip}_{U_0}(\widehat\Phi _n)\le L_{\rm global}{\lt}\infty \) and define </p>
+<div class="displaymath" id="a0000000800">
+  \[  \mathcal K=\bigcup _{j=0}^{J_0-1}\Phi _\ast ^j(\mathcal C),\quad p(r)=\inf _{u\in \mathcal K}\Pi _{\mathrm{train}}(B_r(u)),\quad \eta =\operatorname {Lip}_{U_0}(\widehat\Phi _n-\Phi _\ast ).  \]
 </div>
-<p> Thus \(\widehat Y_T(c)-c\) and \(\rho (c)\) have the same sign, including zero. </p>
-<p>In Lean: \(S_\tau \mathbf1=\mathbf1\), \(\mathcal B_\tau \mathbf1=\tau \mathbf1\), \(\tau {\gt}0\), \(M,K\ge 1\), \(T=M\tau \) and \(\rho \) globally \(L_\rho \)-Lipschitz. </p>
+<p> On the event \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\), condition <span class="ttfamily">eq:entry</span> holds for \(\widehat\Phi _n\) if for some \(r{\gt}0\) with \(p(r){\gt}0\), </p>
+<div class="displaymath" id="a0000000801">
+  \[  R_{\mathcal C}(J_0T)+ \left(\eta r+\frac{\varepsilon _n}{\sqrt{p(r)}}\right) \sum _{j=0}^{J_0-1}L_{\rm global}^{j}\le R .  \]
+</div>
+<p> In Lean the state space is a metric space and \(\eta \ge 0\) is any number with \(e_1(\widehat\Phi _n;u)\le e_1(\widehat\Phi _n;w)+\eta \| u-w\| _X\) for \(u\in \mathcal K\) and \(w\in B_r(u)\) (no linear structure is needed); \(J_0\ge 0\) is arbitrary. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000509">
+<div class="proof_wrapper" id="a0000000799">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1527,16 +1310,18 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Assemble <span class="ttfamily">claim:lt-const-stage</span> (at the stage \((K,M)\)), the displacement bound <span class="ttfamily">eq:rd-sign</span> with \(T=M\tau \) and <span class="ttfamily">claim:lt-rd-sign-sign</span>. </p>
+  <p> Step 1. For \(u\in \mathcal K\) the function \(h=e_1(\widehat\Phi _n;\cdot )\) satisfies \(h(u)\le h(w)+\eta r\) for \(w\in B_r(u)\), and \(0{\lt}p(r)\le \Pi _{\mathrm{train}}(B_r(u)){\lt}\infty \). Averaging over this ball as in <span class="ttfamily">lem:ball</span> (<span class="ttfamily">lem:lt-one-step-mass</span>) gives \(\sup _{\mathcal K}h\le \eta r+\varepsilon _n/\sqrt{p(r)}\). </p>
+<p>Step 2. Use <span class="ttfamily">eq:entry-propagated</span> (<span class="ttfamily">lem:lt-entry-one-step</span>). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-scalar-lip">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-entry-ball">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">341</span>
+    <span class="theorem_thmlabel">520</span>
+    <span class="theorem_thmtitle">Uniform entry: both states lie in the ball</span>
     <div class="thm_header_extras">
 
     
@@ -1544,9 +1329,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#claim:lt-scalar-lip">#</a>
+    <a class="icon proof" href="sect0019.html#lem:lt-entry-ball">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000511"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000802"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1562,9 +1347,19 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-scalar-picard-map">Definition 328</a></li>
+          <li><a href="sect0019.html#def:lt-inf-ball-mass">Definition 507</a></li>
           
-          <li><a href="sect0019.html#def:lt-scalar-picard-stage">Definition 327</a></li>
+          <li><a href="sect0019.html#def:lt-visited-set">Definition 506</a></li>
+          
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
+          
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
+          
+          <li><a href="sect0016.html#def:lt-true-radius">Definition 441</a></li>
+          
+          <li><a href="sect0017.html#eq:entry">Theorem 457</a></li>
+          
+          <li><a href="sect0019.html#prop:entry">Theorem 519</a></li>
           
         </ul>
     
@@ -1584,7 +1379,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.claim_scalar_lip" class="lean_decl">LongTime.claim_scalar_lip</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.prop_entry_mem_closedBall" class="lean_decl">LongTime.prop_entry_mem_closedBall</a></li>
           
         </ul>
     
@@ -1595,11 +1390,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   On a common interval of scalar inputs and stages, the same recursion for two inputs gives \(\operatorname {Lip}(\widehat Y_T)\le (1+\tau L_\rho )^M\le e^{T L_\rho }\). Indeed, at time \(i\tau \) the difference is bounded by \((1+\tau L_\rho )^i\) times the initial difference, by induction on \(k\) and summation over \(j{\lt}i\). In Lean \(\rho \) is globally \(L_\rho \)-Lipschitz and \(T=M\tau \). </p>
+  <p>    Under the hypotheses of <span class="ttfamily">prop:entry</span>, with \(R\ge 0\), for every \(u_0\in \mathcal C\) both \(\Phi _\ast ^{J_0}(u_0)\) and \(\widehat\Phi _n^{J_0}(u_0)\) lie in \(\overline B_R(u_\ast )\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000511">
+<div class="proof_wrapper" id="a0000000802">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1607,17 +1402,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. Claim: \(|y_i^{(k)}(c)-y_i^{(k)}(c')|\le (1+\tau L_\rho )^i|c-c'|\) for all \(i,k\). It holds at \(k=0\), where both stages are the inputs and \((1+\tau L_\rho )^i\ge 1\). At \(k+1\) argue by induction on \(i\) with \(y_{i+1}^{(k+1)}=y_i^{(k+1)}+\tau \rho (y_i^{(k)})\): \(|y_{i+1}^{(k+1)}(c)-y_{i+1}^{(k+1)}(c')| \le (1+\tau L_\rho )^i|c-c'|+\tau L_\rho (1+\tau L_\rho )^i|c-c'| =(1+\tau L_\rho )^{i+1}|c-c'|\). </p>
-<p>Step 2. \(1+x\le e^x\) with \(x=\tau L_\rho \ge 0\), raised to the power \(M\). </p>
+  <p> <span class="ttfamily">prop:entry</span> gives <span class="ttfamily">eq:entry</span>, and <span class="ttfamily">eq:entry</span> gives the entry of both states by the triangle inequality. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-order-step">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-ball-mass-compact">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">342</span>
+    <span class="theorem_thmlabel">521</span>
+    <span class="theorem_thmtitle">Positive least mass on a compact subset of the support</span>
     <div class="thm_header_extras">
 
     
@@ -1625,9 +1420,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#claim:lt-order-step">#</a>
+    <a class="icon proof" href="sect0019.html#lem:lt-ball-mass-compact">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000512"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000803"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1643,7 +1438,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-grid-pair">Definition 326</a></li>
+          <li><a href="sect0019.html#def:lt-inf-ball-mass">Definition 507</a></li>
           
         </ul>
     
@@ -1663,7 +1458,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.GridPair.matrix_test" class="lean_decl">LongTime.GridPair.matrix_test</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.infBallMass_pos_of_isCompact" class="lean_decl">LongTime.infBallMass_pos_of_isCompact</a></li>
           
         </ul>
     
@@ -1674,11 +1469,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   If \(\mathcal B_\tau \le \gamma S_\tau \) entrywise and \(2ML_\rho \gamma \le 1\), then \(2ML_\rho \mathcal B_\tau \le S_\tau \) entrywise. The lower bound \(\tau \le \gamma \) follows from \(S_\tau \mathbf1=\mathbf1\) and \(\mathcal B_\tau \mathbf1=\tau \mathbf1\). Since \(\gamma \ge \tau \), the order condition implies \(TL_\rho \le 1/2\). </p>
+  <p>    Let \(\Pi \) be a measure on \(U_0\), and let \(\mathcal K\subseteq U_0\) have compact closure \(\overline{\mathcal K}\subseteq \operatorname {supp}\Pi \). Then \(p(r)=\inf _{u\in \mathcal K}\Pi (B_r(u)){\gt}0\) for every \(r{\gt}0\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000512">
+<div class="proof_wrapper" id="a0000000803">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1686,18 +1481,19 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p>Step 1. Apply \(0\le \mathcal B_\tau \le \gamma S_\tau \) to \(\mathbf1\) on a nonempty grid: at a grid point \(x\), \(\tau =\sum _y\mathcal B_\tau (x,y)\) and \(\sum _yS_\tau (x,y)=1\), so \(0\le \tau \le \gamma \). </p>
-<p>Step 2. \(2ML_\rho \mathcal B_\tau \le 2ML_\rho \gamma S_\tau \le S_\tau \) entrywise, because \(S_\tau \ge 0\). </p>
-<p>Step 3. Hence \(2M\tau L_\rho \le 2ML_\rho \gamma \le 1\). </p>
+  <p>Step 1. A finite \(r/2\)-net in \(\overline{\mathcal K}\) suffices: there are finitely many points \(x\in \overline{\mathcal K}\) whose balls \(B_{r/2}(x)\) cover \(\overline{\mathcal K}\). </p>
+<p>Step 2. Each net point lies in the support, so its ball has positive mass, and the least mass \(m\) of these finitely many balls is positive. </p>
+<p>Step 3. Each \(B_r(u)\), \(u\in \mathcal K\), contains the \(r/2\)-ball about a net point, so \(\Pi (B_r(u))\ge m\). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-stage-box-global">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-ball-mass-lsc">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">343</span>
+    <span class="theorem_thmlabel">522</span>
+    <span class="theorem_thmtitle">Lower semicontinuity of the mass of a ball in its centre</span>
     <div class="thm_header_extras">
 
     
@@ -1705,9 +1501,128 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#claim:lt-stage-box-global">#</a>
+    <a class="icon proof" href="sect0019.html#lem:lt-ball-mass-lsc">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000513"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000804"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.lowerSemicontinuous_measure_ball" class="lean_decl">LongTime.lowerSemicontinuous_measure_ball</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\Pi \) be a measure on a metric space \(U_0\) and \(r\in \mathbb R\). The function \(u\mapsto \Pi (B_r(u))\in [0,\infty ]\) is lower semicontinuous. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000804">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Step 1. The ball \(B_r(u)\) is the increasing union of the balls \(B_{r-1/(n+1)}(u)\), so by continuity from below \(c{\lt}\Pi (B_r(u))\) gives \(c{\lt}\Pi (B_{r-\delta }(u))\) for some \(\delta =1/(n+1){\gt}0\). </p>
+<p>Step 2. If \(\| u'-u\| {\lt}\delta \), then \(B_{r-\delta }(u)\subseteq B_r(u')\), hence \(c{\lt}\Pi (B_r(u'))\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-ball-mass-measurable">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">523</span>
+    <span class="theorem_thmtitle">Measurability of the set of centres with little mass nearby</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0019.html#lem:lt-ball-mass-measurable">#</a>
+    
+    <a class="icon proof" href="sect0019.html#a0000000805"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.measurableSet_measureReal_ball_lt" class="lean_decl">LongTime.measurableSet_measureReal_ball_lt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(\Pi \) be a finite Borel measure on a metric space \(U_0\) and \(r,p\in \mathbb R\). The set \(A=\{ u\in U_0:\Pi (B_r(u))\ge p\} \) and its complement \(\{ u:\Pi (B_r(u)){\lt}p\} \) are Borel sets. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000805">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> By <span class="ttfamily">lem:lt-ball-mass-lsc</span> the function \(u\mapsto \Pi (B_r(u))\) is lower semicontinuous, hence Borel measurable. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-risk-mass">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">524</span>
+    <span class="theorem_thmtitle">A quantitative alternative to a density bound</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0019.html#lem:lt-risk-mass">#</a>
+    
+    <a class="icon proof" href="sect0019.html#a0000000806"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -1723,17 +1638,15 @@
         
         <ul class="uses">
           
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
+          <li><a href="sect0016.html#def:lt-risk">Definition 442</a></li>
           
-          <li><a href="sect0019.html#def:lt-scalar-picard-map">Definition 328</a></li>
+          <li><a href="sect0016.html#ass:stat">Definition 446</a></li>
           
-          <li><a href="sect0019.html#claim:lt-const-stage">Theorem 335</a></li>
+          <li><a href="sect0019.html#lem:lt-one-step-mass">Theorem 517</a></li>
           
-          <li><a href="sect0019.html#def:lt-scalar-picard-stage">Definition 327</a></li>
+          <li><a href="sect0019.html#lem:lt-ball-mass-measurable">Theorem 523</a></li>
           
-          <li><a href="sect0019.html#eq:rd-sign">Theorem 338</a></li>
-          
-          <li><a href="sect0019.html#claim:lt-stage-mono">Theorem 334</a></li>
+          <li><a href="sect0016.html#def:lt-rollout-error">Definition 439</a></li>
           
         </ul>
     
@@ -1753,7 +1666,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.picardStage_mem_box_of_lipschitzWith" class="lean_decl">LongTime.picardStage_mem_box_of_lipschitzWith</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.risk_le_of_ball_mass" class="lean_decl">LongTime.risk_le_of_ball_mass</a></li>
           
         </ul>
     
@@ -1764,14 +1677,15 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Let \(S_\tau ,\mathcal B_\tau \ge 0\) entrywise, \(S_\tau \mathbf1=\mathbf1\), \(\mathcal B_\tau \mathbf1=\tau \mathbf1\) on a nonempty grid, let \(\rho \) be globally \(L\)-Lipschitz with \(\rho (a)\ge 0\ge \rho (b)\), and assume \(2ML\mathcal B_\tau \le S_\tau \) entrywise. Then for every \(a\mathbf1\le u_0\le b\mathbf1\), </p>
-<div class="displaymath" id="a0000000514">
-  \[  a\mathbf1\le u_i^{(k)}\le b\mathbf1\quad (0\le i\le M,\  k\ge 0).  \]
+  <p>    Let <span class="ttfamily">ass:stat</span> hold. For \(r,p{\gt}0\), put \(A=\{ u\in U_0:\Pi _{\mathrm{train}}(B_r(u))\ge p\} \); this set is Borel. If \(h_n=e_1(\widehat\Phi _n;\cdot )\) is \(\eta \)-Lipschitz, then on the event \(L[\widehat\Phi _n,\Pi _{\mathrm{train}}]\le \varepsilon _n^2\), for every probability law \(\Pi '\) on \(U_0\) (in particular for \(\Pi '=\Pi _j\)), </p>
+<div class="displaymath" id="a0000000807">
+  \[  L[\widehat\Phi _n,\Pi ']\le \left(\eta r+\frac{\varepsilon _n}{\sqrt{p}}\right)^2 +\operatorname {diam}(U_0)^2\, \Pi '(A^c).  \]
 </div>
+<p> In Lean the hypothesis on \(h_n\) is \(h_n(u)\le h_n(w)+\eta \| u-w\| _X\) for \(w\in B_r(u)\), and \(r{\gt}0\) is not needed. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000513">
+<div class="proof_wrapper" id="a0000000806">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1779,18 +1693,19 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. The matrix test applied to \(\mathbf1\) gives \(\tau \ge 0\) and \(2M\tau L\le 1\), hence \(i\tau L\le 1/2\) for \(i\le M\). </p>
-<p>Step 2. The stage \((k,i)\) of a constant input \(c\mathbf1\) is \(y_i^{(k)}(c)\mathbf1\) (<span class="ttfamily">claim:lt-const-stage</span>), the final value of the scalar scheme with \(i\) steps of length \(\tau \) and \(k\) iterations. For \(k=0\) it is \(c\); for \(k\ge 1\) the displacement bound <span class="ttfamily">eq:rd-sign</span> on the horizon \(i\tau \) gives \(y_i^{(k)}(a)\ge a\) from \(\rho (a)\ge 0\) and \(y_i^{(k)}(b)\le b\) from \(\rho (b)\le 0\). </p>
-<p>Step 3. The stage maps preserve order under the matrix test (<span class="ttfamily">claim:lt-stage-mono</span>), so \(a\mathbf1\le u_i^{(k)}(a\mathbf1)\le u_i^{(k)}(u_0)\le u_i^{(k)}(b\mathbf1) \le b\mathbf1\). </p>
+  <p> Step 1. On \(A\), <span class="ttfamily">lem:ball</span> (<span class="ttfamily">lem:lt-one-step-mass</span>) gives \(h_n\le \eta r+\varepsilon _n/\sqrt p\); integrate the square over \(A\) and use \(\Pi '(A)\le 1\). </p>
+<p>Step 2. Elsewhere \(h_n\le \operatorname {diam}(U_0)\); integrate the square over \(A^c\). </p>
+<p>Step 3. Add the two parts: \(A\) is a Borel set (<span class="ttfamily">lem:lt-ball-mass-measurable</span>). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-clamp">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-transfer-forward">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">344</span>
+    <span class="theorem_thmlabel">525</span>
+    <span class="theorem_thmtitle">Transfer of errors from an inclusion of supports</span>
     <div class="thm_header_extras">
 
     
@@ -1798,33 +1713,11 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#claim:lt-clamp">#</a>
+    <a class="icon proof" href="sect0019.html#lem:lt-transfer-forward">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000515"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000808"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
-    
-    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
-</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Uses</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
-          
-          <li><a href="sect0019.html#claim:lt-stage-box-global">Theorem 343</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
     
     
     <button class="modal lean">L∃∀N</button>
@@ -1838,7 +1731,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.exists_clamped_reaction" class="lean_decl">LongTime.exists_clamped_reaction</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.tendsto_sqrt_integral_sq_of_support_subset" class="lean_decl">LongTime.tendsto_sqrt_integral_sq_of_support_subset</a></li>
           
         </ul>
     
@@ -1849,11 +1742,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">lem:stage-box</span> on a nonempty grid, let \(P(c)=\min \{ b,\max \{ a,c\} \} \) and \(\widetilde\rho =\rho \circ P\). Then \(\widetilde\rho \) is globally \(L\)-Lipschitz and agrees with \(\rho \) on \([a,b]\), and for every \(a\mathbf1\le u_0\le b\mathbf1\), \(0\le i\le M\) and \(k\ge 0\) the stage \(u_i^{(k)}\) computed with \(\widetilde\rho \) lies in the box and equals the stage computed with \(\rho \). </p>
+  <p>   Let \(U_0\) be a bounded separable metric space and let \(\Pi ,\Pi '\) be finite Borel measures on \(U_0\) with \(\operatorname {supp}\Pi '\subseteq \operatorname {supp}\Pi \). Let \(h_k:U_0\to \mathbb R\) be \(K\)-Lipschitz for all \(k\), with one constant \(K{\lt}\infty \) (no sign condition). Then \(\| h_k\| _{L^2(\Pi )}\to 0\) implies \(\| h_k\| _{L^2(\Pi ')}\to 0\). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000515">
+<div class="proof_wrapper" id="a0000000808">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1861,18 +1754,21 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. \(\widetilde\rho =\rho \circ P\) is globally \(L\)-Lipschitz, because \(P\) is \(1\)-Lipschitz with values in \([a,b]\), and it agrees with \(\rho \) on \([a,b]\), where \(P\) is the identity. In particular \(\widetilde\rho (a)\ge 0\ge \widetilde\rho (b)\). </p>
-<p>Step 2. By <span class="ttfamily">claim:lt-stage-box-global</span> all stages for \(\widetilde\rho \) lie in the box. </p>
-<p>Step 3. Induction in the recursion (on \(k\) and on \(i\)) shows that replacing \(\widetilde\rho \) by \(\rho \) leaves every stage unchanged, because \(\rho \) and \(\widetilde\rho \) are only evaluated at stage values, which lie in \([a,b]\). </p>
+  <p> Step 0. If \(\operatorname {supp}\Pi '\) is empty, then \(\Pi '=0\) (the complement of the support is a null set in a separable metric space) and there is nothing to prove. Fix \(u_0\in \operatorname {supp}\Pi '\). </p>
+<p>Step 1. At each \(u\in \operatorname {supp}\Pi \) and for each \(r{\gt}0\), <span class="ttfamily">lem:ball</span> applied to \(|h_k|\) with \(\eta =K\) gives \(|h_k(u)|\le Kr+\| h_k\| _{L^2(\Pi )}/\sqrt{\Pi (B_r(u))}\), where \(\Pi (B_r(u)){\gt}0\). </p>
+<p>Step 2. Hence \(\limsup _k|h_k(u)|\le Kr\) for every \(r{\gt}0\), so \(h_k(u)\to 0\) at each \(u\in \operatorname {supp}\Pi \). </p>
+<p>Step 3. The sequence \(h_k(u_0)\) converges, so \(|h_k(u_0)|\le M\) for all \(k\), and \(|h_k(u)|\le M+K\operatorname {diam}(U_0)\) for all \(k\) and \(u\). </p>
+<p>Step 4. \(\Pi '\) gives its support full measure, so \(h_k\to 0\) \(\Pi '\)-almost everywhere. Dominated convergence gives \(\int h_k^2\, d\Pi '\to 0\), and the square root is continuous. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="lem:stage-box">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-transfer-bump">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">345</span>
+    <span class="theorem_thmlabel">526</span>
+    <span class="theorem_thmtitle">Inclusion of supports from one bump function</span>
     <div class="thm_header_extras">
 
     
@@ -1880,33 +1776,11 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#lem:stage-box">#</a>
+    <a class="icon proof" href="sect0019.html#lem:lt-transfer-bump">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000516"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000809"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
-    
-    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
-</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Uses</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
-          
-          <li><a href="sect0019.html#claim:lt-clamp">Theorem 344</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
     
     
     <button class="modal lean">L∃∀N</button>
@@ -1920,7 +1794,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.lem_stage_box" class="lean_decl">LongTime.lem_stage_box</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.support_subset_of_forall_ae_eq_zero" class="lean_decl">LongTime.support_subset_of_forall_ae_eq_zero</a></li>
           
         </ul>
     
@@ -1931,19 +1805,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Let \(a{\lt}b\) and \(\rho :\mathbb R\to \mathbb R\). Suppose </p>
-<div class="displaymath" id="a0000000517">
-  \[  \rho (a)\ge 0\ge \rho (b),\quad L=\operatorname {Lip}_{[a,b]}(\rho ){\lt}\infty ,\quad 2ML\mathcal B_\tau \le S_\tau \quad \text{entrywise}.  \]
-</div>
-<p> For every \(a\mathbf1\le u_0\le b\mathbf1\), the iterates of the Picard-type model satisfy </p>
-<div class="displaymath" id="a0000000518">
-  \[  a\mathbf1\le u_i^{(k)}\le b\mathbf1 \quad (0\le i\le M,\  0\le k\le K).  \]
-</div>
-<p> In Lean: \(S_\tau ,\mathcal B_\tau \ge 0\) entrywise, \(S_\tau \mathbf1=\mathbf1\), \(\mathcal B_\tau \mathbf1=\tau \mathbf1\), and \(L\) is any Lipschitz bound of \(\rho \) on \([a,b]\). </p>
+  <p>   Let \(\Pi \) be a measure and \(\Pi '\) a finite measure on the Borel sets of a metric space \(U_0\). Suppose that every bounded nonnegative \(1\)-Lipschitz function \(h\) with \(h=0\) \(\Pi \)-almost everywhere satisfies \(\int h^2\, d\Pi '=0\). Then \(\operatorname {supp}\Pi '\subseteq \operatorname {supp}\Pi \). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000516">
+<div class="proof_wrapper" id="a0000000809">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -1951,20 +1817,19 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 0. On an empty grid there is nothing to prove; let the grid be nonempty. </p>
-<p>Step 1. Set \(P(c)=\min \{ b,\max \{ a,c\} \} \) and \(\widetilde\rho =\rho \circ P\). This extension is globally \(L\)-Lipschitz and agrees with \(\rho \) on \([a,b]\). Write \(\widetilde W_{i,k}\) for the map from \(u_0\) to stage \((i,k)\) with this extension. </p>
-<p>Step 2. The order estimate applies to \(\widetilde\rho \) without any prior bound on the stages: for \(M\ge 1\) the matrix test is \(L\mathcal B_\tau \le \theta S_\tau \) with \(\theta =1/(2M)\) (<span class="ttfamily">claim:lt-rd-internal-abs</span>, <span class="ttfamily">claim:lt-stage-mono</span>; no comparison constant is needed, and \(L=0\) is allowed), and for \(M=0\) only \(i=0\) occurs. It yields \(\widetilde W_{i,k}(a\mathbf1)\le \widetilde W_{i,k}(u_0)\le \widetilde W_{i,k}(b\mathbf1)\). </p>
-<p>Step 3. For \(k=0\) the two endpoint inputs remain unchanged. For \(k\ge 1\), the recurrence up to time \(i\tau \) uses no later values, so \(\widetilde W_{i,k}\) on constants is the final map of the scalar scheme with horizon \(i\tau \), \(i\) steps of length \(\tau \) and \(k\) Picard iterations. Applying \(2ML\mathcal B_\tau \le S_\tau \) to \(\mathbf1\) gives \(2TL\le 1\). Hence \(i\tau L\le 1/2\) and <span class="ttfamily">eq:rd-sign</span> on this shorter interval gives \(\widetilde W_{i,k}(a\mathbf1)\ge a\mathbf1\) and \(\widetilde W_{i,k}(b\mathbf1)\le b\mathbf1\) (Steps 2 and 3 are <span class="ttfamily">claim:lt-stage-box-global</span>). </p>
-<p>Step 4. All stages for \(\widetilde\rho \) therefore lie in the box. Induction in the recursion shows that replacing \(\widetilde\rho \) by \(\rho \) leaves every stage unchanged (<span class="ttfamily">claim:lt-clamp</span>). </p>
+  <p>Step 1. Suppose \(u\in \operatorname {supp}\Pi '\setminus \operatorname {supp}\Pi \) and choose \(r{\gt}0\) with \(\Pi (B_r(u))=0\). </p>
+<p>Step 2. The function \(h(w)=(r-\| w-u\| _X)_+\) is nonnegative, \(1\)-Lipschitz and bounded by \(r\), and it vanishes outside \(B_r(u)\), hence \(\Pi \)-almost everywhere. </p>
+<p>Step 3. By hypothesis \(\int h^2\, d\Pi '=0\), so \(h=0\) \(\Pi '\)-almost everywhere. But \(h\ge r/2{\gt}0\) on \(B_{r/2}(u)\), a set of positive \(\Pi '\)-measure because \(u\in \operatorname {supp}\Pi '\): a contradiction. </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="claim:lt-box-order-sign">
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-transfer-backward">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">346</span>
+    <span class="theorem_thmlabel">527</span>
+    <span class="theorem_thmtitle">Inclusion of supports from the transfer of errors</span>
     <div class="thm_header_extras">
 
     
@@ -1972,49 +1837,11 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0019.html#claim:lt-box-order-sign">#</a>
+    <a class="icon proof" href="sect0019.html#lem:lt-transfer-backward">#</a>
     
-    <a class="icon proof" href="sect0019.html#a0000000519"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0019.html#a0000000810"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
-    
-    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
-</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Uses</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="sect0019.html#def:lt-scalar-picard-map">Definition 328</a></li>
-          
-          <li><a href="sect0019.html#def:fno-picard">Definition 323</a></li>
-          
-          <li><a href="sect0015.html#def:lt-order-scalar-map">Definition 262</a></li>
-          
-          <li><a href="sect0019.html#def:lt-picard-stage">Definition 322</a></li>
-          
-          <li><a href="sect0019.html#claim:lt-rd-sign-sign">Theorem 339</a></li>
-          
-          <li><a href="sect0019.html#claim:lt-scalar-lip">Theorem 341</a></li>
-          
-          <li><a href="sect0019.html#claim:lt-clamp">Theorem 344</a></li>
-          
-          <li><a href="sect0019.html#claim:lt-const-stage">Theorem 335</a></li>
-          
-          <li><a href="sect0019.html#def:lt-scalar-picard-stage">Definition 327</a></li>
-          
-          <li><a href="sect0019.html#claim:lt-stage-mono">Theorem 334</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
     
     
     <button class="modal lean">L∃∀N</button>
@@ -2028,7 +1855,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.claim_box_order_sign" class="lean_decl">LongTime.claim_box_order_sign</a></li>
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.support_subset_of_transfer" class="lean_decl">LongTime.support_subset_of_transfer</a></li>
           
         </ul>
     
@@ -2039,14 +1866,11 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>   Under the hypotheses of <span class="ttfamily">lem:stage-box</span>, both <span class="ttfamily">prop:rd-order</span> and <span class="ttfamily">lem:rd-sign</span> apply on \([a,b]\): \(\Phi _\rho \) preserves order on \(\mathcal C=\{ a\mathbf1\le u\le b\mathbf1\} \), and \(\Phi _\rho (c\mathbf1)=\widehat Y_T(c)\mathbf1\) for \(c\in [a,b]\), with \(\widehat Y_T:[a,b]\to [a,b]\) continuous (on a nonempty grid). If moreover \(K\ge 1\), \(M\ge 1\) and \(\tau {\gt}0\), then for every \(c\in [a,b]\) the displacement \(\widehat Y_T(c)-c\) and \(\rho (c)\) have the same sign, including zero; in particular </p>
-<div class="displaymath" id="a0000000520">
-  \[  \widehat Y_T(c)=c\  \Longleftrightarrow \  \rho (c)=0 \quad (c\in [a,b]).  \]
-</div>
+  <p>   Let \(\Pi \) be a measure and \(\Pi '\) a finite measure on the Borel sets of a metric space \(U_0\). Suppose that for every uniformly bounded sequence of nonnegative \(1\)-Lipschitz functions \(h_k\) on \(U_0\), \(\| h_k\| _{L^2(\Pi )}\to 0\) implies \(\| h_k\| _{L^2(\Pi ')}\to 0\). Then \(\operatorname {supp}\Pi '\subseteq \operatorname {supp}\Pi \). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000519">
+<div class="proof_wrapper" id="a0000000810">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -2054,12 +1878,137 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> Step 1. By <span class="ttfamily">claim:lt-clamp</span> (the proof of <span class="ttfamily">lem:stage-box</span>) all stages of inputs in the box lie in the box and coincide with the stages for the clamped reaction \(\widetilde\rho =\rho \circ P\), which is globally \(L\)-Lipschitz. For constant inputs \(c\mathbf1\), \(c\in [a,b]\), and a nonempty grid, <span class="ttfamily">claim:lt-const-stage</span> turns this into: the scalar stages for \(\rho \) and for \(\widetilde\rho \) coincide and lie in \([a,b]\). </p>
-<p>Step 2. Order: the stage maps for \(\widetilde\rho \) preserve order under the matrix test (<span class="ttfamily">claim:lt-stage-mono</span>, the order estimate of <span class="ttfamily">prop:rd-order</span>), and on the box they are the stage maps for \(\rho \). </p>
-<p>Step 3. <span class="ttfamily">claim:lt-const-stage</span> gives \(\Phi _\rho (c\mathbf1)=\widehat Y_T(c)\mathbf1\). </p>
-<p>Step 4. The box bounds for constant inputs give \(\widehat Y_T([a,b])\subseteq [a,b]\). </p>
-<p>Step 5. The scalar update for \(\widetilde\rho \) is Lipschitz (<span class="ttfamily">claim:lt-scalar-lip</span>, with \(\tau \ge 0\) from the matrix test applied to \(\mathbf1\)) and equals \(\widehat Y_T\) on \([a,b]\), hence \(\widehat Y_T\) is continuous on \([a,b]\). </p>
-<p>Step 6. For \(c\in [a,b]\), <span class="ttfamily">claim:lt-rd-sign-sign</span> for \(\widetilde\rho \) (with \(TL\le 1/2\) from the matrix test applied to \(\mathbf1\)) gives the sign of \(\widehat Y_T(c)-c\), and \(\widetilde\rho (c)=\rho (c)\). </p>
+  <p> For a nonnegative \(1\)-Lipschitz \(h\le M\) that vanishes \(\Pi \)-almost everywhere, the constant sequence \(h_k=h\) has \(\| h_k\| _{L^2(\Pi )}=0\to 0\); the hypothesis gives \(\| h\| _{L^2(\Pi ')}=0\), that is \(\int h^2\, d\Pi '=0\). Apply <span class="ttfamily">lem:lt-transfer-bump</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:transfer">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">528</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0019.html#prop:transfer">#</a>
+    
+    <a class="icon proof" href="sect0019.html#a0000000811"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.prop_transfer" class="lean_decl">LongTime.prop_transfer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>  For probability laws \(\Pi ,\Pi '\) on \(U_0\) (bounded and separable), the following conditions are equivalent. </p>
+<ol class="enumerate">
+  <li><p>\(\operatorname {supp}\Pi '\subseteq \operatorname {supp}\Pi \). </p>
+</li>
+  <li><p>For every sequence of nonnegative \(1\)-Lipschitz functions \(h_k\) on \(U_0\), \(\| h_k\| _{L^2(\Pi )}\to 0\) implies \(\| h_k\| _{L^2(\Pi ')}\to 0\). </p>
+</li>
+</ol>
+<p> In Lean \(U_0\) is a bounded separable metric space and \(\Pi ,\Pi '\) are finite Borel measures. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000811">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> (i) \(\Rightarrow \) (ii) is <span class="ttfamily">lem:lt-transfer-forward</span> with \(K=1\) (the sign condition is not used); (ii) \(\Rightarrow \) (i) is <span class="ttfamily">lem:lt-transfer-backward</span>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lem:lt-transfer-lipschitz">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">529</span>
+    <span class="theorem_thmtitle">Support and transfer of errors, for a common Lipschitz bound</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0019.html#lem:lt-transfer-lipschitz">#</a>
+    
+    <a class="icon proof" href="sect0019.html#a0000000812"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://shosonoda.github.io/lean-neural-operator/docs/find/#doc/LongTime.prop_transfer_lipschitz" class="lean_decl">LongTime.prop_transfer_lipschitz</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For finite Borel measures \(\Pi ,\Pi '\) on a bounded separable metric space \(U_0\), the following conditions are equivalent. </p>
+<ol class="enumerate">
+  <li><p>\(\operatorname {supp}\Pi '\subseteq \operatorname {supp}\Pi \). </p>
+</li>
+  <li><p>For every \(K{\lt}\infty \) and every sequence of \(K\)-Lipschitz functions \(h_k:U_0\to \mathbb R\), \(\| h_k\| _{L^2(\Pi )}\to 0\) implies \(\| h_k\| _{L^2(\Pi ')}\to 0\). </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000812">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> (i) \(\Rightarrow \) (ii’) is <span class="ttfamily">lem:lt-transfer-forward</span>; (ii’) contains (ii) of <span class="ttfamily">prop:transfer</span>, which implies (i). </p>
 
   </div>
 </div>
@@ -2074,11 +2023,11 @@
 
   <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
 
-  <a href="sect0018.html" title="Order and the limiting error"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+  <a href="sect0018.html" title="Statistical generalization bounds"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
 </a>
-  <a href="sect0014.html" title="Long-time prediction with learned solution operators"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+  <a href="sect0015.html" title="Long-time prediction with learned solution operators"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
 </a>
-  <a href="sect0020.html" title="General-purpose lemmas"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+  <a href="sect0020.html" title="A finite-sample bound from uniform covers"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
 </a>
 </nav>
 
